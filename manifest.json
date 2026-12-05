@@ -1,0 +1,24 @@
+{
+  "name": "SIKAT SMKN 10 BANDUNG",
+  "short_name": "SIKAT GTK",
+  "description": "Sistem Informasi Kehadiran dan Aktivitas GTK SMKN 10 Bandung",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F9FB",
+  "theme_color": "#0037B0",
+  "icons": [
+    {
+      "src": "./android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
