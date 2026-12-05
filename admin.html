@@ -518,10 +518,11 @@
         <div class="sub" id="serverTimeText">Memuat waktu server...</div>
       </div>
       <div class="topbar-actions">
-        <button class="btn-outline" onclick="refreshAll()">Refresh Data</button>
+        <button type="button" class="btn-outline" onclick="refreshAll()">Refresh Data</button>
+        <button type="button" class="btn-secondary" onclick="copyFormUrl()">Copy Form URL</button>
         <a id="sheetLink" href="#" target="_blank" class="btn-outline btn-link">Buka GSheet DB</a>
         <a id="driveLink" href="#" target="_blank" class="btn-outline btn-link" style="display:none;">Buka Folder GDrive</a>
-        <a href="./index.html" target="_blank" class="btn-secondary btn-link">Buka Form User</a>
+        <a id="formDirectLink" href="./index.html" target="_blank" class="btn-primary btn-link">Buka Form User</a>
       </div>
     </div>
 
@@ -807,6 +808,42 @@
       window._toastTimer = setTimeout(function () {
         el.style.display = 'none';
       }, 3200);
+    }
+
+    function getFormShareUrl() {
+      var linkEl = document.getElementById('formDirectLink');
+      if (linkEl && linkEl.href) return linkEl.href;
+      return new URL('./index.html', window.location.href).href;
+    }
+
+    function copyFormUrl() {
+      var shareUrl = getFormShareUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(function () {
+          showToast('Link Form disalin: ' + shareUrl);
+        }).catch(function () {
+          fallbackCopyText(shareUrl);
+        });
+      } else {
+        fallbackCopyText(shareUrl);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Link Form disalin: ' + text);
+      } catch (e) {
+        showToast('Salin manual: ' + text);
+      }
+      document.body.removeChild(ta);
     }
 
     function switchAdminTab(tabName) {
