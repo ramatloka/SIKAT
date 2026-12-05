@@ -11,484 +11,224 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#0037B0">
+  <meta name="theme-color" content="#1e3a8a">
 
   <style>
-    :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --primary: #0037B0;
-      --primary-hover: #1D4ED8;
-      --primary-soft: #EFEFFF;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --success: #16a34a;
-      --success-soft: #f0fdf4;
-      --warning: #d97706;
-      --warning-soft: #fffbeb;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px;
-      overflow-x: hidden;
-    }
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; overflow-x: hidden; }
+    .topbar { background: #1e3a8a; color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .topbar h1 { margin: 0; font-size: 18px; }
+    .container { max-width: 1080px; margin: 20px auto; padding: 0 16px 40px; }
+    .card { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 16px; }
+    .login-box { max-width: 360px; margin: 80px auto; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input, select, textarea { padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; width: 100%; background: #fff; color: #0f172a; }
+    textarea { min-height: 110px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px; }
+    .field { flex: 1 1 200px; min-width: 0; }
+    button { padding: 9px 14px; border: none; border-radius: 7px; font-size: 14px; font-weight: 600; cursor: pointer; background: #2563eb; color: #fff; transition: 0.15s ease; }
+    button:hover { background: #1d4ed8; }
+    button.secondary { background: #e2e8f0; color: #1e293b; }
+    button.secondary:hover { background: #cbd5e1; }
+    button.danger { background: #dc2626; color: #fff; }
+    button.danger:hover { background: #b91c1c; }
+    button.print-btn { background: #0f766e; color: #fff; }
+    button.print-btn:hover { background: #115e59; }
+    button.small { padding: 6px 10px; font-size: 12px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn { background: #e2e8f0; color: #334155; }
+    .tab-btn.active { background: #1e3a8a; color: #fff; }
+    .subtabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+    .subtab-btn { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .subtab-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; min-width: 600px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; color: #334155; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .b-aktif { background: #dcfce7; color: #166534; }
+    .b-terjadwal { background: #dbeafe; color: #1e40af; }
+    .b-selesai, .b-ditutup { background: #f1f5f9; color: #475569; }
+    .b-absent { background: #fee2e2; color: #991b1b; }
+    .toast { position: fixed; bottom: 18px; right: 18px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 13px; display: none; z-index: 99; max-width: calc(100vw - 36px); }
+    .url-box { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .url-box input { flex: 1 1 320px; background: #f8fafc; font-family: monospace; }
+    .filter-bar { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .export-bar { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .edit-time-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .meta-count { font-size: 12px; color: #475569; margin-top: 8px; }
+    .stats-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .stat-pill { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-size: 12px; }
+    .chk-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #0f172a; cursor: pointer; margin: 0; }
+    .chk-inline input { width: auto; margin: 0; }
+    .app-footer { text-align: center; padding: 12px 8px 24px; font-size: 11px; color: #64748b; }
 
-    /* Login Card */
-    .login-card {
-      max-width: 390px;
-      margin: 56px auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
-    }
-    .login-card h2 {
-      margin: 0 0 6px;
-      font-size: 20px;
-      color: var(--primary);
-    }
-    .login-card p {
-      margin: 0 0 16px;
-      font-size: 13px;
-      color: var(--muted);
-    }
+    /* Modal Preview Foto */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 120; }
+    .modal-card { background: #fff; border-radius: 12px; max-width: 520px; width: 100%; padding: 18px; box-shadow: 0 10px 25px rgba(0,0,0,.25); max-height: 90vh; overflow-y: auto; }
+    .modal-img { width: 100%; max-height: 65vh; object-fit: contain; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; margin-top: 10px; }
 
-    /* Topbar */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 16px;
-    }
-    .topbar-title h1 {
-      margin: 0;
-      font-size: 20px;
-      color: var(--primary);
-    }
-    .topbar-title .sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-    .topbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    /* Area khusus cetak A4 Portrait */
+    #printSheetArea { display: none; }
 
-    /* Tab Navigation */
-    .tab-bar {
-      display: flex;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-      margin-bottom: 16px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    .tab-btn {
-      flex: 1 1 0;
-      min-width: 150px;
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .tab-btn:hover {
-      background: #f8fafc;
-      color: var(--text);
-    }
-    .tab-btn.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: #c7d2fe;
-    }
-    .tab-panel {
-      display: none;
-    }
-    .tab-panel.active {
-      display: block;
-    }
-
-    /* Cards & Grids */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 16px;
-    }
-    .card h3 {
-      margin: 0 0 14px;
-      font-size: 16px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .form-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: #334155;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: inherit;
-      background: #fff;
-      color: var(--text);
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(0, 55, 176, 0.12);
-    }
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    /* Buttons & Badges */
-    button, .btn-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: 0.15s ease;
-      white-space: nowrap;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-secondary { background: #eef2ff; color: var(--primary); border-color: #c7d2fe; }
-    .btn-secondary:hover { background: #e0e7ff; }
-    .btn-outline { background: #fff; color: var(--text); border-color: #cbd5e1; }
-    .btn-outline:hover { background: #f8fafc; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover { background: #b91c1c; }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-    .b-aktif { background: var(--success-soft); color: #15803d; border: 1px solid #86efac; }
-    .b-terjadwal { background: var(--primary-soft); color: var(--primary); border: 1px solid #c7d2fe; }
-    .b-selesai, .b-ditutup { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
-    .b-paksa { background: var(--warning-soft); color: #b45309; border: 1px solid #fcd34d; }
-    .b-hadir { background: var(--success-soft); color: #15803d; }
-    .b-piket { background: #e0f2fe; color: #0369a1; }
-    .b-dinas { background: #fef3c7; color: #b45309; }
-    .b-absent { background: var(--danger-soft); color: #b91c1c; border: 1px solid #fecaca; }
-
-    /* Tables */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      min-width: 620px;
-    }
-    th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: middle;
-    }
-    th {
-      background: #f8fafc;
-      font-size: 12px;
-      color: #475569;
-      font-weight: 700;
-    }
-    tr:last-child td { border-bottom: none; }
-    .actions-cell {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    /* Filter Bar */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-      align-items: center;
-    }
-    .filter-bar > * {
-      flex: 1 1 170px;
-      min-width: 0;
-    }
-    .filter-bar .filter-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      flex: 0 1 auto;
-    }
-
-    /* Summary & Missing Stats */
-    .stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .stat-pill {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 12px;
-    }
-    .summary-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .summary-title {
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: #0f172a;
-    }
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 10px;
-    }
-    .summary-item {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-    .summary-item .lbl {
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .summary-item .val {
-      font-size: 18px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-    .summary-item .subval {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-      line-height: 1.45;
-    }
-    .err-text {
-      color: var(--danger);
-      font-size: 13px;
-      margin-top: 8px;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      background: #0f172a;
-      color: #fff;
-      padding: 11px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      z-index: 9999;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-      display: none;
-      max-width: calc(100vw - 32px);
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9000;
-      padding: 16px;
-    }
-    .modal-box {
-      background: #fff;
-      border-radius: 12px;
-      max-width: 540px;
-      width: 100%;
-      padding: 18px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .modal-header h4 {
-      margin: 0;
-      font-size: 15px;
-    }
-    .modal-img {
-      width: 100%;
-      max-height: 62vh;
-      object-fit: contain;
-      border-radius: 8px;
-      background: #0f172a;
-      margin-bottom: 12px;
-    }
-    .modal-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* App Footer */
-    .app-footer {
-      text-align: center;
-      padding: 12px 8px 20px;
-      font-size: 11px;
-      color: var(--muted);
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 14mm 16mm 14mm;
+      }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .topbar, .container, #loginView, #toast, #photoModal, .app-footer {
+        display: none !important;
+      }
+      #printSheetArea {
+        display: block !important;
+        width: 100%;
+        color: #000;
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+      .pdf-header {
+        border-bottom: 2.5px solid #1e3a8a;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+      }
+      .pdf-brand {
+        font-size: 18px;
+        font-weight: 800;
+        color: #1e3a8a;
+      }
+      .pdf-subbrand {
+        font-size: 12px;
+        font-weight: 600;
+        color: #334155;
+        margin-top: 2px;
+      }
+      .pdf-event-meta {
+        margin-top: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .pdf-summary-grid {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .pdf-summary-box {
+        flex: 1;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 8px 10px;
+        background: #f8fafc;
+      }
+      .pdf-summary-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        color: #475569;
+        font-weight: 700;
+      }
+      .pdf-summary-val {
+        font-size: 17px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-top: 2px;
+      }
+      .pdf-ket-note {
+        font-size: 11px;
+        color: #334155;
+        margin-bottom: 10px;
+      }
+      table.pdf-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+        margin-top: 0;
+        min-width: 0;
+      }
+      table.pdf-table th {
+        background: #1e3a8a !important;
+        color: #fff !important;
+        border: 1px solid #1e3a8a;
+        padding: 6px 8px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      table.pdf-table td {
+        border: 1px solid #cbd5e1;
+        padding: 6px 8px;
+        color: #0f172a;
+        vertical-align: middle;
+      }
+      table.pdf-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .pdf-selfie-img {
+        width: 64px;
+        height: 64px;
+        object-fit: cover;
+        border-radius: 4px;
+        border: 1px solid #cbd5e1;
+      }
+      .pdf-footer {
+        margin-top: 12px;
+        font-size: 10px;
+        color: #64748b;
+        text-align: right;
+      }
     }
 
     /* Mobile Portrait Optimization */
     @media (max-width: 640px) {
-      body {
-        padding: 10px;
-      }
-      .login-card {
-        margin: 28px auto;
-        padding: 18px;
-      }
       .topbar {
-        padding: 14px;
+        padding: 12px 14px;
       }
-      .topbar-title h1 {
-        font-size: 18px;
+      .topbar h1 {
+        font-size: 16px;
       }
-      .topbar-actions {
+      .topbar .row {
         width: 100%;
-      }
-      .topbar-actions > button,
-      .topbar-actions > a.btn-link {
-        flex: 1 1 calc(50% - 4px);
-        min-height: 40px;
-        font-size: 12px;
-        padding: 8px 10px;
-      }
-      .tab-bar {
-        padding: 6px;
         gap: 6px;
       }
-      .tab-btn {
-        flex: 1 1 auto;
-        min-width: 118px;
-        padding: 9px 10px;
-        font-size: 12px;
-        min-height: 38px;
+      .topbar .row > button,
+      .topbar .row > a {
+        flex: 1 1 calc(50% - 3px);
+      }
+      .topbar .row > a > button {
+        width: 100%;
+      }
+      .container {
+        margin: 12px auto;
+        padding: 0 10px 32px;
       }
       .card {
         padding: 14px;
-        border-radius: 10px;
       }
-      .grid-2 {
-        grid-template-columns: 1fr;
-        gap: 12px;
+      .tabs, .subtabs {
+        gap: 6px;
       }
-      .form-row {
-        grid-template-columns: 1fr;
-      }
-      .filter-bar {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .filter-bar > * {
-        flex: none;
-        width: 100%;
-      }
-      .filter-bar .filter-actions {
-        width: 100%;
-      }
-      .filter-bar .filter-actions > button {
+      .tab-btn, .subtab-btn {
         flex: 1 1 auto;
-        min-height: 40px;
+        font-size: 12px;
+        padding: 8px 10px;
+        min-height: 36px;
+      }
+      .url-box > button {
+        flex: 1 1 auto;
+        min-height: 38px;
+        font-size: 13px;
       }
       table {
-        min-width: 540px;
+        min-width: 520px;
         font-size: 12px;
       }
       th, td {
-        padding: 8px 9px;
+        padding: 8px;
       }
-      .btn-sm {
+      button.small {
         padding: 6px 8px;
         font-size: 11px;
         min-height: 32px;
@@ -498,188 +238,241 @@
 </head>
 <body>
 
-  <!-- Login PIN -->
-  <div id="loginBox" class="login-card">
-    <h2>Admin SIKAT</h2>
-    <p>SISTEM INFORMASI KEHADIRAN DAN AKTIVITAS GTK SMKN 10 BANDUNG</p>
-    <label for="pinInput">PIN Admin</label>
-    <input type="password" id="pinInput" placeholder="Masukkan PIN Admin" onkeydown="if(event.key==='Enter') loginAdmin()">
-    <div style="margin-top:14px;">
-      <button class="btn-primary" style="width:100%; min-height:42px;" onclick="loginAdmin()">Masuk Dashboard</button>
+<div id="loginView" class="card login-box">
+  <h2 style="margin-top:0;">Login Admin SIKAT</h2>
+  <p style="font-size:13px;color:#64748b;">Masukkan PIN Admin untuk mengelola kegiatan &amp; data GTK.</p>
+  <label for="pinInput">PIN Admin</label>
+  <input type="password" id="pinInput" placeholder="Masukkan PIN" onkeydown="if(event.key==='Enter') doLogin()">
+  <div style="margin-top:12px;">
+    <button style="width:100%;min-height:42px;" onclick="doLogin()">Masuk Dashboard</button>
+  </div>
+  <p id="loginErr" style="color:#dc2626;font-size:13px;margin-top:8px;"></p>
+</div>
+
+<div id="appView" style="display:none;">
+  <div class="topbar">
+    <div>
+      <h1>Dashboard Admin — SIKAT</h1>
+      <small id="clockWib">Memuat waktu WIB...</small>
     </div>
-    <div id="loginErr" class="err-text"></div>
+    <div class="row">
+      <button type="button" class="secondary small" onclick="refreshAll()">Refresh Data</button>
+      <a id="openSheetLink" href="#" target="_blank" style="text-decoration:none;display:none;">
+        <button type="button" class="secondary small">Buka GSheet DB</button>
+      </a>
+      <a id="openDriveLink" href="#" target="_blank" style="text-decoration:none;display:none;">
+        <button type="button" class="secondary small">Buka Folder GDrive</button>
+      </a>
+      <a id="openFormLink" href="./index.html" target="_blank" style="text-decoration:none;">
+        <button type="button" class="small" style="background:#16a34a;">Buka Form User</button>
+      </a>
+    </div>
   </div>
 
-  <!-- Main Dashboard -->
-  <div id="dashboardBox" class="container" style="display:none;">
-    <div class="topbar">
-      <div class="topbar-title">
-        <h1>Dashboard Admin SIKAT SMKN 10 BANDUNG</h1>
-        <div class="sub" id="serverTimeText">Memuat waktu server...</div>
-      </div>
-      <div class="topbar-actions">
-        <button type="button" class="btn-outline" onclick="refreshAll()">Refresh Data</button>
-        <button type="button" class="btn-secondary" onclick="copyFormUrl()">Copy Form URL</button>
-        <a id="sheetLink" href="#" target="_blank" class="btn-outline btn-link">Buka GSheet DB</a>
-        <a id="driveLink" href="#" target="_blank" class="btn-outline btn-link" style="display:none;">Buka Folder GDrive</a>
-        <a id="formDirectLink" href="./index.html" target="_blank" class="btn-primary btn-link">Buka Form User</a>
+  <div class="container">
+    <!-- Link Form untuk WA -->
+    <div class="card">
+      <strong>Link Form Kehadiran (Untuk Disebar ke Grup WA)</strong>
+      <p style="font-size:12px;color:#64748b;margin:4px 0 10px;">Form otomatis menampilkan judul kegiatan aktif sesuai jadwal WIB.</p>
+      <div class="url-box">
+        <input type="text" id="formUrlInput" value="" readonly>
+        <button type="button" onclick="copyText(document.getElementById('formUrlInput').value, 'URL Form disalin!')">Copy URL Form</button>
+        <button type="button" class="secondary" onclick="copyWaTemplate()">Copy Pesan WA</button>
       </div>
     </div>
 
-    <!-- Navigasi 3 Tab -->
-    <div class="tab-bar" role="tablist" aria-label="Menu Admin SIKAT">
-      <button type="button" class="tab-btn active" id="tabBtnKegiatan" role="tab" aria-selected="true" onclick="switchAdminTab('kegiatan')">
-        1. Jadwal Kegiatan
-      </button>
-      <button type="button" class="tab-btn" id="tabBtnGtk" role="tab" aria-selected="false" onclick="switchAdminTab('gtk')">
-        2. Master Data GTK
-      </button>
-      <button type="button" class="tab-btn" id="tabBtnLog" role="tab" aria-selected="false" onclick="switchAdminTab('log')">
-        3. Log Kehadiran
-      </button>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabKegiatan" onclick="switchTab('kegiatan')">1. Jadwal Kegiatan</button>
+      <button type="button" class="tab-btn" id="tabGtk" onclick="switchTab('gtk')">2. Guru &amp; Tendik</button>
+      <button type="button" class="tab-btn" id="tabLog" onclick="switchTab('log')">3. Log Kehadiran</button>
     </div>
 
-    <!-- TAB 1: Jadwal & Kontrol Kegiatan -->
-    <div id="tabPanelKegiatan" class="tab-panel active" role="tabpanel">
-      <div class="card">
-        <h3>Jadwal &amp; Kontrol Kegiatan Absensi</h3>
-        <form id="kegiatanForm" onsubmit="handleSaveKegiatan(event)">
-          <input type="hidden" id="kegRowIndex" value="">
-          <div class="form-row">
-            <div>
-              <label for="kegNama">Nama Kegiatan *</label>
-              <input type="text" id="kegNama" placeholder="Contoh: Apel Pagi Senin" required>
-            </div>
-            <div>
-              <label for="kegMulai">Waktu Mulai (WIB) *</label>
-              <input type="datetime-local" id="kegMulai" required>
-            </div>
-            <div>
-              <label for="kegSelesai">Waktu Selesai (WIB) *</label>
-              <input type="datetime-local" id="kegSelesai" required>
-            </div>
-            <div>
-              <label for="kegMode">Mode Kontrol</label>
-              <select id="kegMode">
-                <option value="OTOMATIS">OTOMATIS (Ikuti Jadwal WIB)</option>
-                <option value="PAKSA_AKTIF">PAKSA_AKTIF (Buka Paksa)</option>
-                <option value="DITUTUP">DITUTUP (Tutup Paksa)</option>
-              </select>
-            </div>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button type="submit" class="btn-primary" id="btnSimpanKeg">Simpan Kegiatan</button>
-            <button type="button" class="btn-outline" id="btnBatalEditKeg" style="display:none;" onclick="resetKegiatanForm()">Batal Edit</button>
-          </div>
-          <div class="hint">
-            Mode <strong>OTOMATIS</strong> membuka form sesuai rentang Waktu Mulai s.d. Waktu Selesai (WIB). Gunakan <strong>PAKSA_AKTIF</strong> atau <strong>DITUTUP</strong> untuk kontrol instan kapan saja.
-          </div>
-        </form>
-
-        <div class="table-wrap" style="margin-top:16px;">
-          <table>
-            <thead>
-              <tr>
-                <th>Kegiatan</th>
-                <th>Rentang Jadwal (WIB)</th>
-                <th>Mode</th>
-                <th>Status Saat Ini</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="kegiatanTbody">
-              <tr><td colspan="5">Memuat data...</td></tr>
-            </tbody>
-          </table>
+    <!-- TAB 1: KEGIATAN -->
+    <div id="panelKegiatan" class="card">
+      <h3 style="margin-top:0;" id="kegFormTitle">Tambah Jadwal Kegiatan (WIB)</h3>
+      <input type="hidden" id="kegRowIndex">
+      <div class="row">
+        <div class="field" style="flex:2 1 240px;">
+          <label for="kegNama">Nama Kegiatan</label>
+          <input type="text" id="kegNama" placeholder="Contoh: Upacara Hari Guru / Rapat Koordinasi">
+        </div>
+        <div class="field">
+          <label for="kegMulai">Mulai (WIB)</label>
+          <input type="datetime-local" id="kegMulai">
+        </div>
+        <div class="field">
+          <label for="kegSelesai">Selesai (WIB)</label>
+          <input type="datetime-local" id="kegSelesai">
+        </div>
+        <div class="field">
+          <label for="kegMode">Mode Status</label>
+          <select id="kegMode">
+            <option value="OTOMATIS">OTOMATIS (Ikut Jadwal WIB)</option>
+            <option value="PAKSA_AKTIF">PAKSA_AKTIF</option>
+            <option value="DITUTUP">DITUTUP</option>
+          </select>
         </div>
       </div>
+      <div class="row" style="margin-top:12px;">
+        <button type="button" onclick="submitKegiatan()">Simpan Kegiatan</button>
+        <button type="button" class="secondary" onclick="resetKegiatanForm()">Batal / Reset</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama Kegiatan</th>
+              <th>Rentang Waktu WIB</th>
+              <th>Mode</th>
+              <th>Status Saat Ini</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="kegTableBody"></tbody>
+        </table>
+      </div>
     </div>
 
-    <!-- TAB 2: Master Data Guru & Tendik -->
-    <div id="tabPanelGtk" class="tab-panel" role="tabpanel">
-      <div class="card">
-        <h3>Kelola Master Data Guru &amp; Tendik</h3>
-        <div class="grid-2">
-          <div>
-            <label for="gtkBatchInput">Tambah Nama Massal (1 nama per baris)</label>
-            <textarea id="gtkBatchInput" placeholder="Contoh:&#10;Budi Santoso, S.Pd.&#10;Siti Aminah, M.Pd. | GURU&#10;Ahmad Fauzi | TENDIK"></textarea>
-            <div class="hint">Opsional: tulis <code>| GURU</code> atau <code>| TENDIK</code> di ujung baris. Jika tidak ditulis, akan memakai Status Default di samping.</div>
+    <!-- TAB 2: GTK -->
+    <div id="panelGtk" class="card" style="display:none;">
+      <h3 style="margin-top:0;">Input Massal Guru &amp; Tendik</h3>
+      <p style="font-size:12px;color:#64748b;margin-top:0;">Tulis 1 nama per baris. Opsional: pakai format <code>Nama Lengkap | TENDIK</code> jika statusnya berbeda dari pilihan default di bawah.</p>
+      <div class="row">
+        <div class="field" style="max-width:220px;">
+          <label for="gtkDefaultStatus">Status Default</label>
+          <select id="gtkDefaultStatus">
+            <option value="GURU">GURU</option>
+            <option value="TENDIK">TENDIK</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <textarea id="gtkBatchInput" placeholder="Contoh:&#10;ALEK PERMANA, S.S.&#10;BUDI SANTOSO, S.Pd.&#10;SITI AMINAH | TENDIK"></textarea>
+      </div>
+      <div style="margin-top:10px;">
+        <button type="button" onclick="submitGtkBatch()">Simpan Daftar Nama</button>
+      </div>
+
+      <hr style="margin:20px 0;border:none;border-top:1px solid #e2e8f0;">
+
+      <div class="row" style="justify-content:space-between;">
+        <h3 style="margin:0;">Daftar Guru &amp; Tendik</h3>
+        <div style="max-width:200px;">
+          <select id="filterGtkStatus" onchange="renderGtkTable()">
+            <option value="ALL">Semua Status</option>
+            <option value="GURU">Hanya GURU</option>
+            <option value="TENDIK">Hanya TENDIK</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Status</th>
+              <th>Aktif di Form</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="gtkTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: LOG -->
+    <div id="panelLog" class="card" style="display:none;">
+      <div class="subtabs">
+        <button type="button" class="subtab-btn active" id="subtabHadir" onclick="switchLogSubtab('hadir')">Sudah Mengisi (Log)</button>
+        <button type="button" class="subtab-btn" id="subtabBelumHadir" onclick="switchLogSubtab('belum')">Belum Mengisi / Tak Hadir</button>
+      </div>
+
+      <!-- SUB-HALAMAN 3A: LOG KEHADIRAN -->
+      <div id="subpanelHadir">
+        <!-- Export PDF / Printout A4 Portrait per Event -->
+        <div class="export-bar">
+          <div style="font-size:13px;font-weight:700;color:#0f766e;margin-bottom:8px;">
+            Export PDF / Printout Laporan Kehadiran (Format A4 Portrait)
           </div>
-          <div style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
-            <div>
-              <label for="gtkDefaultStatus">Status Default Baris Tanpa Penanda</label>
-              <select id="gtkDefaultStatus">
+          <div class="row">
+            <div class="field" style="flex:2 1 260px;">
+              <label for="exportEventSelect">Pilih Event / Kegiatan</label>
+              <select id="exportEventSelect"></select>
+            </div>
+            <div style="padding-top:16px;">
+              <label class="chk-inline">
+                <input type="checkbox" id="exportIncludePhoto">
+                <span>Sertakan Foto Selfie</span>
+              </label>
+            </div>
+            <div style="padding-top:16px;">
+              <button type="button" class="print-btn" onclick="exportEventPdfA4()">Export PDF / Print A4</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+          <h3 style="margin:0;">Log Kehadiran</h3>
+          <button type="button" class="secondary small" onclick="resetLogFilters()">Reset Filter</button>
+        </div>
+
+        <div id="editWaktuBox" class="edit-time-box" style="display:none;">
+          <input type="hidden" id="editLogRowIndex">
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:#1e3a8a;">
+            Edit Waktu Input — <span id="editLogNamaLabel"></span>
+          </div>
+          <div class="row">
+            <div class="field" style="max-width:260px;">
+              <label for="editLogWaktuInput">Tanggal &amp; Jam Baru (WIB)</label>
+              <input type="datetime-local" id="editLogWaktuInput" step="1">
+            </div>
+            <div style="padding-top:16px;" class="row">
+              <button type="button" class="small" onclick="saveEditedLogWaktu()">Simpan Waktu</button>
+              <button type="button" class="secondary small" onclick="cancelEditLogWaktu()">Batal</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="row">
+            <div class="field" style="flex:2 1 220px;">
+              <label for="filterLogKegiatan">Kegiatan</label>
+              <select id="filterLogKegiatan" onchange="renderLogTable()">
+                <option value="ALL">Semua Kegiatan</option>
+              </select>
+            </div>
+            <div class="field" style="flex:2 1 200px;">
+              <label for="filterLogNama">Nama</label>
+              <input type="text" id="filterLogNama" placeholder="Cari nama..." oninput="renderLogTable()">
+            </div>
+            <div class="field" style="flex:1 1 140px;">
+              <label for="filterLogStatus">Status</label>
+              <select id="filterLogStatus" onchange="renderLogTable()">
+                <option value="ALL">Semua Status</option>
                 <option value="GURU">GURU</option>
                 <option value="TENDIK">TENDIK</option>
               </select>
             </div>
-            <div>
-              <button type="button" class="btn-primary" onclick="submitGtkBatch()">Simpan Daftar Nama</button>
+            <div class="field" style="flex:1 1 160px;">
+              <label for="filterLogKeterangan">Keterangan</label>
+              <select id="filterLogKeterangan" onchange="renderLogTable()">
+                <option value="ALL">Semua Keterangan</option>
+                <option value="HADIR">HADIR</option>
+                <option value="PIKET">PIKET</option>
+                <option value="DINAS LUAR">DINAS LUAR</option>
+              </select>
             </div>
           </div>
-        </div>
-
-        <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;">
-
-        <div class="filter-bar">
-          <h3 style="margin:0; flex:1 1 auto;">Daftar Guru &amp; Tendik</h3>
-          <select id="filterGtkStatus" onchange="renderGtkTable()" style="max-width:210px;">
-            <option value="ALL">Semua Status</option>
-            <option value="GURU">GURU</option>
-            <option value="TENDIK">TENDIK</option>
-          </select>
+          <div class="meta-count" id="logCountInfo">Menampilkan 0 data</div>
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Nama</th>
-                <th>Status</th>
-                <th>Aktif di Form</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="gtkTbody">
-              <tr><td colspan="4">Memuat data...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 3: Log Kehadiran & GTK Belum Mengisi -->
-    <div id="tabPanelLog" class="tab-panel" role="tabpanel">
-      <div class="card">
-        <h3>Log Kehadiran Masuk</h3>
-        <div class="filter-bar">
-          <select id="filterLogKegiatan" onchange="renderAllAttendanceViews()">
-            <option value="">Semua Kegiatan</option>
-          </select>
-          <select id="filterLogStatus" onchange="renderAllAttendanceViews()">
-            <option value="ALL">Semua Status (Guru &amp; Tendik)</option>
-            <option value="GURU">GURU</option>
-            <option value="TENDIK">TENDIK</option>
-          </select>
-          <select id="filterLogKet" onchange="renderAllAttendanceViews()">
-            <option value="ALL">Semua Keterangan</option>
-            <option value="HADIR">HADIR</option>
-            <option value="PIKET">PIKET</option>
-            <option value="DINAS LUAR">DINAS LUAR</option>
-          </select>
-          <div class="filter-actions">
-            <button type="button" class="btn-outline" onclick="exportLogsCsv()">Export CSV</button>
-            <button type="button" class="btn-primary" onclick="exportEventPdfA4()">Export PDF (A4)</button>
-          </div>
-        </div>
-
-        <div id="rekapSummaryBox" class="summary-box"></div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Waktu (WIB)</th>
+                <th>Waktu Input</th>
                 <th>Kegiatan</th>
                 <th>Status</th>
                 <th>Nama</th>
@@ -688,850 +481,721 @@
                 <th>Aksi</th>
               </tr>
             </thead>
-            <tbody id="logTbody">
-              <tr><td colspan="7">Memuat log...</td></tr>
-            </tbody>
+            <tbody id="logTableBody"></tbody>
           </table>
         </div>
       </div>
 
-      <div class="card">
-        <h3>Daftar GTK Aktif Belum Mengisi</h3>
+      <!-- SUB-HALAMAN 3B: PEGAWAI BELUM MENGISI / TAK HADIR -->
+      <div id="subpanelBelumHadir" style="display:none;">
+        <h3 style="margin-top:0;">Daftar Pegawai Aktif Belum Mengisi / Tak Hadir</h3>
+        <p style="font-size:12px;color:#64748b;margin-top:0;">Membandingkan daftar GTK berstatus <strong>Aktif (YA)</strong> dengan log kehadiran pada kegiatan yang dipilih.</p>
+
         <div class="filter-bar">
-          <input type="search" id="searchBelumMengisi" placeholder="Cari nama GTK yang belum mengisi..." oninput="renderBelumMengisi()">
+          <div class="row">
+            <div class="field" style="flex:2 1 240px;">
+              <label for="absentKegiatanSelect">Pilih Kegiatan untuk Dibandingkan</label>
+              <select id="absentKegiatanSelect" onchange="renderAbsentTable()"></select>
+            </div>
+            <div class="field" style="flex:1 1 150px;">
+              <label for="absentStatusFilter">Status</label>
+              <select id="absentStatusFilter" onchange="renderAbsentTable()">
+                <option value="ALL">Semua Status</option>
+                <option value="GURU">Hanya GURU</option>
+                <option value="TENDIK">Hanya TENDIK</option>
+              </select>
+            </div>
+            <div class="field" style="flex:2 1 200px;">
+              <label for="absentNamaSearch">Cari Nama</label>
+              <input type="text" id="absentNamaSearch" placeholder="Cari nama..." oninput="renderAbsentTable()">
+            </div>
+          </div>
+
+          <div class="stats-strip" id="absentStatsStrip"></div>
         </div>
-        <div id="belumMengisiStats" class="stats-row"></div>
+
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th style="width:54px;">No</th>
+                <th>No</th>
                 <th>Nama</th>
                 <th>Status</th>
                 <th>Keterangan</th>
               </tr>
             </thead>
-            <tbody id="belumMengisiTbody">
-              <tr><td colspan="4">Memuat data...</td></tr>
-            </tbody>
+            <tbody id="absentTableBody"></tbody>
           </table>
         </div>
       </div>
     </div>
-
-    <footer class="app-footer">Powered by Ramatloka</footer>
   </div>
 
-  <!-- Modal Preview Foto -->
-  <div id="photoModal" class="modal-backdrop" onclick="if(event.target===this) closePhotoModal()">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h4 id="photoModalTitle">Foto Selfie</h4>
-        <button type="button" class="btn-outline btn-sm" onclick="closePhotoModal()">Tutup</button>
-      </div>
-      <img id="photoModalImg" class="modal-img" src="" alt="Preview Foto Selfie">
-      <div class="modal-footer">
-        <span id="photoModalMeta" class="hint" style="margin:0;"></span>
-        <a id="photoModalDriveLink" href="#" target="_blank" class="btn-secondary btn-sm btn-link">Buka di Google Drive</a>
-      </div>
+  <footer class="app-footer">Powered by Ramatloka</footer>
+</div>
+
+<!-- MODAL PREVIEW FOTO -->
+<div id="photoModal" class="modal-backdrop" onclick="if(event.target===this) closePhotoModal()">
+  <div class="modal-card">
+    <div class="row" style="justify-content:space-between;">
+      <strong id="photoModalTitle">Foto Kehadiran</strong>
+      <button type="button" class="secondary small" onclick="closePhotoModal()">Tutup</button>
+    </div>
+    <img id="photoModalImg" class="modal-img" alt="Foto Kehadiran">
+    <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+      <a id="photoModalDriveLink" href="#" target="_blank" style="text-decoration:none;">
+        <button type="button" class="small">Buka File di Google Drive</button>
+      </a>
     </div>
   </div>
+</div>
 
-  <!-- Modal Edit Waktu Log -->
-  <div id="editTimeModal" class="modal-backdrop" onclick="if(event.target===this) closeEditTimeModal()">
-    <div class="modal-box" style="max-width:420px;">
-      <div class="modal-header">
-        <h4>Edit Waktu Input Kehadiran</h4>
-        <button type="button" class="btn-outline btn-sm" onclick="closeEditTimeModal()">Tutup</button>
-      </div>
-      <form onsubmit="handleSaveLogTime(event)">
-        <input type="hidden" id="editLogRowIndex" value="">
-        <div style="margin-bottom:10px;">
-          <label>Nama GTK</label>
-          <div id="editLogNamaInfo" style="font-size:14px; font-weight:600; padding:6px 0;"></div>
-        </div>
-        <div style="margin-bottom:14px;">
-          <label for="editLogTimeInput">Tanggal &amp; Jam Baru (WIB) *</label>
-          <input type="datetime-local" id="editLogTimeInput" step="1" required>
-        </div>
-        <div style="display:flex; justify-content:flex-end; gap:8px;">
-          <button type="button" class="btn-outline" onclick="closeEditTimeModal()">Batal</button>
-          <button type="submit" class="btn-primary" id="btnSaveLogTime">Simpan Waktu</button>
-        </div>
-      </form>
-    </div>
-  </div>
+<!-- DOKUMEN CETAK A4 PORTRAIT -->
+<div id="printSheetArea"></div>
 
-  <div id="toast" class="toast"></div>
+<div id="toast" class="toast"></div>
 
-  <script src="./config.js"></script>
-  <script>
-    var API_URL = (window.SIKAT_CONFIG && window.SIKAT_CONFIG.API_URL) || '';
+<script src="./config.js"></script>
+<script>
+  var API_URL = (window.SIKAT_CONFIG && window.SIKAT_CONFIG.API_URL) || '';
 
-    function apiGet(params) {
-      var qs = new URLSearchParams(params).toString();
-      return fetch(API_URL + '?' + qs, { method: 'GET' }).then(function (r) {
-        return r.json();
-      });
+  function apiGet(params) {
+    var qs = new URLSearchParams(params).toString();
+    return fetch(API_URL + '?' + qs, { method: 'GET' }).then(function (r) {
+      return r.json();
+    });
+  }
+
+  function apiPost(bodyObj) {
+    return fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(bodyObj)
+    }).then(function (r) {
+      return r.json();
+    });
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+
+  let PIN = '';
+  let STATE = { gtkList: [], kegiatanList: [], logs: [], serverTimeWib: '' };
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.style.display = 'none', 2800);
+  }
+
+  function copyText(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(msg || 'Tersalin!')).catch(() => fallbackCopy(text, msg));
+    } else {
+      fallbackCopy(text, msg);
+    }
+  }
+
+  function fallbackCopy(text, msg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast(msg || 'Tersalin!'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function getPublicFormUrl() {
+    const inputVal = document.getElementById('formUrlInput').value.trim();
+    if (inputVal) return inputVal;
+    return new URL('./index.html', window.location.href).href;
+  }
+
+  function copyWaTemplate() {
+    const url = getPublicFormUrl();
+    const aktif = STATE.kegiatanList.filter(k => k.statusEfektif === 'AKTIF').map(k => {
+      return k.tanggalLabel ? `${k.nama} (${k.tanggalLabel})` : k.nama;
+    });
+    const infoKeg = aktif.length ? `\nKegiatan aktif: *${aktif.join(', ')}*` : '';
+    const msg = `Assalamu'alaikum Wr. Wb.\nSilakan mengisi form kehadiran GTK melalui tautan berikut:${infoKeg}\n${url}`;
+    copyText(msg, 'Pesan WA disalin!');
+  }
+
+  function extractDriveFileId(url) {
+    if (!url) return '';
+    const m1 = String(url).match(/\/d\/([a-zA-Z0-9_-]+)/);
+    if (m1) return m1[1];
+    const m2 = String(url).match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (m2) return m2[1];
+    return '';
+  }
+
+  function getDirectImageSrc(url) {
+    const id = extractDriveFileId(url);
+    return id ? `https://lh3.googleusercontent.com/d/${id}=w800` : url;
+  }
+
+  function openPhotoModal(nama, url) {
+    document.getElementById('photoModalTitle').textContent = 'Foto Kehadiran — ' + nama;
+    document.getElementById('photoModalImg').src = getDirectImageSrc(url);
+    document.getElementById('photoModalDriveLink').href = url;
+    document.getElementById('photoModal').style.display = 'flex';
+  }
+
+  function closePhotoModal() {
+    document.getElementById('photoModal').style.display = 'none';
+    document.getElementById('photoModalImg').src = '';
+  }
+
+  function doLogin() {
+    const pin = document.getElementById('pinInput').value.trim();
+    const errEl = document.getElementById('loginErr');
+    errEl.textContent = '';
+    if (!pin) {
+      errEl.textContent = 'PIN wajib diisi.';
+      return;
+    }
+    if (!API_URL || API_URL.indexOf('GANTI_DENGAN') === 0) {
+      errEl.textContent = 'API_URL di config.js belum diatur.';
+      return;
     }
 
-    function apiPost(bodyObj) {
-      return fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(bodyObj)
-      }).then(function (r) {
-        return r.json();
-      });
-    }
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
-      });
-    }
-
-    var PIN = '';
-    var STATE = {
-      gtkList: [],
-      kegiatanList: [],
-      logs: [],
-      serverTimeWib: ''
-    };
-    var CURRENT_FILTERED_LOGS = [];
-
-    function showToast(msg) {
-      var el = document.getElementById('toast');
-      el.textContent = msg;
-      el.style.display = 'block';
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(function () {
-        el.style.display = 'none';
-      }, 3200);
-    }
-
-    function getFormShareUrl() {
-      var linkEl = document.getElementById('formDirectLink');
-      if (linkEl && linkEl.href) return linkEl.href;
-      return new URL('./index.html', window.location.href).href;
-    }
-
-    function copyFormUrl() {
-      var shareUrl = getFormShareUrl();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareUrl).then(function () {
-          showToast('Link Form disalin: ' + shareUrl);
-        }).catch(function () {
-          fallbackCopyText(shareUrl);
-        });
-      } else {
-        fallbackCopyText(shareUrl);
-      }
-    }
-
-    function fallbackCopyText(text) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Link Form disalin: ' + text);
-      } catch (e) {
-        showToast('Salin manual: ' + text);
-      }
-      document.body.removeChild(ta);
-    }
-
-    function switchAdminTab(tabName) {
-      var tabs = [
-        { key: 'kegiatan', btnId: 'tabBtnKegiatan', panelId: 'tabPanelKegiatan' },
-        { key: 'gtk', btnId: 'tabBtnGtk', panelId: 'tabPanelGtk' },
-        { key: 'log', btnId: 'tabBtnLog', panelId: 'tabPanelLog' }
-      ];
-
-      tabs.forEach(function (t) {
-        var isActive = (t.key === tabName);
-        var btn = document.getElementById(t.btnId);
-        var panel = document.getElementById(t.panelId);
-        if (btn) {
-          btn.classList.toggle('active', isActive);
-          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        }
-        if (panel) {
-          panel.classList.toggle('active', isActive);
-        }
-      });
-    }
-
-    function loginAdmin() {
-      var pinVal = document.getElementById('pinInput').value.trim();
-      var errEl = document.getElementById('loginErr');
-      errEl.textContent = '';
-      if (!pinVal) {
-        errEl.textContent = 'PIN wajib diisi.';
+    apiGet({ action: 'adminBootstrap', pin: pin }).then(res => {
+      if (!res.ok) {
+        errEl.textContent = res.message || 'PIN salah.';
         return;
       }
-      if (!API_URL || API_URL.indexOf('GANTI_DENGAN') === 0) {
-        errEl.textContent = 'API_URL di config.js belum diatur.';
-        return;
-      }
+      PIN = pin;
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('appView').style.display = 'block';
+      applyData(res);
+    }).catch(() => {
+      errEl.textContent = 'Gagal menghubungi server API.';
+    });
+  }
 
-      apiGet({ action: 'adminBootstrap', pin: pinVal }).then(function (res) {
-        if (!res.ok) {
-          errEl.textContent = res.message || 'PIN salah.';
-          return;
-        }
-        PIN = pinVal;
-        document.getElementById('loginBox').style.display = 'none';
-        document.getElementById('dashboardBox').style.display = 'block';
-        switchAdminTab('kegiatan');
-        applyBootstrapData(res);
-      }).catch(function () {
-        errEl.textContent = 'Gagal menghubungi server API.';
-      });
-    }
-
-    function refreshAll() {
-      if (!PIN) return;
-      apiGet({ action: 'adminBootstrap', pin: PIN }).then(function (res) {
-        if (!res.ok) {
-          showToast(res.message || 'Gagal memuat ulang data.');
-          return;
-        }
-        applyBootstrapData(res);
+  function refreshAll() {
+    if (!PIN) return;
+    apiGet({ action: 'adminBootstrap', pin: PIN }).then(res => {
+      if (res.ok) {
+        applyData(res);
         showToast('Data diperbarui.');
-      }).catch(function () {
-        showToast('Gagal memperbarui data.');
-      });
-    }
-
-    function applyBootstrapData(res) {
-      STATE.gtkList = res.gtkList || [];
-      STATE.kegiatanList = res.kegiatanList || [];
-      STATE.logs = res.logs || [];
-      STATE.serverTimeWib = res.serverTimeWib || '';
-
-      document.getElementById('serverTimeText').textContent = 'Waktu Server: ' + STATE.serverTimeWib;
-      if (res.spreadsheetUrl) document.getElementById('sheetLink').href = res.spreadsheetUrl;
-
-      var driveBtn = document.getElementById('driveLink');
-      if (res.driveRootFolderUrl) {
-        driveBtn.href = res.driveRootFolderUrl;
-        driveBtn.style.display = 'inline-flex';
       } else {
-        driveBtn.style.display = 'none';
+        showToast(res.message || 'Gagal memuat ulang data.');
       }
+    }).catch(() => {
+      showToast('Gagal memperbarui data.');
+    });
+  }
 
-      populateKegiatanFilter();
-      renderKegiatanTable();
-      renderGtkTable();
-      renderAllAttendanceViews();
+  function applyData(res) {
+    STATE = res;
+    const publicFormUrl = new URL('./index.html', window.location.href).href;
+
+    document.getElementById('clockWib').textContent = 'Waktu server: ' + res.serverTimeWib;
+    document.getElementById('formUrlInput').value = publicFormUrl;
+    document.getElementById('openFormLink').href = publicFormUrl;
+
+    const sheetLink = document.getElementById('openSheetLink');
+    if (res.spreadsheetUrl) {
+      sheetLink.href = res.spreadsheetUrl;
+      sheetLink.style.display = 'inline-block';
+    } else {
+      sheetLink.style.display = 'none';
     }
 
-    function populateKegiatanFilter() {
-      var sel = document.getElementById('filterLogKegiatan');
-      var prevVal = sel.value;
-      var names = [];
-      var seen = {};
+    const driveLink = document.getElementById('openDriveLink');
+    if (res.driveRootFolderUrl) {
+      driveLink.href = res.driveRootFolderUrl;
+      driveLink.style.display = 'inline-block';
+    } else {
+      driveLink.style.display = 'none';
+    }
 
-      STATE.kegiatanList.forEach(function (k) {
-        if (k.nama && !seen[k.nama]) {
-          seen[k.nama] = true;
-          names.push(k.nama);
-        }
-      });
-      STATE.logs.forEach(function (l) {
-        if (l.kegiatan && !seen[l.kegiatan]) {
-          seen[l.kegiatan] = true;
-          names.push(l.kegiatan);
-        }
-      });
+    cancelEditLogWaktu();
+    renderKegiatanTable();
+    renderGtkTable();
+    populateLogKegiatanFilter();
+    populateExportEventSelect();
+    renderLogTable();
+    populateAbsentKegiatanSelect();
+    renderAbsentTable();
+  }
 
-      sel.innerHTML = '<option value="">Semua Kegiatan</option>' +
-        names.map(function (n) {
-          return '<option value="' + escapeAttr(n) + '">' + escapeHtml(n) + '</option>';
-        }).join('');
+  function switchTab(name) {
+    ['kegiatan', 'gtk', 'log'].forEach(t => {
+      document.getElementById('panel' + t.charAt(0).toUpperCase() + t.slice(1)).style.display = (t === name) ? 'block' : 'none';
+      document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('active', t === name);
+    });
+  }
 
-      if (prevVal && seen[prevVal]) {
-        sel.value = prevVal;
-      } else if (names.length > 0 && !prevVal) {
-        var aktifKeg = STATE.kegiatanList.find(function (k) { return k.statusEfektif === 'AKTIF'; });
-        sel.value = aktifKeg ? aktifKeg.nama : names[0];
+  function switchLogSubtab(sub) {
+    const isHadir = sub === 'hadir';
+    document.getElementById('subpanelHadir').style.display = isHadir ? 'block' : 'none';
+    document.getElementById('subpanelBelumHadir').style.display = isHadir ? 'none' : 'block';
+    document.getElementById('subtabHadir').classList.toggle('active', isHadir);
+    document.getElementById('subtabBelumHadir').classList.toggle('active', !isHadir);
+    if (!isHadir) renderAbsentTable();
+  }
+
+  function renderKegiatanTable() {
+    const tbody = document.getElementById('kegTableBody');
+    if (!STATE.kegiatanList.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="color:#64748b;">Belum ada jadwal kegiatan.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = STATE.kegiatanList.map(k => {
+      const badgeClass = k.statusEfektif === 'AKTIF' ? 'b-aktif'
+        : (k.statusEfektif === 'TERJADWAL' ? 'b-terjadwal' : 'b-selesai');
+      return `
+        <tr>
+          <td><strong>${escapeHtml(k.nama)}</strong></td>
+          <td>${escapeHtml(k.mulaiLabel)}<br><small style="color:#64748b;">s/d ${escapeHtml(k.selesaiLabel)}</small></td>
+          <td>${escapeHtml(k.mode)}</td>
+          <td><span class="badge ${badgeClass}">${escapeHtml(k.statusEfektif)}</span></td>
+          <td>
+            <button type="button" class="secondary small" onclick='editKegiatan(${JSON.stringify(k)})'>Edit</button>
+            <button type="button" class="secondary small" onclick="quickMode(${k.rowIndex}, 'PAKSA_AKTIF')">Paksa Aktif</button>
+            <button type="button" class="secondary small" onclick="quickMode(${k.rowIndex}, 'DITUTUP')">Tutup</button>
+            <button type="button" class="danger small" onclick="hapusKegiatan(${k.rowIndex})">Hapus</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function editKegiatan(k) {
+    switchTab('kegiatan');
+    document.getElementById('kegFormTitle').textContent = 'Edit Jadwal Kegiatan';
+    document.getElementById('kegRowIndex').value = k.rowIndex;
+    document.getElementById('kegNama').value = k.nama;
+    document.getElementById('kegMulai').value = k.mulaiIso;
+    document.getElementById('kegSelesai').value = k.selesaiIso;
+    document.getElementById('kegMode').value = k.mode;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetKegiatanForm() {
+    document.getElementById('kegFormTitle').textContent = 'Tambah Jadwal Kegiatan (WIB)';
+    document.getElementById('kegRowIndex').value = '';
+    document.getElementById('kegNama').value = '';
+    document.getElementById('kegMulai').value = '';
+    document.getElementById('kegSelesai').value = '';
+    document.getElementById('kegMode').value = 'OTOMATIS';
+  }
+
+  function submitKegiatan() {
+    const payload = {
+      rowIndex: document.getElementById('kegRowIndex').value || null,
+      nama: document.getElementById('kegNama').value,
+      mulai: document.getElementById('kegMulai').value,
+      selesai: document.getElementById('kegSelesai').value,
+      mode: document.getElementById('kegMode').value
+    };
+    apiPost({ action: 'saveKegiatan', pin: PIN, payload: payload }).then(res => {
+      showToast(res.message);
+      if (res.ok) {
+        resetKegiatanForm();
+        refreshAll();
       }
-    }
+    }).catch(() => showToast('Gagal menyimpan kegiatan.'));
+  }
 
-    function renderKegiatanTable() {
-      var tbody = document.getElementById('kegiatanTbody');
-      if (!STATE.kegiatanList.length) {
-        tbody.innerHTML = '<tr><td colspan="5">Belum ada jadwal kegiatan.</td></tr>';
-        return;
+  function quickMode(rowIndex, mode) {
+    apiPost({ action: 'setKegiatanMode', pin: PIN, rowIndex: rowIndex, mode: mode }).then(res => {
+      showToast(res.message);
+      if (res.ok) refreshAll();
+    }).catch(() => showToast('Gagal mengubah mode kegiatan.'));
+  }
+
+  function hapusKegiatan(rowIndex) {
+    if (!confirm('Hapus jadwal kegiatan ini?')) return;
+    apiPost({ action: 'deleteKegiatan', pin: PIN, rowIndex: rowIndex }).then(res => {
+      showToast(res.message);
+      if (res.ok) refreshAll();
+    }).catch(() => showToast('Gagal menghapus kegiatan.'));
+  }
+
+  function submitGtkBatch() {
+    const raw = document.getElementById('gtkBatchInput').value;
+    const defStatus = document.getElementById('gtkDefaultStatus').value;
+    apiPost({ action: 'addGtkBatch', pin: PIN, rawText: raw, defaultStatus: defStatus }).then(res => {
+      showToast(res.message);
+      if (res.ok) {
+        document.getElementById('gtkBatchInput').value = '';
+        refreshAll();
       }
+    }).catch(() => showToast('Gagal menambahkan data GTK.'));
+  }
 
-      tbody.innerHTML = STATE.kegiatanList.map(function (k) {
-        var statusBadgeClass = 'b-selesai';
-        if (k.statusEfektif === 'AKTIF') statusBadgeClass = 'b-aktif';
-        else if (k.statusEfektif === 'TERJADWAL') statusBadgeClass = 'b-terjadwal';
-        else if (k.statusEfektif === 'DITUTUP') statusBadgeClass = 'b-ditutup';
+  function toggleGtk(rowIndex) {
+    apiPost({ action: 'toggleGtkAktif', pin: PIN, rowIndex: rowIndex }).then(function(res) {
+      showToast(res.message);
+      if (res.ok) refreshAll();
+    }).catch(() => showToast('Gagal mengubah status GTK.'));
+  }
 
-        var modeBadgeClass = k.mode === 'PAKSA_AKTIF' ? 'b-paksa' : 'b-terjadwal';
+  function hapusGtk(rowIndex) {
+    if (!confirm('Hapus data GTK ini?')) return;
+    apiPost({ action: 'deleteGtk', pin: PIN, rowIndex: rowIndex }).then(function(res) {
+      showToast(res.message);
+      if (res.ok) refreshAll();
+    }).catch(() => showToast('Gagal menghapus data GTK.'));
+  }
 
-        return '<tr>' +
-          '<td><strong>' + escapeHtml(k.nama) + '</strong></td>' +
-          '<td>' + escapeHtml(k.mulaiLabel) + ' s/d ' + escapeHtml(k.selesaiLabel) + '</td>' +
-          '<td><span class="badge ' + modeBadgeClass + '">' + escapeHtml(k.mode) + '</span></td>' +
-          '<td><span class="badge ' + statusBadgeClass + '">' + escapeHtml(k.statusEfektif) + '</span></td>' +
-          '<td>' +
-            '<div class="actions-cell">' +
-              '<button type="button" class="btn-outline btn-sm" onclick=\'editKegiatan(' + JSON.stringify(k) + ')\'>Edit</button>' +
-              '<button type="button" class="btn-secondary btn-sm" onclick="setModeKegiatan(' + k.rowIndex + ', \'PAKSA_AKTIF\')">Paksa Aktif</button>' +
-              '<button type="button" class="btn-outline btn-sm" onclick="setModeKegiatan(' + k.rowIndex + ', \'OTOMATIS\')">Otomatis</button>' +
-              '<button type="button" class="btn-outline btn-sm" onclick="setModeKegiatan(' + k.rowIndex + ', \'DITUTUP\')">Tutup</button>' +
-              '<button type="button" class="btn-danger btn-sm" onclick="hapusKegiatan(' + k.rowIndex + ')">Hapus</button>' +
-            '</div>' +
-          '</td>' +
-        '</tr>';
-      }).join('');
+  function renderGtkTable() {
+    const filter = document.getElementById('filterGtkStatus').value;
+    const list = STATE.gtkList.filter(g => filter === 'ALL' || g.status === filter);
+    const tbody = document.getElementById('gtkTableBody');
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="4" style="color:#64748b;">Belum ada data GTK.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = list.map(g => `
+      <tr>
+        <td>${escapeHtml(g.nama)}</td>
+        <td><strong>${escapeHtml(g.status)}</strong></td>
+        <td><span class="badge ${g.aktif === 'YA' ? 'b-aktif' : 'b-selesai'}">${escapeHtml(g.aktif)}</span></td>
+        <td>
+          <button type="button" class="secondary small" onclick="toggleGtk(${g.rowIndex})">Toggle Aktif</button>
+          <button type="button" class="danger small" onclick="hapusGtk(${g.rowIndex})">Hapus</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function collectAllEventNames() {
+    const setKeg = new Set();
+    (STATE.kegiatanList || []).forEach(k => { if (k.nama) setKeg.add(k.nama); });
+    (STATE.logs || []).forEach(l => { if (l.kegiatan) setKeg.add(l.kegiatan); });
+    return Array.from(setKeg).sort((a, b) => a.localeCompare(b, 'id'));
+  }
+
+  function populateLogKegiatanFilter() {
+    const sel = document.getElementById('filterLogKegiatan');
+    const prevVal = sel.value;
+    const names = collectAllEventNames();
+
+    sel.innerHTML = ['<option value="ALL">Semua Kegiatan</option>']
+      .concat(names.map(nama => `<option value="${escapeAttr(nama)}">${escapeHtml(nama)}</option>`))
+      .join('');
+
+    if (Array.from(sel.options).some(o => o.value === prevVal)) {
+      sel.value = prevVal;
+    } else {
+      sel.value = 'ALL';
+    }
+  }
+
+  function populateExportEventSelect() {
+    const sel = document.getElementById('exportEventSelect');
+    const prevVal = sel.value;
+    const names = collectAllEventNames();
+
+    if (!names.length) {
+      sel.innerHTML = '<option value="">-- Belum ada event / kegiatan --</option>';
+      return;
     }
 
-    function editKegiatan(k) {
-      switchAdminTab('kegiatan');
-      document.getElementById('kegRowIndex').value = k.rowIndex;
-      document.getElementById('kegNama').value = k.nama;
-      document.getElementById('kegMulai').value = k.mulaiIso || '';
-      document.getElementById('kegSelesai').value = k.selesaiIso || '';
-      document.getElementById('kegMode').value = k.mode || 'OTOMATIS';
-      document.getElementById('btnSimpanKeg').textContent = 'Update Kegiatan';
-      document.getElementById('btnBatalEditKeg').style.display = 'inline-flex';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    sel.innerHTML = names.map(nama =>
+      `<option value="${escapeAttr(nama)}">${escapeHtml(nama)}</option>`
+    ).join('');
+
+    const filterKegVal = document.getElementById('filterLogKegiatan').value;
+    if (filterKegVal && filterKegVal !== 'ALL' && names.includes(filterKegVal)) {
+      sel.value = filterKegVal;
+    } else if (prevVal && names.includes(prevVal)) {
+      sel.value = prevVal;
+    } else {
+      const aktifPertama = (STATE.kegiatanList || []).find(k => k.statusEfektif === 'AKTIF');
+      sel.value = aktifPertama ? aktifPertama.nama : names[0];
+    }
+  }
+
+  function exportEventPdfA4() {
+    const eventName = document.getElementById('exportEventSelect').value;
+    if (!eventName) {
+      showToast('Pilih event / kegiatan terlebih dahulu.');
+      return;
     }
 
-    function resetKegiatanForm() {
-      document.getElementById('kegRowIndex').value = '';
-      document.getElementById('kegiatanForm').reset();
-      document.getElementById('btnSimpanKeg').textContent = 'Simpan Kegiatan';
-      document.getElementById('btnBatalEditKeg').style.display = 'none';
+    const includePhoto = document.getElementById('exportIncludePhoto').checked;
+    const kegMeta = (STATE.kegiatanList || []).find(k => k.nama === eventName) || {};
+    const jamKegiatan = kegMeta.jamRentangWib || '-';
+    const tanggalKegiatan = kegMeta.tanggalLabel || '-';
+
+    const rows = (STATE.logs || [])
+      .filter(l => String(l.kegiatan) === eventName)
+      .slice()
+      .reverse();
+
+    let jumlahGuru = 0;
+    let jumlahTendik = 0;
+    let countHadir = 0;
+    let countPiket = 0;
+    let countDinasLuar = 0;
+
+    rows.forEach(r => {
+      const st = String(r.status || '').toUpperCase();
+      if (st === 'GURU') jumlahGuru++;
+      else if (st === 'TENDIK') jumlahTendik++;
+
+      const ket = String(r.keterangan || '').toUpperCase();
+      if (ket === 'HADIR') countHadir++;
+      else if (ket === 'PIKET') countPiket++;
+      else if (ket === 'DINAS LUAR') countDinasLuar++;
+    });
+
+    const totalHadir = rows.length;
+    const colSpanCount = includePhoto ? 6 : 5;
+
+    const tableRowsHtml = rows.length
+      ? rows.map((r, idx) => {
+          const photoCell = includePhoto
+            ? `<td style="text-align:center;">${
+                r.fotoUrl
+                  ? `<img class="pdf-selfie-img" src="${escapeAttr(getDirectImageSrc(r.fotoUrl))}" alt="Foto">`
+                  : '-'
+              }</td>`
+            : '';
+          return `
+            <tr>
+              <td style="text-align:center;">${idx + 1}</td>
+              <td><strong>${escapeHtml(r.nama)}</strong></td>
+              <td>${escapeHtml(r.status)}</td>
+              <td>${escapeHtml(r.keterangan)}</td>
+              <td>${escapeHtml(r.waktu)}</td>
+              ${photoCell}
+            </tr>
+          `;
+        }).join('')
+      : `<tr><td colspan="${colSpanCount}" style="text-align:center;color:#64748b;">Belum ada data kehadiran tercatat untuk kegiatan ini.</td></tr>`;
+
+    const photoThHtml = includePhoto ? `<th style="width:82px;text-align:center;">Foto</th>` : '';
+
+    document.getElementById('printSheetArea').innerHTML = `
+      <div class="pdf-header">
+        <div class="pdf-brand">SIKAT</div>
+        <div class="pdf-subbrand">Sistem Informasi Kehadiran dan Aktivitas GTK</div>
+        <div class="pdf-event-meta">
+          <div><strong>Nama Kegiatan:</strong> ${escapeHtml(eventName)}</div>
+          <div><strong>Tanggal Kegiatan:</strong> ${escapeHtml(tanggalKegiatan)} &nbsp;|&nbsp; <strong>Jam Kegiatan:</strong> ${escapeHtml(jamKegiatan)}</div>
+        </div>
+      </div>
+
+      <div class="pdf-summary-grid">
+        <div class="pdf-summary-box">
+          <div class="pdf-summary-label">Jumlah Hadir / Tercatat</div>
+          <div class="pdf-summary-val">${totalHadir}</div>
+        </div>
+        <div class="pdf-summary-box">
+          <div class="pdf-summary-label">Jumlah Guru Hadir</div>
+          <div class="pdf-summary-val">${jumlahGuru}</div>
+        </div>
+        <div class="pdf-summary-box">
+          <div class="pdf-summary-label">Jumlah Tendik Hadir</div>
+          <div class="pdf-summary-val">${jumlahTendik}</div>
+        </div>
+      </div>
+
+      <div class="pdf-ket-note">
+        <strong>Rincian Keterangan:</strong> HADIR: ${countHadir} &nbsp;|&nbsp; PIKET: ${countPiket} &nbsp;|&nbsp; DINAS LUAR: ${countDinasLuar}
+      </div>
+
+      <table class="pdf-table">
+        <thead>
+          <tr>
+            <th style="width:38px;text-align:center;">No</th>
+            <th>Nama</th>
+            <th style="width:82px;">Status</th>
+            <th style="width:105px;">Keterangan</th>
+            <th style="width:155px;">Catatan Waktu</th>
+            ${photoThHtml}
+          </tr>
+        </thead>
+        <tbody>
+          ${tableRowsHtml}
+        </tbody>
+      </table>
+
+      <div class="pdf-footer">
+        Dicetak dari Dashboard Admin SIKAT • ${escapeHtml(STATE.serverTimeWib || '')} &nbsp;|&nbsp; <span style="font-weight:500;">Powered by Ramatloka</span>
+      </div>
+    `;
+
+    window.print();
+  }
+
+  function resetLogFilters() {
+    document.getElementById('filterLogKegiatan').value = 'ALL';
+    document.getElementById('filterLogNama').value = '';
+    document.getElementById('filterLogStatus').value = 'ALL';
+    document.getElementById('filterLogKeterangan').value = 'ALL';
+    renderLogTable();
+  }
+
+  function openEditLogWaktu(rowIndex, nama, waktuIso) {
+    document.getElementById('editLogRowIndex').value = rowIndex;
+    document.getElementById('editLogNamaLabel').textContent = nama;
+    document.getElementById('editLogWaktuInput').value = waktuIso || '';
+    document.getElementById('editWaktuBox').style.display = 'block';
+  }
+
+  function cancelEditLogWaktu() {
+    document.getElementById('editLogRowIndex').value = '';
+    document.getElementById('editLogNamaLabel').textContent = '';
+    document.getElementById('editLogWaktuInput').value = '';
+    document.getElementById('editWaktuBox').style.display = 'none';
+  }
+
+  function saveEditedLogWaktu() {
+    const rowIndex = document.getElementById('editLogRowIndex').value;
+    const newVal = document.getElementById('editLogWaktuInput').value;
+    if (!rowIndex || !newVal) {
+      showToast('Pilih tanggal dan jam baru terlebih dahulu.');
+      return;
     }
-
-    function handleSaveKegiatan(e) {
-      e.preventDefault();
-      var payload = {
-        rowIndex: document.getElementById('kegRowIndex').value ? Number(document.getElementById('kegRowIndex').value) : null,
-        nama: document.getElementById('kegNama').value.trim(),
-        mulai: document.getElementById('kegMulai').value,
-        selesai: document.getElementById('kegSelesai').value,
-        mode: document.getElementById('kegMode').value
-      };
-
-      apiPost({ action: 'saveKegiatan', pin: PIN, payload: payload }).then(function (res) {
-        showToast(res.message);
-        if (res.ok) {
-          resetKegiatanForm();
-          refreshAll();
-        }
-      }).catch(function () {
-        showToast('Gagal menyimpan kegiatan.');
-      });
-    }
-
-    function setModeKegiatan(rowIndex, mode) {
-      apiPost({ action: 'setKegiatanMode', pin: PIN, rowIndex: rowIndex, mode: mode }).then(function (res) {
-        showToast(res.message);
-        if (res.ok) refreshAll();
-      }).catch(function () {
-        showToast('Gagal mengubah mode kegiatan.');
-      });
-    }
-
-    function hapusKegiatan(rowIndex) {
-      if (!confirm('Hapus jadwal kegiatan ini?')) return;
-      apiPost({ action: 'deleteKegiatan', pin: PIN, rowIndex: rowIndex }).then(function (res) {
-        showToast(res.message);
-        if (res.ok) refreshAll();
-      }).catch(function () {
-        showToast('Gagal menghapus kegiatan.');
-      });
-    }
-
-    function submitGtkBatch() {
-      var rawText = document.getElementById('gtkBatchInput').value;
-      var defaultStatus = document.getElementById('gtkDefaultStatus').value;
-      apiPost({
-        action: 'addGtkBatch',
-        pin: PIN,
-        rawText: rawText,
-        defaultStatus: defaultStatus
-      }).then(function (res) {
-        showToast(res.message);
-        if (res.ok) {
-          document.getElementById('gtkBatchInput').value = '';
-          refreshAll();
-        }
-      }).catch(function () {
-        showToast('Gagal menambahkan data GTK.');
-      });
-    }
-
-    function toggleGtk(rowIndex) {
-      apiPost({ action: 'toggleGtkAktif', pin: PIN, rowIndex: rowIndex }).then(function (res) {
-        showToast(res.message);
-        if (res.ok) refreshAll();
-      }).catch(function () {
-        showToast('Gagal mengubah status GTK.');
-      });
-    }
-
-    function hapusGtk(rowIndex) {
-      if (!confirm('Hapus data GTK ini?')) return;
-      apiPost({ action: 'deleteGtk', pin: PIN, rowIndex: rowIndex }).then(function (res) {
-        showToast(res.message);
-        if (res.ok) refreshAll();
-      }).catch(function () {
-        showToast('Gagal menghapus data GTK.');
-      });
-    }
-
-    function renderGtkTable() {
-      var filterStatus = document.getElementById('filterGtkStatus').value;
-      var tbody = document.getElementById('gtkTbody');
-      var rows = STATE.gtkList.filter(function (g) {
-        return filterStatus === 'ALL' || g.status === filterStatus;
-      });
-
-      if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="4">Tidak ada data GTK.</td></tr>';
-        return;
+    apiPost({ action: 'updateLogWaktu', pin: PIN, rowIndex: Number(rowIndex), newDateTimeLocal: newVal }).then(res => {
+      showToast(res.message);
+      if (res.ok) {
+        cancelEditLogWaktu();
+        refreshAll();
       }
+    }).catch(() => showToast('Gagal memperbarui waktu.'));
+  }
 
-      tbody.innerHTML = rows.map(function (g) {
-        var aktifBadge = g.aktif === 'YA'
-          ? '<span class="badge b-aktif">YA</span>'
-          : '<span class="badge b-selesai">TIDAK</span>';
-        return '<tr>' +
-          '<td><strong>' + escapeHtml(g.nama) + '</strong></td>' +
-          '<td>' + escapeHtml(g.status) + '</td>' +
-          '<td>' + aktifBadge + '</td>' +
-          '<td>' +
-            '<div class="actions-cell">' +
-              '<button type="button" class="btn-outline btn-sm" onclick="toggleGtk(' + g.rowIndex + ')">Toggle Aktif</button>' +
-              '<button type="button" class="btn-danger btn-sm" onclick="hapusGtk(' + g.rowIndex + ')">Hapus</button>' +
-            '</div>' +
-          '</td>' +
-        '</tr>';
-      }).join('');
+  function renderLogTable() {
+    const tbody = document.getElementById('logTableBody');
+    const countInfo = document.getElementById('logCountInfo');
+    const allLogs = STATE.logs || [];
+
+    const fKeg = document.getElementById('filterLogKegiatan').value;
+    const fNama = document.getElementById('filterLogNama').value.trim().toLowerCase();
+    const fStatus = document.getElementById('filterLogStatus').value;
+    const fKet = document.getElementById('filterLogKeterangan').value;
+
+    const filtered = allLogs.filter(l => {
+      if (fKeg !== 'ALL' && String(l.kegiatan) !== fKeg) return false;
+      if (fNama && !String(l.nama || '').toLowerCase().includes(fNama)) return false;
+      if (fStatus !== 'ALL' && String(l.status || '').toUpperCase() !== fStatus) return false;
+      if (fKet !== 'ALL' && String(l.keterangan || '').toUpperCase() !== fKet) return false;
+      return true;
+    });
+
+    countInfo.textContent = `Menampilkan ${filtered.length} dari ${allLogs.length} data log terbaru`;
+
+    if (!filtered.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="color:#64748b;">Tidak ada data log yang cocok dengan filter.</td></tr>';
+      return;
     }
 
-    function getFilteredLogs() {
-      var kegFilter = document.getElementById('filterLogKegiatan').value;
-      var statusFilter = document.getElementById('filterLogStatus').value;
-      var ketFilter = document.getElementById('filterLogKet').value;
+    tbody.innerHTML = filtered.map(l => {
+      const fotoBtnHtml = l.fotoUrl
+        ? `<button type="button" class="secondary small" onclick='openPhotoModal(${JSON.stringify(l.nama)}, ${JSON.stringify(l.fotoUrl)})'>Lihat Foto</button>`
+        : `<span style="color:#94a3b8;font-size:12px;">-</span>`;
 
-      return STATE.logs.filter(function (l) {
-        if (kegFilter && l.kegiatan !== kegFilter) return false;
-        if (statusFilter !== 'ALL' && l.status !== statusFilter) return false;
-        if (ketFilter !== 'ALL' && l.keterangan !== ketFilter) return false;
-        return true;
-      });
+      return `
+        <tr>
+          <td>${escapeHtml(l.waktu)}</td>
+          <td>${escapeHtml(l.kegiatan)}</td>
+          <td>${escapeHtml(l.status)}</td>
+          <td><strong>${escapeHtml(l.nama)}</strong></td>
+          <td>${escapeHtml(l.keterangan)}</td>
+          <td>${fotoBtnHtml}</td>
+          <td>
+            <button type="button" class="secondary small" onclick='openEditLogWaktu(${l.rowIndex}, ${JSON.stringify(l.nama)}, ${JSON.stringify(l.waktuInputIso)})'>Edit Waktu</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function populateAbsentKegiatanSelect() {
+    const sel = document.getElementById('absentKegiatanSelect');
+    const prevVal = sel.value;
+    const kegNames = collectAllEventNames();
+
+    if (!kegNames.length) {
+      sel.innerHTML = '<option value="">-- Belum ada kegiatan --</option>';
+      return;
     }
 
-    function renderAllAttendanceViews() {
-      CURRENT_FILTERED_LOGS = getFilteredLogs();
-      renderRekapSummary(CURRENT_FILTERED_LOGS);
-      renderLogTable(CURRENT_FILTERED_LOGS);
-      renderBelumMengisi();
+    sel.innerHTML = kegNames.map(nama =>
+      `<option value="${escapeAttr(nama)}">${escapeHtml(nama)}</option>`
+    ).join('');
+
+    if (prevVal && kegNames.includes(prevVal)) {
+      sel.value = prevVal;
+    } else {
+      const aktifPertama = (STATE.kegiatanList || []).find(k => k.statusEfektif === 'AKTIF');
+      sel.value = aktifPertama ? aktifPertama.nama : kegNames[0];
+    }
+  }
+
+  function renderAbsentTable() {
+    const selKeg = document.getElementById('absentKegiatanSelect').value;
+    const statusFilter = document.getElementById('absentStatusFilter').value;
+    const nameQuery = document.getElementById('absentNamaSearch').value.trim().toLowerCase();
+    const tbody = document.getElementById('absentTableBody');
+    const statsEl = document.getElementById('absentStatsStrip');
+
+    if (!selKeg) {
+      statsEl.innerHTML = '';
+      tbody.innerHTML = '<tr><td colspan="4" style="color:#64748b;">Pilih kegiatan terlebih dahulu.</td></tr>';
+      return;
     }
 
-    function renderRekapSummary(logs) {
-      var box = document.getElementById('rekapSummaryBox');
-      var kegFilter = document.getElementById('filterLogKegiatan').value;
-      var statusFilter = document.getElementById('filterLogStatus').value;
+    const aktifGtk = (STATE.gtkList || [])
+      .filter(g => g.aktif === 'YA' && (statusFilter === 'ALL' || g.status === statusFilter))
+      .slice()
+      .sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
 
-      var activeGtk = STATE.gtkList.filter(function (g) {
-        if (g.aktif !== 'YA') return false;
-        if (statusFilter !== 'ALL' && g.status !== statusFilter) return false;
-        return true;
-      });
+    const sudahMasukSet = new Set(
+      (STATE.logs || [])
+        .filter(l => String(l.kegiatan) === selKeg)
+        .map(l => String(l.nama || '').trim().toLowerCase())
+    );
 
-      var totalAktif = activeGtk.length;
-      var totalGuruAktif = STATE.gtkList.filter(function (g) { return g.aktif === 'YA' && g.status === 'GURU'; }).length;
-      var totalTendikAktif = STATE.gtkList.filter(function (g) { return g.aktif === 'YA' && g.status === 'TENDIK'; }).length;
+    const belumMengisi = aktifGtk.filter(g => !sudahMasukSet.has(String(g.nama || '').trim().toLowerCase()));
+    const sudahMengisiCount = aktifGtk.length - belumMengisi.length;
 
-      var uniqueNames = {};
-      var uniqueGuru = {};
-      var uniqueTendik = {};
-      var countHadir = 0;
-      var countPiket = 0;
-      var countDinas = 0;
+    const displayed = belumMengisi.filter(g => !nameQuery || g.nama.toLowerCase().includes(nameQuery));
 
-      logs.forEach(function (l) {
-        var key = String(l.nama || '').trim().toLowerCase();
-        if (key) {
-          uniqueNames[key] = true;
-          if (l.status === 'GURU') uniqueGuru[key] = true;
-          if (l.status === 'TENDIK') uniqueTendik[key] = true;
-        }
-        if (l.keterangan === 'HADIR') countHadir++;
-        else if (l.keterangan === 'PIKET') countPiket++;
-        else if (l.keterangan === 'DINAS LUAR') countDinas++;
-      });
+    statsEl.innerHTML = `
+      <div class="stat-pill">GTK Aktif (Filter): <strong>${aktifGtk.length}</strong></div>
+      <div class="stat-pill">Sudah Mengisi: <strong style="color:#166534;">${sudahMengisiCount}</strong></div>
+      <div class="stat-pill">Belum Mengisi: <strong style="color:#991b1b;">${belumMengisi.length}</strong></div>
+      <div class="stat-pill">Ditampilkan: <strong>${displayed.length}</strong></div>
+    `;
 
-      var sudahCount = Object.keys(uniqueNames).length;
-      var belumCount = Math.max(0, totalAktif - sudahCount);
-      var scopeLabel = kegFilter ? ('Kegiatan: ' + kegFilter) : 'Semua Kegiatan (Gabungan)';
-
-      var guruSub = statusFilter === 'ALL'
-        ? ('Guru: ' + Object.keys(uniqueGuru).length + '/' + totalGuruAktif + ' • Tendik: ' + Object.keys(uniqueTendik).length + '/' + totalTendikAktif)
-        : ('Filter Status: ' + statusFilter);
-
-      box.innerHTML =
-        '<div class="summary-title">Rekap Kehadiran — ' + escapeHtml(scopeLabel) + '</div>' +
-        '<div class="summary-grid">' +
-          '<div class="summary-item"><div class="lbl">GTK Aktif (Target)</div><div class="val">' + totalAktif + '</div><div class="subval">' + escapeHtml(guruSub) + '</div></div>' +
-          '<div class="summary-item"><div class="lbl">Sudah Mengisi</div><div class="val" style="color:#15803d;">' + sudahCount + '</div><div class="subval">Total entri log: ' + logs.length + '</div></div>' +
-          '<div class="summary-item"><div class="lbl">Belum Mengisi</div><div class="val" style="color:#b91c1c;">' + belumCount + '</div><div class="subval">Berdasarkan GTK Aktif</div></div>' +
-          '<div class="summary-item"><div class="lbl">HADIR</div><div class="val" style="color:#15803d;">' + countHadir + '</div><div class="subval">PIKET: ' + countPiket + ' • DL: ' + countDinas + '</div></div>' +
-        '</div>';
+    if (!displayed.length) {
+      tbody.innerHTML = '<tr><td colspan="4" style="color:#166534;">Semua pegawai aktif pada kategori ini sudah mengisi atau tidak ada yang cocok dengan pencarian.</td></tr>';
+      return;
     }
 
-    function renderLogTable(logs) {
-      var tbody = document.getElementById('logTbody');
-      if (!logs.length) {
-        tbody.innerHTML = '<tr><td colspan="7">Belum ada data log sesuai filter.</td></tr>';
-        return;
-      }
+    tbody.innerHTML = displayed.map((g, idx) => `
+      <tr>
+        <td>${idx + 1}</td>
+        <td><strong>${escapeHtml(g.nama)}</strong></td>
+        <td>${escapeHtml(g.status)}</td>
+        <td><span class="badge b-absent">BELUM MENGISI</span></td>
+      </tr>
+    `).join('');
+  }
 
-      tbody.innerHTML = logs.map(function (l) {
-        var ketClass = 'b-hadir';
-        if (l.keterangan === 'PIKET') ketClass = 'b-piket';
-        else if (l.keterangan === 'DINAS LUAR') ketClass = 'b-dinas';
-
-        var fotoCell = l.fotoUrl
-          ? '<button type="button" class="btn-secondary btn-sm" onclick=\'openPhotoModal(' + JSON.stringify(l) + ')\'>Lihat Foto</button>'
-          : '<span style="color:#94a3b8; font-size:12px;">-</span>';
-
-        return '<tr>' +
-          '<td>' + formatWaktuSpasi(l.waktu) + '</td>' +
-          '<td>' + escapeHtml(l.kegiatan) + '</td>' +
-          '<td>' + escapeHtml(l.status) + '</td>' +
-          '<td><strong>' + escapeHtml(l.nama) + '</strong></td>' +
-          '<td><span class="badge ' + ketClass + '">' + escapeHtml(l.keterangan) + '</span></td>' +
-          '<td>' + fotoCell + '</td>' +
-          '<td><button type="button" class="btn-outline btn-sm" onclick=\'openEditTimeModal(' + JSON.stringify(l) + ')\'>Edit Waktu</button></td>' +
-        '</tr>';
-      }).join('');
-    }
-
-    function renderBelumMengisi() {
-      var tbody = document.getElementById('belumMengisiTbody');
-      var statsEl = document.getElementById('belumMengisiStats');
-      var statusFilter = document.getElementById('filterLogStatus').value;
-      var nameQuery = (document.getElementById('searchBelumMengisi').value || '').trim().toLowerCase();
-
-      var aktifGtk = STATE.gtkList.filter(function (g) {
-        if (g.aktif !== 'YA') return false;
-        if (statusFilter !== 'ALL' && g.status !== statusFilter) return false;
-        return true;
-      });
-
-      var sudahMasukSet = new Set();
-      CURRENT_FILTERED_LOGS.forEach(function (l) {
-        var nm = String(l.nama || '').trim().toLowerCase();
-        if (nm) sudahMasukSet.add(nm);
-      });
-
-      var belumMengisi = aktifGtk.filter(function (g) {
-        return !sudahMasukSet.has(String(g.nama || '').trim().toLowerCase());
-      });
-      var sudahMengisiCount = aktifGtk.length - belumMengisi.length;
-
-      var displayed = belumMengisi.filter(function (g) {
-        return !nameQuery || g.nama.toLowerCase().includes(nameQuery);
-      });
-
-      statsEl.innerHTML =
-        '<div class="stat-pill">GTK Aktif (Filter): <strong>' + aktifGtk.length + '</strong></div>' +
-        '<div class="stat-pill">Sudah Mengisi: <strong style="color:#166534;">' + sudahMengisiCount + '</strong></div>' +
-        '<div class="stat-pill">Belum Mengisi: <strong style="color:#991b1b;">' + belumMengisi.length + '</strong></div>' +
-        '<div class="stat-pill">Ditampilkan: <strong>' + displayed.length + '</strong></div>';
-
-      if (!displayed.length) {
-        tbody.innerHTML = '<tr><td colspan="4" style="color:#166534;">Semua pegawai aktif pada kategori ini sudah mengisi atau tidak ada yang cocok dengan pencarian.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = displayed.map(function (g, idx) {
-        return '<tr>' +
-          '<td>' + (idx + 1) + '</td>' +
-          '<td><strong>' + escapeHtml(g.nama) + '</strong></td>' +
-          '<td>' + escapeHtml(g.status) + '</td>' +
-          '<td><span class="badge b-absent">BELUM MENGISI</span></td>' +
-        '</tr>';
-      }).join('');
-    }
-
-    function extractDriveFileId(url) {
-      if (!url) return '';
-      var m1 = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
-      if (m1 && m1[1]) return m1[1];
-      var m2 = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (m2 && m2[1]) return m2[1];
-      return '';
-    }
-
-    function buildDirectImageUrl(driveUrl) {
-      var id = extractDriveFileId(driveUrl);
-      if (id) return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w1200';
-      return driveUrl;
-    }
-
-    function openPhotoModal(logItem) {
-      document.getElementById('photoModalTitle').textContent = 'Foto Selfie — ' + (logItem.nama || '');
-      document.getElementById('photoModalMeta').textContent = (logItem.kegiatan || '') + ' • ' + (logItem.waktu || '');
-      document.getElementById('photoModalImg').src = buildDirectImageUrl(logItem.fotoUrl);
-      document.getElementById('photoModalDriveLink').href = logItem.fotoUrl;
-      document.getElementById('photoModal').style.display = 'flex';
-    }
-
-    function closePhotoModal() {
-      document.getElementById('photoModal').style.display = 'none';
-      document.getElementById('photoModalImg').src = '';
-    }
-
-    function openEditTimeModal(logItem) {
-      document.getElementById('editLogRowIndex').value = logItem.rowIndex;
-      document.getElementById('editLogNamaInfo').textContent = (logItem.nama || '') + ' (' + (logItem.kegiatan || '') + ')';
-      document.getElementById('editLogTimeInput').value = logItem.waktuInputIso || '';
-      document.getElementById('editTimeModal').style.display = 'flex';
-    }
-
-    function closeEditTimeModal() {
-      document.getElementById('editTimeModal').style.display = 'none';
-      document.getElementById('editLogRowIndex').value = '';
-    }
-
-    function handleSaveLogTime(e) {
-      e.preventDefault();
-      var rowIndex = Number(document.getElementById('editLogRowIndex').value);
-      var newVal = document.getElementById('editLogTimeInput').value;
-      if (!rowIndex || !newVal) return;
-
-      var btn = document.getElementById('btnSaveLogTime');
-      btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
-
-      apiPost({
-        action: 'updateLogWaktu',
-        pin: PIN,
-        rowIndex: rowIndex,
-        newDateTimeLocal: newVal
-      }).then(function (res) {
-        btn.disabled = false;
-        btn.textContent = 'Simpan Waktu';
-        showToast(res.message);
-        if (res.ok) {
-          closeEditTimeModal();
-          refreshAll();
-        }
-      }).catch(function () {
-        btn.disabled = false;
-        btn.textContent = 'Simpan Waktu';
-        showToast('Gagal menyimpan perubahan waktu.');
-      });
-    }
-
-    function exportLogsCsv() {
-      var rows = CURRENT_FILTERED_LOGS;
-      if (!rows.length) {
-        showToast('Tidak ada data log untuk di-export.');
-        return;
-      }
-      var headers = ['Waktu_WIB', 'Kegiatan', 'Status_Kepegawaian', 'Nama_GTK', 'Keterangan', 'Link_Foto_GDrive'];
-      var csvLines = [headers.join(',')];
-
-      rows.forEach(function (r) {
-        var line = [r.waktu, r.kegiatan, r.status, r.nama, r.keterangan, r.fotoUrl]
-          .map(function (v) { return '"' + String(v || '').replace(/"/g, '""') + '"'; })
-          .join(',');
-        csvLines.push(line);
-      });
-
-      var blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = 'log_kehadiran_sikat.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function exportEventPdfA4() {
-      var kegFilter = document.getElementById('filterLogKegiatan').value;
-      if (!kegFilter) {
-        showToast('Pilih 1 Kegiatan spesifik pada filter Log Kehadiran terlebih dahulu untuk Export PDF.');
-        return;
-      }
-
-      var includePhotos = confirm(
-        'Sertakan Foto Selfie pada laporan PDF A4?\n\n' +
-        '• Klik OK = Sertakan Foto Selfie\n' +
-        '• Klik Cancel = Tanpa Foto Selfie (lebih ringkas)'
-      );
-
-      var statusFilter = document.getElementById('filterLogStatus').value;
-      var ketFilter = document.getElementById('filterLogKet').value;
-
-      var kegMeta = STATE.kegiatanList.find(function (k) { return k.nama === kegFilter; }) || {};
-      var eventLogs = STATE.logs.filter(function (l) {
-        if (l.kegiatan !== kegFilter) return false;
-        if (statusFilter !== 'ALL' && l.status !== statusFilter) return false;
-        if (ketFilter !== 'ALL' && l.keterangan !== ketFilter) return false;
-        return true;
-      });
-
-      var activeGtk = STATE.gtkList.filter(function (g) {
-        if (g.aktif !== 'YA') return false;
-        if (statusFilter !== 'ALL' && g.status !== statusFilter) return false;
-        return true;
-      });
-
-      var sudahSet = new Set();
-      var countHadir = 0;
-      var countPiket = 0;
-      var countDinas = 0;
-
-      eventLogs.forEach(function (l) {
-        var nm = String(l.nama || '').trim().toLowerCase();
-        if (nm) sudahSet.add(nm);
-        if (l.keterangan === 'HADIR') countHadir++;
-        else if (l.keterangan === 'PIKET') countPiket++;
-        else if (l.keterangan === 'DINAS LUAR') countDinas++;
-      });
-
-      var sudahCount = sudahSet.size;
-      var belumList = activeGtk.filter(function (g) {
-        return !sudahSet.has(String(g.nama || '').trim().toLowerCase());
-      });
-
-      var tanggalText = kegMeta.tanggalLabel || '-';
-      var jamText = kegMeta.jamRentangWib || '-';
-      var filterInfoParts = [];
-      if (statusFilter !== 'ALL') filterInfoParts.push('Status: ' + statusFilter);
-      if (ketFilter !== 'ALL') filterInfoParts.push('Keterangan: ' + ketFilter);
-      var filterInfoText = filterInfoParts.length ? filterInfoParts.join(' • ') : 'Semua Status & Keterangan';
-
-      var logRowsHtml = eventLogs.length
-        ? eventLogs.map(function (r, i) {
-            var photoTd = includePhotos
-              ? (r.fotoUrl
-                  ? '<td><img class="selfie-thumb" src="' + escapeAttr(buildDirectImageUrl(r.fotoUrl)) + '" alt="Foto" onerror="this.style.display=\'none\'"></td>'
-                  : '<td>-</td>')
-              : '';
-            return '<tr>' +
-              '<td>' + (i + 1) + '</td>' +
-              '<td>' + formatWaktuSpasi(r.waktu) + '</td>' +
-              '<td><strong>' + escapeHtml(r.nama) + '</strong></td>' +
-              '<td>' + escapeHtml(r.status) + '</td>' +
-              '<td>' + escapeHtml(r.keterangan) + '</td>' +
-              photoTd +
-            '</tr>';
-          }).join('')
-        : '<tr><td colspan="' + (includePhotos ? 6 : 5) + '" style="text-align:center; color:#64748b;">Tidak ada data kehadiran masuk untuk filter ini.</td></tr>';
-
-      var belumRowsHtml = belumList.length
-        ? belumList.map(function (g, i) {
-            return '<tr>' +
-              '<td>' + (i + 1) + '</td>' +
-              '<td><strong>' + escapeHtml(g.nama) + '</strong></td>' +
-              '<td>' + escapeHtml(g.status) + '</td>' +
-              '<td>BELUM MENGISI</td>' +
-            '</tr>';
-          }).join('')
-        : '<tr><td colspan="4" style="text-align:center; color:#166534;">Seluruh GTK aktif pada cakupan ini sudah mengisi kehadiran.</td></tr>';
-
-      var printWin = window.open('', '_blank');
-      if (!printWin) {
-        showToast('Pop-up diblokir browser. Izinkan pop-up untuk mencetak PDF.');
-        return;
-      }
-
-      var htmlDoc =
-        '<!DOCTYPE html><html><head><meta charset="UTF-8">' +
-        '<title>Laporan Kehadiran - ' + escapeHtml(kegFilter) + '</title>' +
-        '<style>' +
-          '@page { size: A4 portrait; margin: 14mm 14mm 16mm 14mm; }' +
-          '* { box-sizing: border-box; }' +
-          'body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #0f172a; margin: 0; font-size: 11px; line-height: 1.4; }' +
-          '.doc-header { border-bottom: 2px solid #0037B0; padding-bottom: 10px; margin-bottom: 12px; }' +
-          '.doc-title { font-size: 16px; font-weight: 700; color: #0037B0; margin: 0 0 2px; text-transform: uppercase; }' +
-          '.doc-sub { font-size: 10px; font-weight: 600; color: #475569; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.4px; }' +
-          '.event-heading { font-size: 14px; font-weight: 700; margin: 0 0 4px; color: #0f172a; }' +
-          '.meta-line { font-size: 11px; color: #334155; }' +
-          '.kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }' +
-          '.kpi-card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 8px; background: #f8fafc; }' +
-          '.kpi-lbl { font-size: 9.5px; color: #475569; margin-bottom: 2px; }' +
-          '.kpi-val { font-size: 14px; font-weight: 700; color: #0f172a; }' +
-          'h3.sec-title { font-size: 12px; font-weight: 700; margin: 14px 0 6px; color: #0f172a; border-left: 3px solid #0037B0; padding-left: 7px; }' +
-          'table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 10.5px; }' +
-          'th, td { border: 1px solid #cbd5e1; padding: 6px 7px; text-align: left; vertical-align: middle; }' +
-          'th { background: #f1f5f9; font-weight: 700; font-size: 10px; }' +
-          'tr { break-inside: avoid; page-break-inside: avoid; }' +
-          '.selfie-thumb { width: 42px; height: 42px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; display: block; }' +
-          '.pdf-footer { margin-top: 16px; padding-top: 8px; border-top: 1px solid #cbd5e1; font-size: 9.5px; color: #64748b; display: flex; justify-content: space-between; }' +
-          '.no-print { margin-bottom: 12px; padding: 8px 12px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }' +
-          '@media print { .no-print { display: none !important; } }' +
-        '</style></head><body>' +
-        '<div class="no-print">' +
-          '<span><strong>Pratinjau Cetak A4 Portrait</strong> — Pilih <em>Save as PDF</em> pada dialog cetak.</span>' +
-          '<button onclick="window.print()" style="padding:6px 12px; background:#0037B0; color:#fff; border:none; border-radius:5px; font-weight:600; cursor:pointer;">Cetak / Simpan PDF</button>' +
-        '</div>' +
-        '<div class="doc-header">' +
-          '<div class="doc-title">SIKAT SMKN 10 BANDUNG</div>' +
-          '<div class="doc-sub">SISTEM INFORMASI KEHADIRAN DAN AKTIVITAS GTK SMKN 10 BANDUNG</div>' +
-          '<div class="event-heading">Kegiatan: ' + escapeHtml(kegFilter) + '</div>' +
-          '<div class="meta-line"><strong>Tanggal:</strong> ' + escapeHtml(tanggalText) + ' &nbsp;|&nbsp; <strong>Waktu Kegiatan:</strong> ' + escapeHtml(jamText) + ' &nbsp;|&nbsp; <strong>Filter:</strong> ' + escapeHtml(filterInfoText) + '</div>' +
-        '</div>' +
-        '<div class="kpi-grid">' +
-          '<div class="kpi-card"><div class="kpi-lbl">GTK Aktif</div><div class="kpi-val">' + activeGtk.length + '</div></div>' +
-          '<div class="kpi-card"><div class="kpi-lbl">Sudah Mengisi</div><div class="kpi-val" style="color:#15803d;">' + sudahCount + '</div></div>' +
-          '<div class="kpi-card"><div class="kpi-lbl">Belum Mengisi</div><div class="kpi-val" style="color:#b91c1c;">' + belumList.length + '</div></div>' +
-          '<div class="kpi-card"><div class="kpi-lbl">HADIR</div><div class="kpi-val">' + countHadir + '</div></div>' +
-          '<div class="kpi-card"><div class="kpi-lbl">PIKET / DINAS LUAR</div><div class="kpi-val">' + countPiket + ' / ' + countDinas + '</div></div>' +
-        '</div>' +
-        '<h3 class="sec-title">Rekap Kehadiran Masuk (' + eventLogs.length + ' entri)</h3>' +
-        '<table><thead><tr><th style="width:34px;">No</th><th>Waktu (WIB)</th><th>Nama GTK</th><th>Status</th><th>Keterangan</th>' + (includePhotos ? '<th style="width:56px;">Foto</th>' : '') + '</tr></thead><tbody>' + logRowsHtml + '</tbody></table>' +
-        '<h3 class="sec-title">Daftar GTK Aktif Belum Mengisi (' + belumList.length + ')</h3>' +
-        '<table><thead><tr><th style="width:34px;">No</th><th>Nama GTK</th><th>Status</th><th style="width:110px;">Keterangan</th></tr></thead><tbody>' + belumRowsHtml + '</tbody></table>' +
-        '<div class="pdf-footer">' +
-          '<span>Dicetak dari Dashboard Admin SIKAT • ' + escapeHtml(STATE.serverTimeWib || '') + '</span>' +
-          '<span>Powered by Ramatloka</span>' +
-        '</div>' +
-        '</body></html>';
-
-      printWin.document.open();
-      printWin.document.write(htmlDoc);
-      printWin.document.close();
-      setTimeout(function () {
-        try { printWin.focus(); printWin.print(); } catch (e) {}
-      }, 450);
-    }
-
-    function formatWaktuSpasi(waktuStr) {
-      var raw = String(waktuStr || '').trim();
-      if (!raw) return '-';
-      var match = raw.match(/^(\d{2}\/\d{2}\/\d{4})\s+(.+)$/);
-      if (!match) return escapeHtml(raw);
-      return '<span class="tgl-part">' + escapeHtml(match[1]) + '</span><span class="jam-part" style="margin-left:6px;">' + escapeHtml(match[2]) + '</span>';
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, function (m) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
-      });
-    }
-    function escapeAttr(str) { return escapeHtml(str); }
-  </script>
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+  function escapeAttr(str) { return escapeHtml(str); }
+</script>
 </body>
 </html>
