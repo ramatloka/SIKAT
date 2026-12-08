@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIKAT SMKN 10 BANDUNG — Form Kehadiran</title>
+  <title>Form Kehadiran — SIKAT SMKN 10 BANDUNG</title>
 
   <!-- Favicon & PWA -->
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
@@ -11,727 +11,377 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#0037B0">
+  <meta name="theme-color" content="#1e3a8a">
 
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">
-    globalThis.tailwind = globalThis.tailwind || {};
-    globalThis.tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'primary': '#0037B0',
-            'on-primary': '#FFFFFF',
-            'primary-container': '#1D4ED8',
-            'on-primary-container': '#CAD3FF',
-            'primary-tint': '#EFEFFF',
-            'secondary': '#006398',
-            'on-secondary': '#FFFFFF',
-            'secondary-container': '#CCE5FF',
-            'on-secondary-container': '#003351',
-            'error': '#BA1A1A',
-            'on-error': '#FFFFFF',
-            'error-container': '#FFDAD6',
-            'on-error-container': '#93000A',
-            'background': '#F7F9FB',
-            'on-background': '#191C1E',
-            'surface': '#F7F9FB',
-            'surface-container-lowest': '#FFFFFF',
-            'surface-container-low': '#F2F4F6',
-            'surface-container': '#ECEEF0',
-            'surface-container-high': '#E6E8EA',
-            'on-surface': '#191C1E',
-            'on-surface-variant': '#434655',
-            'outline': '#747686',
-            'outline-variant': '#C4C5D7',
-          },
-          borderRadius: {
-            'sm': '4px',
-            'DEFAULT': '8px',
-            'md': '12px',
-            'lg': '16px',
-            'full': '9999px',
-          },
-          spacing: {
-            'gutter-xs': '4px',
-            'gutter-sm': '8px',
-            'gutter-md': '12px',
-            'gutter-lg': '16px',
-            'gutter-xl': '24px',
-            'section': '28px',
-            'page-margin': '16px',
-          },
-          fontFamily: {
-            'headline': ['"Manrope"', 'sans-serif'],
-            'title': ['"Manrope"', 'sans-serif'],
-            'body': ['"Instrument Sans"', 'sans-serif'],
-            'label': ['"Instrument Sans"', 'sans-serif'],
-            'mono': ['"Red Hat Mono"', 'monospace'],
-          },
-          fontSize: {
-            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
-            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
-            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
-            'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
-            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
-            'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
-            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
-          },
-          transitionDuration: {
-            'state-change': '120ms',
-            'surface-enter': '180ms',
-          },
-          transitionTimingFunction: {
-            'state-change': 'ease-out',
-            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-          },
-        },
-      },
-    };
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
-    .material-symbols-outlined {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; overflow-x: hidden; }
+    .topbar { background: #1e3a8a; color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .topbar h1 { margin: 0; font-size: 18px; }
+    .topbar small { color: #dbeafe; font-size: 12px; }
+    .container { max-width: 640px; margin: 20px auto; padding: 0 16px 36px; }
+    .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 16px; }
+    .kegiatan-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; }
+    .kegiatan-title { font-size: 15px; font-weight: 800; color: #1e3a8a; margin-top: 2px; }
+    .kegiatan-sub { font-size: 12px; color: #475569; margin-top: 3px; }
+    .alert-closed { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 10px; padding: 14px; font-size: 13px; margin-bottom: 16px; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    select, input[type="file"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: #0f172a;
     }
+    select:disabled { background: #f1f5f9; color: #94a3b8; }
+    .preview-box {
+      margin-top: 10px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8fafc;
+      display: none;
+      text-align: center;
+    }
+    .preview-img {
+      max-width: 100%;
+      max-height: 260px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #1d4ed8;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .btn-submit:hover:not(:disabled) { background: #1e40af; }
+    .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
+    .msg-box { margin-top: 12px; padding: 11px 13px; border-radius: 8px; font-size: 13px; display: none; }
+    .msg-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; display: block; }
+    .msg-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; display: block; }
+    .app-footer { text-align: center; padding: 8px 12px 24px; font-size: 11px; color: #64748b; }
+    .admin-link { color: #dbeafe; font-size: 12px; text-decoration: none; border: 1px solid rgba(255,255,255,.35); padding: 5px 10px; border-radius: 6px; }
+    .admin-link:hover { background: rgba(255,255,255,.12); }
   </style>
 </head>
-<body class="bg-surface text-on-surface font-body antialiased">
+<body>
 
-  <div class="min-h-screen w-full flex flex-col items-center bg-surface">
-    <div class="w-full max-w-md min-h-screen flex flex-col justify-between bg-surface">
-
-      <main class="flex-1 px-page-margin pt-gutter-xl pb-gutter-lg flex flex-col gap-gutter-lg">
-
-        <!-- Hero Header -->
-        <header class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
-            <div class="inline-flex items-center gap-gutter-xs bg-primary-tint text-primary px-gutter-sm py-gutter-xs rounded-full">
-              <span class="material-symbols-outlined text-label-md" aria-hidden="true">fact_check</span>
-              <span class="font-label text-label-sm">SIKAT SMKN 10 BANDUNG</span>
-            </div>
-            <div class="inline-flex items-center gap-gutter-xs bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full">
-              <span class="material-symbols-outlined text-label-md" aria-hidden="true">schedule</span>
-              <time id="liveClock" class="font-mono text-mono-sm tabular-nums">Memuat WIB...</time>
-            </div>
-          </div>
-
-          <div class="flex flex-col gap-gutter-xs">
-            <p class="font-body text-body-sm text-on-surface-variant uppercase tracking-wide text-center">
-              SISTEM INFORMASI KEHADIRAN DAN AKTIVITAS GTK SMKN 10 BANDUNG
-            </p>
-            <h1 id="formEventHeading" class="font-headline text-headline-md text-on-surface">
-              Form Kehadiran
-            </h1>
-            <p id="eventDateBadge" class="font-label text-label-md text-primary hidden items-center gap-gutter-xs">
-              <span class="material-symbols-outlined text-label-md" aria-hidden="true">calendar_today</span>
-              <span id="eventDateText"></span>
-            </p>
-          </div>
-
-          <!-- Progress Bar -->
-          <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-surface-container-high">
-            <div class="flex items-center justify-between">
-              <span class="font-label text-label-sm text-on-surface-variant">Kelengkapan Formulir</span>
-              <span id="progressLabel" class="font-mono text-mono-sm text-primary tabular-nums">0/4 selesai</span>
-            </div>
-            <div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
-              <div id="progressBar" class="h-full bg-primary rounded-full transition-transform duration-surface-enter ease-surface-enter origin-left scale-x-0"></div>
-            </div>
-          </div>
-        </header>
-
-        <!-- Loading State -->
-        <div id="loadingBox" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl text-center text-body-sm text-on-surface-variant">
-          Memuat data form kehadiran...
-        </div>
-
-        <!-- No Active Event State -->
-        <div id="noActiveBox" class="hidden bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
-          <span class="material-symbols-outlined text-headline-md text-on-surface-variant">event_busy</span>
-          <p class="font-title text-title-md text-on-surface">Belum ada kegiatan absensi yang aktif saat ini.</p>
-          <p class="font-body text-body-sm text-on-surface-variant">Jika jadwal baru saja diatur atau diperbarui oleh admin, silakan muat ulang halaman ini.</p>
-          <button type="button" onclick="location.reload()" class="inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary font-label text-label-md px-gutter-lg py-gutter-sm rounded hover:bg-primary-container transition-colors">
-            <span class="material-symbols-outlined text-title-md">refresh</span>
-            <span>Refresh Halaman</span>
-          </button>
-        </div>
-
-        <!-- Form Sections -->
-        <form id="attendanceForm" class="hidden flex-col gap-gutter-lg" novalidate onsubmit="handleSubmit(event)">
-
-          <!-- Pilihan Kegiatan (hanya tampil jika ada >1 kegiatan aktif bersamaan) -->
-          <div id="multiKegiatanBlock" class="hidden bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex-col gap-gutter-sm">
-            <label for="kegiatanSelect" class="font-title text-title-md text-on-surface">
-              Kegiatan <span class="text-primary">*</span>
-            </label>
-            <select id="kegiatanSelect" onchange="syncHeadingFromSelect()" class="w-full bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md px-gutter-md py-gutter-md rounded focus:bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary"></select>
-          </div>
-
-          <!-- 1. Status Kepegawaian -->
-          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-            <fieldset class="w-full flex flex-col gap-gutter-md">
-              <legend class="font-title text-title-md text-on-surface flex items-center gap-gutter-xs">
-                <span>Status Kepegawaian</span>
-                <span class="text-primary" aria-hidden="true">*</span>
-              </legend>
-
-              <div class="grid grid-cols-2 gap-gutter-sm">
-                <label class="status-tile relative flex items-center gap-gutter-sm p-gutter-md rounded border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container cursor-pointer transition-colors transition-transform duration-state-change ease-state-change active:scale-[0.98]">
-                  <input type="radio" name="statusPegawai" value="GURU" class="sr-only">
-                  <span class="tile-icon material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">school</span>
-                  <span class="font-label text-label-lg flex-1">GURU</span>
-                  <span class="tile-check material-symbols-outlined text-label-lg text-primary opacity-0 transition-opacity duration-state-change" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
-                </label>
-
-                <label class="status-tile relative flex items-center gap-gutter-sm p-gutter-md rounded border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container cursor-pointer transition-colors transition-transform duration-state-change ease-state-change active:scale-[0.98]">
-                  <input type="radio" name="statusPegawai" value="TENDIK" class="sr-only">
-                  <span class="tile-icon material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">badge</span>
-                  <span class="font-label text-label-lg flex-1">TENDIK</span>
-                  <span class="tile-check material-symbols-outlined text-label-lg text-primary opacity-0 transition-opacity duration-state-change" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
-                </label>
-              </div>
-            </fieldset>
-          </section>
-
-          <!-- 2. Nama (Searchable Combobox) -->
-          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
-            <div class="flex flex-col gap-gutter-xs w-full relative">
-              <label for="nameSearchInput" class="flex items-center justify-between">
-                <span class="font-title text-title-md text-on-surface">
-                  Nama <span class="text-primary" aria-hidden="true">*</span>
-                </span>
-                <span id="statusHintBadge" class="font-label text-label-sm text-on-surface-variant">Pilih status dulu</span>
-              </label>
-
-              <div class="relative flex items-center">
-                <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant absolute left-3 pointer-events-none">search</span>
-                <input id="nameSearchInput" type="search" autocomplete="off" disabled placeholder="Pilih Status Kepegawaian dulu..." class="w-full bg-surface-container-low border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md pl-10 pr-10 py-gutter-md rounded focus:bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change">
-                <button id="toggleNameListBtn" type="button" disabled aria-label="Buka daftar nama" class="absolute right-2 p-1 text-on-surface-variant hover:text-on-surface disabled:opacity-40">
-                  <span class="material-symbols-outlined text-title-md">expand_more</span>
-                </button>
-              </div>
-
-              <ul id="nameDropdownList" role="listbox" class="hidden mt-gutter-xs max-h-48 overflow-y-auto bg-surface-container-lowest border border-outline-variant rounded divide-y divide-surface-container-high"></ul>
-
-              <span id="nameFieldHint" class="font-body text-body-sm text-on-surface-variant">
-                Ketik nama untuk menyaring daftar, lalu klik nama yang sesuai.
-              </span>
-            </div>
-          </section>
-
-          <!-- 3. Keterangan -->
-          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-            <fieldset class="w-full flex flex-col gap-gutter-md">
-              <legend class="font-title text-title-md text-on-surface flex items-center gap-gutter-xs">
-                <span>Keterangan</span>
-                <span class="text-primary" aria-hidden="true">*</span>
-              </legend>
-
-              <div class="grid grid-cols-3 gap-gutter-sm">
-                <label class="ket-tile relative flex flex-col items-center justify-center gap-gutter-xs p-gutter-md rounded border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container cursor-pointer text-center transition-colors transition-transform duration-state-change ease-state-change active:scale-[0.97]">
-                  <input type="radio" name="keterangan" value="HADIR" class="sr-only">
-                  <span class="tile-icon material-symbols-outlined text-headline-md text-on-surface-variant" aria-hidden="true">how_to_reg</span>
-                  <span class="font-label text-label-sm">HADIR</span>
-                </label>
-
-                <label class="ket-tile relative flex flex-col items-center justify-center gap-gutter-xs p-gutter-md rounded border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container cursor-pointer text-center transition-colors transition-transform duration-state-change ease-state-change active:scale-[0.97]">
-                  <input type="radio" name="keterangan" value="PIKET" class="sr-only">
-                  <span class="tile-icon material-symbols-outlined text-headline-md text-on-surface-variant" aria-hidden="true">event_available</span>
-                  <span class="font-label text-label-sm">PIKET</span>
-                </label>
-
-                <label class="ket-tile relative flex flex-col items-center justify-center gap-gutter-xs p-gutter-md rounded border border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container cursor-pointer text-center transition-colors transition-transform duration-state-change ease-state-change active:scale-[0.97]">
-                  <input type="radio" name="keterangan" value="DINAS LUAR" class="sr-only">
-                  <span class="tile-icon material-symbols-outlined text-headline-md text-on-surface-variant" aria-hidden="true">flight_takeoff</span>
-                  <span class="font-label text-label-sm">DINAS LUAR</span>
-                </label>
-              </div>
-            </fieldset>
-          </section>
-
-          <!-- 4. Foto Selfie / Dokumentasi -->
-          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-            <div class="flex items-center justify-between">
-              <h2 class="font-title text-title-md text-on-surface">
-                Foto Selfie / Dokumentasi <span class="text-primary" aria-hidden="true">*</span>
-              </h2>
-              <span id="photoBadge" class="hidden items-center gap-gutter-xs bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full">
-                <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
-                <span class="font-label text-label-sm">Siap kirim</span>
-              </span>
-            </div>
-
-            <input id="photoInput" type="file" accept="image/*" capture="user" class="sr-only">
-
-            <div id="photoDropzone" class="border border-dashed border-outline rounded-md bg-surface-container-low p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm">
-              <div class="w-10 h-10 rounded-full bg-primary-tint text-primary flex items-center justify-center">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>
-              </div>
-
-              <button id="openCameraBtn" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container-lowest border border-primary text-primary font-label text-label-lg px-gutter-lg py-gutter-md rounded hover:bg-primary-tint active:scale-[0.98] transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
-                <span>Buka Kamera / Pilih Foto</span>
-              </button>
-
-              <p id="fotoStatusText" class="font-body text-body-sm text-on-surface-variant">
-                Foto akan otomatis dikompres sebelum dikirim ke Google Drive.
-              </p>
-            </div>
-
-            <div id="photoPreviewBox" class="hidden border border-outline-variant rounded-md bg-surface-container-low p-gutter-md items-center justify-between gap-gutter-md">
-              <div class="flex items-center gap-gutter-md min-w-0">
-                <img id="photoThumb" src="" alt="Pratinjau foto selfie" class="w-14 h-14 rounded object-cover border border-outline-variant shrink-0">
-                <div class="flex flex-col gap-gutter-xs min-w-0">
-                  <span id="photoFileName" class="font-label text-label-md text-on-surface truncate">selfie.jpg</span>
-                  <span id="photoCompressedMeta" class="font-body text-body-sm text-secondary">Terkompresi otomatis</span>
-                </div>
-              </div>
-              <button id="removePhotoBtn" type="button" aria-label="Hapus foto" class="inline-flex items-center justify-center w-10 h-10 bg-surface-container-lowest border border-outline-variant text-on-surface rounded hover:bg-error-container hover:text-on-error-container active:scale-[0.96] transition-colors shrink-0">
-                <span class="material-symbols-outlined text-title-md">delete</span>
-              </button>
-            </div>
-          </section>
-
-          <!-- Error Box -->
-          <div id="errMsg" class="hidden bg-error-container text-on-error-container border border-error/30 rounded-md p-gutter-md font-body text-body-sm"></div>
-
-          <!-- Submit Button -->
-          <button id="submitBtn" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label text-label-lg px-gutter-xl py-gutter-md rounded hover:bg-primary-container active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed transition-colors transition-transform duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
-            <span>Kirim Kehadiran</span>
-          </button>
-        </form>
-
-        <!-- Closed Success State (No Re-fill Button) -->
-        <div id="closedSuccessBox" class="hidden bg-secondary-container text-on-secondary-container border border-secondary/30 rounded-md p-gutter-xl text-center">
-          <div class="w-11 h-11 rounded-full bg-surface-container-lowest text-secondary flex items-center justify-center mx-auto mb-gutter-sm">
-            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-          </div>
-          <div id="closedSuccessText" class="font-label text-label-lg leading-relaxed"></div>
-        </div>
-
-      </main>
-
-      <!-- Subtle Footer -->
-      <footer class="px-page-margin py-gutter-md text-center">
-        <p class="text-[11px] text-on-surface-variant/75 font-body">Powered by Ramatloka</p>
-      </footer>
-
+  <div class="topbar">
+    <div>
+      <h1>SIKAT — Form Kehadiran</h1>
+      <small id="serverTimeLabel">Memuat jadwal kegiatan...</small>
     </div>
+    <a class="admin-link" href="./admin/admin.html">Dashboard Admin</a>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div id="kegiatanInfoBox" class="kegiatan-box">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#2563eb;">Kegiatan Aktif</div>
+        <div id="kegiatanAktifLabel" class="kegiatan-title">Memuat...</div>
+        <div id="kegiatanRentangLabel" class="kegiatan-sub"></div>
+      </div>
+
+      <div id="closedAlert" class="alert-closed" style="display:none;">
+        Saat ini tidak ada jadwal kegiatan yang sedang aktif dibuka. Silakan hubungi admin apabila kegiatan sudah dimulai.
+      </div>
+
+      <form id="kehadiranForm" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="kegiatanSelect">Kegiatan</label>
+          <select id="kegiatanSelect" required onchange="onKegiatanChange()">
+            <option value="">-- Memuat kegiatan --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="statusSelect">Status Pegawai</label>
+          <select id="statusSelect" required onchange="populateNamaDropdown()">
+            <option value="">-- Pilih Status --</option>
+            <option value="GURU">GURU</option>
+            <option value="TENDIK">TENDIK</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="namaSelect">Nama Lengkap</label>
+          <select id="namaSelect" required>
+            <option value="">-- Pilih Status terlebih dahulu --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="keteranganSelect">Keterangan</label>
+          <select id="keteranganSelect" required>
+            <option value="HADIR">HADIR</option>
+            <option value="PIKET">PIKET</option>
+            <option value="DINAS LUAR">DINAS LUAR</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fotoInput">Foto Bukti / Selfie (Wajib)</label>
+          <input type="file" id="fotoInput" accept="image/*" capture="environment" required onchange="handleFotoChange(event)">
+          <div id="previewBox" class="preview-box">
+            <img id="previewImg" class="preview-img" alt="Pratinjau Foto">
+            <div id="previewInfo" style="font-size:11px;color:#64748b;margin-top:6px;"></div>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit">Kirim Kehadiran</button>
+      </form>
+
+      <div id="formMsg" class="msg-box"></div>
+    </div>
+
+    <footer class="app-footer">Powered by Ramatloka</footer>
   </div>
 
   <script src="./config.js"></script>
   <script>
-    (function () {
-      var API_URL = (window.SIKAT_CONFIG && window.SIKAT_CONFIG.API_URL) || '';
+    const API_URL = (window.SIKAT_CONFIG && window.SIKAT_CONFIG.API_URL) || '';
 
-      function apiGet(params) {
-        var qs = new URLSearchParams(params).toString();
-        return fetch(API_URL + '?' + qs, { method: 'GET' }).then(function (r) {
-          return r.json();
-        });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+      });
+    }
+
+    let FORM_DATA = { gtkList: [], aktifKegiatan: [], serverTimeWib: '' };
+    let compressedPhoto = null;
+
+    function apiGet(params) {
+      const qs = new URLSearchParams(params).toString();
+      return fetch(API_URL + '?' + qs, { method: 'GET' }).then(r => r.json());
+    }
+
+    function apiPost(bodyObj) {
+      return fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(bodyObj)
+      }).then(r => r.json());
+    }
+
+    function showFormMsg(text, isOk) {
+      const el = document.getElementById('formMsg');
+      el.textContent = text;
+      el.className = 'msg-box ' + (isOk ? 'msg-ok' : 'msg-err');
+    }
+
+    function clearFormMsg() {
+      const el = document.getElementById('formMsg');
+      el.textContent = '';
+      el.className = 'msg-box';
+    }
+
+    function loadFormBootstrap() {
+      if (!API_URL) {
+        showFormMsg('API_URL pada config.js belum dikonfigurasi.', false);
+        return;
       }
 
-      function apiPost(bodyObj) {
-        return fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(bodyObj)
-        }).then(function (r) {
-          return r.json();
-        });
-      }
-
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./sw.js').catch(function () {});
-        });
-      }
-
-      var ALL_GTK = [];
-      var ACTIVE_KEGIATAN = [];
-      var selectedStatus = '';
-      var selectedName = '';
-      var selectedKet = '';
-      var FOTO_BASE64 = '';
-      var FOTO_MIME = 'image/jpeg';
-
-      var statusTiles = document.querySelectorAll('.status-tile');
-      var ketTiles = document.querySelectorAll('.ket-tile');
-      var nameInput = document.getElementById('nameSearchInput');
-      var toggleNameBtn = document.getElementById('toggleNameListBtn');
-      var nameDropdown = document.getElementById('nameDropdownList');
-      var statusHintBadge = document.getElementById('statusHintBadge');
-      var photoInput = document.getElementById('photoInput');
-      var openCameraBtn = document.getElementById('openCameraBtn');
-      var photoDropzone = document.getElementById('photoDropzone');
-      var photoPreviewBox = document.getElementById('photoPreviewBox');
-      var photoThumb = document.getElementById('photoThumb');
-      var photoFileName = document.getElementById('photoFileName');
-      var photoCompressedMeta = document.getElementById('photoCompressedMeta');
-      var photoBadge = document.getElementById('photoBadge');
-      var removePhotoBtn = document.getElementById('removePhotoBtn');
-      var progressLabel = document.getElementById('progressLabel');
-      var progressBar = document.getElementById('progressBar');
-      var submitBtn = document.getElementById('submitBtn');
-      var errMsg = document.getElementById('errMsg');
-
-      function updateProgress() {
-        var count = 0;
-        if (selectedStatus) count++;
-        if (selectedName) count++;
-        if (selectedKet) count++;
-        if (FOTO_BASE64) count++;
-        progressLabel.textContent = count + '/4 selesai';
-        progressBar.style.transform = 'scaleX(' + (count / 4) + ')';
-      }
-
-      function applyEventHeading(k) {
-        var headingEl = document.getElementById('formEventHeading');
-        var dateWrap = document.getElementById('eventDateBadge');
-        var dateText = document.getElementById('eventDateText');
-        if (!k) {
-          headingEl.textContent = 'Form Kehadiran';
-          dateWrap.classList.add('hidden');
-          dateWrap.classList.remove('flex');
+      apiGet({ action: 'formBootstrap' }).then(res => {
+        if (!res || !res.ok) {
+          showFormMsg((res && res.message) || 'Gagal memuat data form.', false);
           return;
         }
-        headingEl.textContent = k.nama;
-        if (k.tanggalLabel) {
-          dateText.textContent = k.tanggalLabel;
-          dateWrap.classList.remove('hidden');
-          dateWrap.classList.add('flex');
-        } else {
-          dateWrap.classList.add('hidden');
-          dateWrap.classList.remove('flex');
-        }
-      }
-
-      window.syncHeadingFromSelect = function () {
-        var val = document.getElementById('kegiatanSelect').value;
-        var found = ACTIVE_KEGIATAN.find(function (item) { return item.nama === val; });
-        if (found) applyEventHeading(found);
-      };
-
-      window.onload = function () {
-        if (!API_URL || API_URL.indexOf('GANTI_DENGAN') === 0) {
-          document.getElementById('loadingBox').textContent = 'API_URL di config.js belum diatur.';
-          return;
-        }
-
-        apiGet({ action: 'formInit' }).then(function (data) {
-          document.getElementById('liveClock').textContent = data.serverTimeWib || '';
-          document.getElementById('loadingBox').classList.add('hidden');
-
-          ACTIVE_KEGIATAN = data.activeKegiatan || [];
-          if (!ACTIVE_KEGIATAN.length) {
-            applyEventHeading(null);
-            document.getElementById('noActiveBox').classList.remove('hidden');
-            return;
-          }
-
-          ALL_GTK = data.gtkList || [];
-          var kegSel = document.getElementById('kegiatanSelect');
-          var multiBlock = document.getElementById('multiKegiatanBlock');
-
-          if (ACTIVE_KEGIATAN.length === 1) {
-            applyEventHeading(ACTIVE_KEGIATAN[0]);
-            kegSel.innerHTML = '<option value="' + escapeAttr(ACTIVE_KEGIATAN[0].nama) + '" selected>' + escapeHtml(ACTIVE_KEGIATAN[0].nama) + '</option>';
-            multiBlock.classList.add('hidden');
-            multiBlock.classList.remove('flex');
-          } else {
-            kegSel.innerHTML = ACTIVE_KEGIATAN.map(function (k) {
-              var label = k.tanggalLabel ? (k.nama + ' (' + k.tanggalLabel + ')') : k.nama;
-              return '<option value="' + escapeAttr(k.nama) + '">' + escapeHtml(label) + '</option>';
-            }).join('');
-            multiBlock.classList.remove('hidden');
-            multiBlock.classList.add('flex');
-            applyEventHeading(ACTIVE_KEGIATAN[0]);
-          }
-
-          var formEl = document.getElementById('attendanceForm');
-          formEl.classList.remove('hidden');
-          formEl.classList.add('flex');
-        }).catch(function () {
-          document.getElementById('loadingBox').textContent = 'Gagal memuat data dari server. Periksa koneksi atau URL API.';
-        });
-      };
-
-      function renderNameList(filterText) {
-        if (!selectedStatus) return;
-        var list = ALL_GTK.filter(function (g) { return g.status === selectedStatus; });
-        var query = (filterText || '').trim().toLowerCase();
-        var filtered = list.filter(function (g) {
-          return g.nama.toLowerCase().indexOf(query) !== -1;
-        });
-
-        nameDropdown.innerHTML = '';
-        if (!filtered.length) {
-          var emptyLi = document.createElement('li');
-          emptyLi.className = 'px-gutter-md py-gutter-sm text-body-sm text-on-surface-variant';
-          emptyLi.textContent = 'Nama tidak ditemukan';
-          nameDropdown.appendChild(emptyLi);
-        } else {
-          filtered.forEach(function (g) {
-            var li = document.createElement('li');
-            li.setAttribute('role', 'option');
-            li.className = 'px-gutter-md py-gutter-sm text-body-md text-on-surface hover:bg-primary-tint hover:text-primary cursor-pointer transition-colors duration-state-change';
-            li.textContent = g.nama;
-            li.addEventListener('click', function () {
-              selectedName = g.nama;
-              nameInput.value = g.nama;
-              nameDropdown.classList.add('hidden');
-              updateProgress();
-            });
-            nameDropdown.appendChild(li);
-          });
-        }
-        nameDropdown.classList.remove('hidden');
-      }
-
-      statusTiles.forEach(function (tile) {
-        var input = tile.querySelector('input[type="radio"]');
-        input.addEventListener('change', function () {
-          selectedStatus = input.value;
-          selectedName = '';
-          nameInput.value = '';
-          nameInput.disabled = false;
-          toggleNameBtn.disabled = false;
-          nameInput.placeholder = 'Ketik untuk mencari nama ' + selectedStatus.toLowerCase() + '...';
-          statusHintBadge.textContent = selectedStatus + ' aktif';
-
-          statusTiles.forEach(function (t) {
-            var r = t.querySelector('input[type="radio"]');
-            var icon = t.querySelector('.tile-icon');
-            var check = t.querySelector('.tile-check');
-            if (r.checked) {
-              t.classList.remove('border-outline-variant', 'bg-surface-container-low', 'text-on-surface');
-              t.classList.add('border-primary', 'bg-primary-tint', 'text-primary');
-              icon.classList.remove('text-on-surface-variant');
-              icon.classList.add('text-primary');
-              check.classList.remove('opacity-0');
-              check.classList.add('opacity-100');
-            } else {
-              t.classList.add('border-outline-variant', 'bg-surface-container-low', 'text-on-surface');
-              t.classList.remove('border-primary', 'bg-primary-tint', 'text-primary');
-              icon.classList.add('text-on-surface-variant');
-              icon.classList.remove('text-primary');
-              check.classList.add('opacity-0');
-              check.classList.remove('opacity-100');
-            }
-          });
-          updateProgress();
-        });
+        FORM_DATA = res;
+        document.getElementById('serverTimeLabel').textContent = res.serverTimeWib ? ('Waktu: ' + res.serverTimeWib) : 'SMKN 10 Bandung';
+        renderKegiatanOptions(res.aktifKegiatan || []);
+        populateNamaDropdown();
+      }).catch(() => {
+        showFormMsg('Gagal menghubungi server. Periksa koneksi internet Anda.', false);
       });
+    }
 
-      ketTiles.forEach(function (tile) {
-        var input = tile.querySelector('input[type="radio"]');
-        input.addEventListener('change', function () {
-          selectedKet = input.value;
-          ketTiles.forEach(function (t) {
-            var r = t.querySelector('input[type="radio"]');
-            var icon = t.querySelector('.tile-icon');
-            if (r.checked) {
-              t.classList.remove('border-outline-variant', 'bg-surface-container-low', 'text-on-surface');
-              t.classList.add('border-primary', 'bg-primary-tint', 'text-primary');
-              icon.classList.remove('text-on-surface-variant');
-              icon.classList.add('text-primary');
-            } else {
-              t.classList.add('border-outline-variant', 'bg-surface-container-low', 'text-on-surface');
-              t.classList.remove('border-primary', 'bg-primary-tint', 'text-primary');
-              icon.classList.add('text-on-surface-variant');
-              icon.classList.remove('text-primary');
-            }
-          });
-          updateProgress();
-        });
-      });
+    function renderKegiatanOptions(aktifList) {
+      const sel = document.getElementById('kegiatanSelect');
+      const alertEl = document.getElementById('closedAlert');
+      const infoBox = document.getElementById('kegiatanInfoBox');
+      const submitBtn = document.getElementById('submitBtn');
 
-      nameInput.addEventListener('focus', function () {
-        if (selectedStatus) renderNameList(nameInput.value);
-      });
-
-      nameInput.addEventListener('input', function () {
-        selectedName = '';
-        renderNameList(nameInput.value);
-        updateProgress();
-      });
-
-      toggleNameBtn.addEventListener('click', function () {
-        if (!selectedStatus) return;
-        if (nameDropdown.classList.contains('hidden')) {
-          renderNameList('');
-        } else {
-          nameDropdown.classList.add('hidden');
-        }
-      });
-
-      openCameraBtn.addEventListener('click', function () {
-        photoInput.setAttribute('accept', 'image/*');
-        photoInput.setAttribute('capture', 'user');
-        photoInput.click();
-      });
-
-      function compressImageFile(file, maxWidth, quality, cb) {
-        var reader = new FileReader();
-        reader.onload = function (ev) {
-          var img = new Image();
-          img.onload = function () {
-            var w = img.width;
-            var h = img.height;
-            if (w > maxWidth) {
-              h = Math.round((h * maxWidth) / w);
-              w = maxWidth;
-            }
-            var canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            var ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            var outMime = 'image/jpeg';
-            cb(canvas.toDataURL(outMime, quality), outMime);
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      }
-
-      photoInput.addEventListener('change', function (e) {
-        var file = e.target.files && e.target.files[0];
-        errMsg.classList.add('hidden');
-        if (!file) return;
-        if (!file.type || file.type.indexOf('image/') !== 0) {
-          errMsg.textContent = 'File harus berupa gambar/foto.';
-          errMsg.classList.remove('hidden');
-          return;
-        }
-
-        document.getElementById('fotoStatusText').textContent = 'Memproses & mengompres foto...';
-        compressImageFile(file, 1000, 0.8, function (dataUrl, mime) {
-          FOTO_MIME = mime || 'image/jpeg';
-          FOTO_BASE64 = (dataUrl || '').split(',')[1] || '';
-          var approxKb = Math.round((FOTO_BASE64.length * 3) / 4 / 1024);
-
-          photoThumb.src = dataUrl;
-          photoFileName.textContent = file.name || 'selfie.jpg';
-          photoCompressedMeta.textContent = 'Terkompresi otomatis (~' + approxKb + ' KB)';
-
-          photoDropzone.classList.add('hidden');
-          photoPreviewBox.classList.remove('hidden');
-          photoPreviewBox.classList.add('flex');
-          photoBadge.classList.remove('hidden');
-          photoBadge.classList.add('inline-flex');
-          document.getElementById('fotoStatusText').textContent = 'Foto akan otomatis dikompres sebelum dikirim ke Google Drive.';
-          updateProgress();
-        });
-      });
-
-      removePhotoBtn.addEventListener('click', function () {
-        FOTO_BASE64 = '';
-        photoInput.value = '';
-        photoThumb.src = '';
-        photoDropzone.classList.remove('hidden');
-        photoPreviewBox.classList.add('hidden');
-        photoPreviewBox.classList.remove('flex');
-        photoBadge.classList.add('hidden');
-        photoBadge.classList.remove('inline-flex');
-        updateProgress();
-      });
-
-      window.handleSubmit = function (e) {
-        e.preventDefault();
-        errMsg.classList.add('hidden');
-
-        var kegiatanVal = document.getElementById('kegiatanSelect').value;
-        var namaFinal = selectedName || nameInput.value.trim();
-        var validNama = ALL_GTK.some(function (g) {
-          return g.status === selectedStatus && g.nama === namaFinal;
-        });
-
-        if (!kegiatanVal) {
-          errMsg.textContent = 'Tidak ada kegiatan aktif saat ini.';
-          errMsg.classList.remove('hidden');
-          return;
-        }
-        if (!selectedStatus) {
-          errMsg.textContent = 'Pilih Status Kepegawaian (GURU atau TENDIK).';
-          errMsg.classList.remove('hidden');
-          return;
-        }
-        if (!namaFinal || !validNama) {
-          errMsg.textContent = 'Pilih nama yang terdaftar dari daftar pencarian.';
-          errMsg.classList.remove('hidden');
-          return;
-        }
-        if (!selectedKet) {
-          errMsg.textContent = 'Pilih Keterangan (HADIR, PIKET, atau DINAS LUAR).';
-          errMsg.classList.remove('hidden');
-          return;
-        }
-        if (!FOTO_BASE64) {
-          errMsg.textContent = 'Ambil atau pilih foto selfie terlebih dahulu.';
-          errMsg.classList.remove('hidden');
-          return;
-        }
-
-        var payload = {
-          kegiatan: kegiatanVal,
-          statusPegawai: selectedStatus,
-          namaGtk: namaFinal,
-          keterangan: selectedKet,
-          fotoBase64: FOTO_BASE64,
-          fotoMimeType: FOTO_MIME
-        };
-
+      if (!aktifList.length) {
+        sel.innerHTML = '<option value="">-- Tidak ada kegiatan aktif --</option>';
+        sel.disabled = true;
+        infoBox.style.display = 'none';
+        alertEl.style.display = 'block';
         submitBtn.disabled = true;
-        submitBtn.querySelector('span:last-child').textContent = 'Mengirim & Mengunggah Foto...';
+        return;
+      }
 
-        apiPost({
-          action: 'submitKehadiran',
-          payload: payload
-        }).then(function (res) {
-          if (!res.ok) {
-            submitBtn.disabled = false;
-            submitBtn.querySelector('span:last-child').textContent = 'Kirim Kehadiran';
-            errMsg.textContent = res.message;
-            errMsg.classList.remove('hidden');
-            return;
+      sel.disabled = false;
+      infoBox.style.display = 'block';
+      alertEl.style.display = 'none';
+      submitBtn.disabled = false;
+
+      sel.innerHTML = aktifList.map(k =>
+        `<option value="${escapeAttr(k.nama)}">${escapeHtml(k.nama)}</option>`
+      ).join('');
+
+      onKegiatanChange();
+    }
+
+    function onKegiatanChange() {
+      const selectedName = document.getElementById('kegiatanSelect').value;
+      const found = (FORM_DATA.aktifKegiatan || []).find(k => k.nama === selectedName) || (FORM_DATA.aktifKegiatan || [])[0];
+      if (found) {
+        document.getElementById('kegiatanAktifLabel').textContent = found.nama;
+        document.getElementById('kegiatanRentangLabel').textContent =
+          (found.tanggalLabel ? found.tanggalLabel + ' • ' : '') + (found.jamRentangWib || '');
+      }
+    }
+
+    function populateNamaDropdown() {
+      const statusVal = document.getElementById('statusSelect').value;
+      const namaSel = document.getElementById('namaSelect');
+
+      if (!statusVal) {
+        namaSel.innerHTML = '<option value="">-- Pilih Status terlebih dahulu --</option>';
+        return;
+      }
+
+      const filtered = (FORM_DATA.gtkList || [])
+        .filter(g => String(g.status || '').toUpperCase() === statusVal)
+        .slice()
+        .sort((a, b) => String(a.nama || '').localeCompare(String(b.nama || ''), 'id'));
+
+      if (!filtered.length) {
+        namaSel.innerHTML = `<option value="">-- Belum ada data ${escapeHtml(statusVal)} aktif --</option>`;
+        return;
+      }
+
+      namaSel.innerHTML = ['<option value="">-- Pilih Nama --</option>']
+        .concat(filtered.map(g => `<option value="${escapeAttr(g.nama)}">${escapeHtml(g.nama)}</option>`))
+        .join('');
+    }
+
+    function handleFotoChange(evt) {
+      const file = evt.target.files && evt.target.files[0];
+      compressedPhoto = null;
+      const previewBox = document.getElementById('previewBox');
+      const previewImg = document.getElementById('previewImg');
+      const previewInfo = document.getElementById('previewInfo');
+
+      if (!file) {
+        previewBox.style.display = 'none';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 1024;
+          let w = img.width;
+          let h = img.height;
+
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
           }
 
-          var finalText = 'Kehadiran ' + payload.namaGtk + ' (' + payload.keterangan + ') untuk "' + payload.kegiatan + '" berhasil tercatat.';
-          var formEl = document.getElementById('attendanceForm');
-          formEl.classList.add('hidden');
-          formEl.classList.remove('flex');
-          document.getElementById('closedSuccessText').textContent = finalText;
-          document.getElementById('closedSuccessBox').classList.remove('hidden');
-        }).catch(function () {
-          submitBtn.disabled = false;
-          submitBtn.querySelector('span:last-child').textContent = 'Kirim Kehadiran';
-          errMsg.textContent = 'Gagal mengirim data ke server. Silakan coba lagi.';
-          errMsg.classList.remove('hidden');
-        });
-      };
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
 
-      function escapeHtml(str) {
-        return String(str || '').replace(/[&<>"']/g, function (m) {
-          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
-        });
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          const base64Data = dataUrl.split(',')[1] || '';
+
+          compressedPhoto = {
+            fileName: (file.name || 'foto').replace(/\.[^.]+$/, '') + '.jpg',
+            mimeType: 'image/jpeg',
+            base64: base64Data
+          };
+
+          previewImg.src = dataUrl;
+          const kb = Math.round((base64Data.length * 3) / 4 / 1024);
+          previewInfo.textContent = `Ukuran siap kirim: ~${kb} KB (${w}×${h} px)`;
+          previewBox.style.display = 'block';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSubmit(evt) {
+      evt.preventDefault();
+      clearFormMsg();
+
+      const kegiatan = document.getElementById('kegiatanSelect').value.trim();
+      const status = document.getElementById('statusSelect').value.trim();
+      const nama = document.getElementById('namaSelect').value.trim();
+      const keterangan = document.getElementById('keteranganSelect').value.trim();
+
+      if (!kegiatan || !status || !nama || !keterangan) {
+        showFormMsg('Harap lengkapi semua kolom isian.', false);
+        return;
       }
-      function escapeAttr(str) { return escapeHtml(str); }
-    })();
+
+      if (!compressedPhoto || !compressedPhoto.base64) {
+        showFormMsg('Foto bukti / selfie wajib dipilih terlebih dahulu.', false);
+        return;
+      }
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Mengirim...';
+
+      apiPost({
+        action: 'submitAttendance',
+        payload: {
+          kegiatan: kegiatan,
+          status: status,
+          nama: nama,
+          keterangan: keterangan,
+          foto: compressedPhoto
+        }
+      }).then(res => {
+        if (res && res.ok) {
+          showFormMsg(res.message || 'Kehadiran berhasil dikirim. Terima kasih!', true);
+          document.getElementById('namaSelect').value = '';
+          document.getElementById('fotoInput').value = '';
+          document.getElementById('previewBox').style.display = 'none';
+          compressedPhoto = null;
+        } else {
+          showFormMsg((res && res.message) || 'Gagal mengirim kehadiran.', false);
+        }
+      }).catch(() => {
+        showFormMsg('Terjadi kesalahan jaringan saat mengirim data.', false);
+      }).finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Kirim Kehadiran';
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    loadFormBootstrap();
   </script>
 </body>
 </html>
