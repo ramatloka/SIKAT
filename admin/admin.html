@@ -58,7 +58,7 @@
     .edit-time-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
     .meta-count { font-size: 12px; color: #475569; margin-top: 8px; }
     .stats-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-    .stat-pill { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-size: 12px; }
+    .stat-pill { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-size: 12px; }
     .chk-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #0f172a; cursor: pointer; margin: 0; }
     .chk-inline input { width: auto; margin: 0; }
     .app-footer { text-align: center; padding: 12px 8px 24px; font-size: 11px; color: #64748b; }
@@ -356,16 +356,23 @@
 
       <hr style="margin:20px 0;border:none;border-top:1px solid #e2e8f0;">
 
-      <div class="row" style="justify-content:space-between;">
+      <div class="row" style="justify-content:space-between;gap:12px;">
         <h3 style="margin:0;">Daftar Guru &amp; Tendik</h3>
-        <div style="max-width:200px;">
-          <select id="filterGtkStatus" onchange="renderGtkTable()">
-            <option value="ALL">Semua Status</option>
-            <option value="GURU">Hanya GURU</option>
-            <option value="TENDIK">Hanya TENDIK</option>
-          </select>
+        <div class="row" style="flex:1 1 360px;max-width:520px;gap:8px;">
+          <div style="flex:2 1 200px;min-width:0;">
+            <input type="text" id="searchGtkInput" placeholder="Smart search nama, status, aktif..." oninput="renderGtkTable()">
+          </div>
+          <div style="flex:1 1 150px;min-width:140px;">
+            <select id="filterGtkStatus" onchange="renderGtkTable()">
+              <option value="ALL">Semua Status</option>
+              <option value="GURU">Hanya GURU</option>
+              <option value="TENDIK">Hanya TENDIK</option>
+            </select>
+          </div>
         </div>
       </div>
+
+      <div class="stats-strip" id="gtkSummaryStrip"></div>
 
       <div class="table-wrap">
         <table>
@@ -850,14 +857,52 @@
     }).catch(() => showToast('Gagal menghapus data GTK.'));
   }
 
+  function normalizeSmartText(str) {
+    return String(str || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
   function renderGtkTable() {
-    const filter = document.getElementById('filterGtkStatus').value;
-    const list = STATE.gtkList.filter(g => filter === 'ALL' || g.status === filter);
+    const allGtk = STATE.gtkList || [];
+    const filterStatus = document.getElementById('filterGtkStatus').value;
+    const rawQuery = (document.getElementById('searchGtkInput') ? document.getElementById('searchGtkInput').value : '').trim();
+    const tokens = normalizeSmartText(rawQuery).split(/\s+/).filter(Boolean);
+
+    const totalSemua = allGtk.length;
+    const totalGuru = allGtk.filter(g => String(g.status || '').toUpperCase() === 'GURU').length;
+    const totalTendik = allGtk.filter(g => String(g.status || '').toUpperCase() === 'TENDIK').length;
+
+    const list = allGtk.filter(g => {
+      if (filterStatus !== 'ALL' && String(g.status || '').toUpperCase() !== filterStatus) {
+        return false;
+      }
+      if (!tokens.length) return true;
+
+      const statusAktifLabel = g.aktif === 'YA' ? 'aktif ya' : 'tidak aktif nonaktif';
+      const searchable = normalizeSmartText(`${g.nama || ''} ${g.status || ''} ${g.aktif || ''} ${statusAktifLabel}`);
+      return tokens.every(tok => searchable.includes(tok));
+    });
+
+    const summaryEl = document.getElementById('gtkSummaryStrip');
+    if (summaryEl) {
+      const tampilGuru = list.filter(g => String(g.status || '').toUpperCase() === 'GURU').length;
+      const tampilTendik = list.filter(g => String(g.status || '').toUpperCase() === 'TENDIK').length;
+      summaryEl.innerHTML = `
+        <div class="stat-pill">Total Terdaftar: <strong>${totalSemua}</strong></div>
+        <div class="stat-pill">Guru: <strong style="color:#1e3a8a;">${totalGuru}</strong></div>
+        <div class="stat-pill">Tendik: <strong style="color:#0f766e;">${totalTendik}</strong></div>
+        <div class="stat-pill">Ditampilkan: <strong>${list.length}</strong> <small style="color:#64748b;">(Guru: ${tampilGuru} • Tendik: ${tampilTendik})</small></div>
+      `;
+    }
+
     const tbody = document.getElementById('gtkTableBody');
     if (!list.length) {
-      tbody.innerHTML = '<tr><td colspan="4" style="color:#64748b;">Belum ada data GTK.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="4" style="color:#64748b;">Tidak ada data GTK yang cocok dengan filter/pencarian.</td></tr>';
       return;
     }
+
     tbody.innerHTML = list.map(g => `
       <tr>
         <td>${escapeHtml(g.nama)}</td>
