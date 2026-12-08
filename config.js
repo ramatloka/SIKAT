@@ -1,3 +1,3 @@
 window.SIKAT_CONFIG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycbxDCc3_pQgz4udz3vvh9sjJ2fiqtpT78KGvLA6yHNrR-sPhNbLgAB1sIWkWkO38nDsUBA/exec'
+  API_URL: 'https://script.google.com/macros/s/AKfycbwJZzk2W_3wTThaZJ09MGnDPUL6JVvaLqtyCUJt3WIDWfhW11_6_FBXuXb0d9Jncd_p/exec'
 };
