@@ -151,7 +151,7 @@
           </div>
 
           <!-- Lightweight Progress Bar -->
-          <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <div id="progressSection" class="flex flex-col gap-gutter-xs pt-gutter-xs">
             <div class="flex items-center justify-between">
               <span class="font-label text-label-sm text-on-surface-variant">Kelengkapan Formulir</span>
               <span id="progressLabel" class="font-mono text-mono-sm text-primary tabular-nums">0/4 selesai</span>
@@ -161,6 +161,48 @@
             </div>
           </div>
         </header>
+
+        <!-- Greeting Sukses Setelah Absen Terkirim (Form Disembunyikan) -->
+        <section id="successGreetingCard" class="hidden bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col items-center text-center gap-gutter-sm">
+            <div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+            </div>
+            <p class="font-label text-label-sm uppercase tracking-wider text-primary">
+              Kehadiran &amp; Aktivitas GTK SMKN 10 Bandung
+            </p>
+            <h2 id="greetingTitle" class="font-headline text-headline-md text-on-surface text-balance">
+              Terima kasih Bapak/Ibu
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Presensi Anda telah tercatat ke sistem SIKAT SMKN 10 Bandung.
+            </p>
+          </div>
+
+          <div class="bg-surface-container-low border border-dashed border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md text-body-sm">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <span class="text-on-surface-variant shrink-0">Nama GTK</span>
+              <span id="greetingNama" class="font-label text-label-md text-on-surface text-right">-</span>
+            </div>
+            <div class="flex items-start justify-between gap-gutter-md">
+              <span class="text-on-surface-variant shrink-0">Status</span>
+              <span id="greetingStatus" class="font-mono text-mono-sm bg-primary-tint text-primary px-gutter-sm py-0.5 rounded-full text-right">-</span>
+            </div>
+            <div class="flex items-start justify-between gap-gutter-md">
+              <span class="text-on-surface-variant shrink-0">Kegiatan</span>
+              <span id="greetingKegiatan" class="font-label text-label-md text-on-surface text-right">-</span>
+            </div>
+            <div class="flex items-start justify-between gap-gutter-md">
+              <span class="text-on-surface-variant shrink-0">Jam</span>
+              <span id="greetingJam" class="font-mono text-mono-sm text-on-surface text-right">-</span>
+            </div>
+          </div>
+
+          <button id="newAttendanceBtn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label text-label-lg px-gutter-xl py-gutter-md rounded hover:bg-primary-container active:scale-[0.98] transition-colors transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_square</span>
+            <span>Catat Kehadiran Lainnya</span>
+          </button>
+        </section>
 
         <!-- Alert Jika Tidak Ada Kegiatan Aktif -->
         <div id="closedAlert" class="hidden bg-error-container border border-error/30 text-on-error-container rounded-md p-gutter-lg text-body-sm">
@@ -265,6 +307,7 @@
               </span>
             </div>
 
+            <!-- Default kamera depan (capture="user") -->
             <input id="photoInput" type="file" accept="image/*" capture="user" class="sr-only">
 
             <!-- Empty Upload State -->
@@ -275,11 +318,11 @@
 
               <button id="openCameraBtn" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container-lowest border border-primary text-primary font-label text-label-lg px-gutter-lg py-gutter-md rounded hover:bg-primary-tint active:scale-[0.98] transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
-                <span>Buka Kamera / Pilih Foto</span>
+                <span>Buka Kamera Depan</span>
               </button>
 
               <p class="font-body text-body-sm text-on-surface-variant text-pretty">
-                Foto akan otomatis dikompres sebelum dikirim ke Google Drive.
+                Default kamera depan aktif • Foto otomatis dikompres sebelum dikirim ke Google Drive.
               </p>
             </div>
 
@@ -302,7 +345,7 @@
       </main>
 
       <!-- Bottom Action Dock -->
-      <footer class="bg-surface-container-lowest border-t border-outline-variant px-page-margin py-gutter-md flex flex-col gap-gutter-sm">
+      <footer id="formFooter" class="bg-surface-container-lowest border-t border-outline-variant px-page-margin py-gutter-md flex flex-col gap-gutter-sm">
         <div id="submitFeedback" class="hidden items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded">
           <span id="feedbackIcon" class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
           <span id="feedbackText" class="font-label text-label-md">Kehadiran berhasil dicatat ke SIKAT!</span>
@@ -344,8 +387,18 @@
       var eventScheduleText = document.getElementById('eventScheduleText');
       var multiEventBox = document.getElementById('multiEventBox');
       var eventSelect = document.getElementById('eventSelect');
+      var progressSection = document.getElementById('progressSection');
       var closedAlert = document.getElementById('closedAlert');
       var attendanceForm = document.getElementById('attendanceForm');
+      var formFooter = document.getElementById('formFooter');
+
+      var successGreetingCard = document.getElementById('successGreetingCard');
+      var greetingTitle = document.getElementById('greetingTitle');
+      var greetingNama = document.getElementById('greetingNama');
+      var greetingStatus = document.getElementById('greetingStatus');
+      var greetingKegiatan = document.getElementById('greetingKegiatan');
+      var greetingJam = document.getElementById('greetingJam');
+      var newAttendanceBtn = document.getElementById('newAttendanceBtn');
 
       var statusTiles = document.querySelectorAll('.status-tile');
       var ketTiles = document.querySelectorAll('.ket-tile');
@@ -371,6 +424,28 @@
       var submitFeedback = document.getElementById('submitFeedback');
       var feedbackIcon = document.getElementById('feedbackIcon');
       var feedbackText = document.getElementById('feedbackText');
+
+      function formatCurrentWibClock() {
+        try {
+          var now = new Date();
+          var tgl = new Intl.DateTimeFormat('id-ID', {
+            timeZone: 'Asia/Jakarta',
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          }).format(now);
+          var jam = new Intl.DateTimeFormat('id-ID', {
+            timeZone: 'Asia/Jakarta',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          }).format(now).replace(/\./g, ':');
+          return tgl + ', ' + jam + ' WIB';
+        } catch (e) {
+          return 'WIB';
+        }
+      }
 
       function apiGet(params) {
         var qs = new URLSearchParams(params).toString();
@@ -583,6 +658,7 @@
       });
 
       openCameraBtn.addEventListener('click', function () {
+        photoInput.setAttribute('capture', 'user');
         photoInput.click();
       });
 
@@ -641,6 +717,7 @@
       function resetPhoto() {
         compressedPhoto = null;
         photoInput.value = '';
+        photoInput.setAttribute('capture', 'user');
         photoThumb.src = '';
         photoDropzone.classList.remove('hidden');
         photoPreviewBox.classList.add('hidden');
@@ -651,12 +728,49 @@
 
       removePhotoBtn.addEventListener('click', resetPhoto);
 
-      function resetSelectionsAfterSubmit() {
+      function showSuccessGreeting(info) {
+        greetingTitle.textContent = 'Terima kasih Bapak/Ibu ' + info.nama;
+        greetingNama.textContent = info.nama;
+        greetingStatus.textContent = info.status + ' • ' + info.keterangan;
+        greetingKegiatan.textContent = info.kegiatan;
+        greetingJam.textContent = info.jam;
+
+        attendanceForm.classList.add('hidden');
+        formFooter.classList.add('hidden');
+        progressSection.classList.add('hidden');
+        closedAlert.classList.add('hidden');
+        successGreetingCard.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function resetFormForNextEntry() {
         selectedName = '';
+        selectedKet = '';
         nameInput.value = '';
         resetPhoto();
+
+        ketTiles.forEach(function (t) {
+          var r = t.querySelector('input[type="radio"]');
+          var icon = t.querySelector('.tile-icon');
+          if (r) r.checked = false;
+          t.classList.add('border-outline-variant', 'bg-surface-container-low', 'text-on-surface');
+          t.classList.remove('border-primary', 'bg-primary-tint', 'text-primary');
+          if (icon) {
+            icon.classList.add('text-on-surface-variant');
+            icon.classList.remove('text-primary');
+          }
+        });
+
+        hideFeedback();
         updateProgress();
+        successGreetingCard.classList.add('hidden');
+        attendanceForm.classList.remove('hidden');
+        formFooter.classList.remove('hidden');
+        progressSection.classList.remove('hidden');
+        syncActiveEventHeader();
       }
+
+      newAttendanceBtn.addEventListener('click', resetFormForNextEntry);
 
       submitBtn.addEventListener('click', function () {
         hideFeedback();
@@ -678,9 +792,17 @@
           return;
         }
         if (!compressedPhoto || !compressedPhoto.base64) {
-          showFeedback('Foto selfie / dokumentasi wajib dipilih terlebih dahulu.', false);
+          showFeedback('Foto selfie / dokumentasi wajib diambil terlebih dahulu.', false);
           return;
         }
+
+        var submittedSnapshot = {
+          nama: selectedName,
+          status: selectedStatus,
+          keterangan: selectedKet,
+          kegiatan: selectedKegiatan,
+          jam: formatCurrentWibClock()
+        };
 
         submitBtn.disabled = true;
         submitBtnLabel.textContent = 'Mengirim...';
@@ -696,8 +818,7 @@
           }
         }).then(function (res) {
           if (res && res.ok) {
-            showFeedback(res.message || 'Kehadiran berhasil dicatat ke SIKAT!', true);
-            resetSelectionsAfterSubmit();
+            showSuccessGreeting(submittedSnapshot);
           } else {
             showFeedback((res && res.message) || 'Gagal mengirim kehadiran.', false);
           }
@@ -726,11 +847,7 @@
             return;
           }
           FORM_DATA = res;
-          if (res.serverTimeWib) {
-            liveClock.textContent = res.serverTimeWib;
-          } else {
-            liveClock.textContent = 'WIB Aktif';
-          }
+          liveClock.textContent = res.serverTimeWib || formatCurrentWibClock();
           syncActiveEventHeader();
         }).catch(function () {
           eventTitle.textContent = 'Koneksi Terputus';
