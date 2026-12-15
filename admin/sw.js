@@ -1,9 +1,10 @@
-const CACHE_NAME = 'sikat-admin-v2';
+const CACHE_NAME = 'sikat-admin-v3';
 const ASSETS_TO_CACHE = [
   './',
   './admin.html',
   './manifest.json',
   '../config.js',
+  '../logo-smkn10.png',
   '../favicon.ico',
   '../favicon-16x16.png',
   '../favicon-32x32.png',
