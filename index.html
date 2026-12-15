@@ -107,6 +107,11 @@
       direction: ltr;
       vertical-align: middle;
     }
+    #signatureCanvas {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
@@ -233,7 +238,7 @@
             </fieldset>
           </section>
 
-          <!-- 2. Nama (Unified Searchable Combobox) -->
+          <!-- 2. Nama (Unified Searchable Combobox + Anti Duplikasi Nama dalam 1 Event) -->
           <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
             <div class="flex flex-col gap-gutter-xs w-full relative">
               <label for="nameSearchInput" class="flex items-center justify-between">
@@ -255,7 +260,7 @@
               <ul id="nameDropdownList" role="listbox" class="hidden mt-gutter-xs max-h-48 overflow-y-auto bg-surface-container-lowest border border-outline-variant rounded divide-y divide-surface-container-high"></ul>
 
               <span id="nameFieldHint" class="font-body text-body-sm text-on-surface-variant">
-                Ketik nama Anda untuk menyaring daftar pegawai secara otomatis.
+                Ketik nama untuk menyaring daftar. Nama yang sudah tercatat pada kegiatan ini akan ditandai.
               </span>
             </div>
           </section>
@@ -290,49 +295,70 @@
             </fieldset>
           </section>
 
-          <!-- 4. Foto Selfie / Dokumentasi -->
+          <!-- 4. Foto Selfie / Dokumentasi (1 s.d. 3 Foto Terpisah, Tanpa Stitch) -->
           <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-            <div class="flex items-center justify-between">
-              <h2 class="font-title text-title-md text-on-surface">
-                Foto Selfie / Dokumentasi <span class="text-primary" aria-hidden="true">*</span>
-              </h2>
-              <span id="photoBadge" class="hidden items-center gap-gutter-xs bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 id="photoSectionTitle" class="font-title text-title-md text-on-surface">
+                  Foto Selfie / Dokumentasi <span class="text-primary" aria-hidden="true">*</span>
+                </h2>
+                <p id="photoRequirementNote" class="font-body text-body-sm text-on-surface-variant">
+                  Foto akan otomatis dikompres sebelum dikirim ke Google Drive.
+                </p>
+              </div>
+              <span id="photoBadge" class="hidden items-center gap-gutter-xs bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full shrink-0">
                 <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
-                <span class="font-label text-label-sm">Siap kirim</span>
+                <span id="photoBadgeText" class="font-label text-label-sm">Siap kirim</span>
               </span>
             </div>
 
-            <!-- Atribut capture="user" mengarahkan ke kamera depan pada perangkat mobile -->
             <input id="photoInput" type="file" accept="image/*" capture="user" class="sr-only">
 
-            <!-- Empty Upload State -->
-            <div id="photoDropzone" class="border border-dashed border-outline rounded-md bg-surface-container-low p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm">
-              <div class="w-10 h-10 rounded-full bg-primary-tint text-primary flex items-center justify-center">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>
+            <!-- Slot Dinamis (1, 2, atau 3 Foto) -->
+            <div id="photoSlotsContainer" class="flex flex-col gap-gutter-sm"></div>
+          </section>
+
+          <!-- 5. Popup Tanda Tangan (Muncul Jika Kegiatan Mengaktifkan Tanda Tangan) -->
+          <section id="signatureSection" class="hidden bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">
+                  Tanda Tangan <span class="text-primary" aria-hidden="true">*</span>
+                </h2>
+                <p class="font-body text-body-sm text-on-surface-variant">
+                  Dibuka dalam popup agar luas dan nyaman digoreskan tanpa mengganggu scroll.
+                </p>
               </div>
-
-              <button id="openCameraBtn" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container-lowest border border-primary text-primary font-label text-label-lg px-gutter-lg py-gutter-md rounded hover:bg-primary-tint active:scale-[0.98] transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
-                <span>Buka Kamera</span>
-              </button>
-
-              <p class="font-body text-body-sm text-on-surface-variant text-pretty">
-                Foto akan otomatis dikompres sebelum dikirim ke Google Drive.
-              </p>
+              <span id="ttdBadge" class="hidden items-center gap-gutter-xs bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full shrink-0">
+                <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+                <span class="font-label text-label-sm">Tersimpan</span>
+              </span>
             </div>
 
-            <!-- Preview State -->
-            <div id="photoPreviewBox" class="hidden border border-outline-variant rounded-md bg-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div id="ttdEmptyBox" class="border border-dashed border-outline rounded-md bg-surface-container-low p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm">
+              <button id="openSignatureModalBtn" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container-lowest border border-primary text-primary font-label text-label-lg px-gutter-lg py-gutter-md rounded hover:bg-primary-tint active:scale-[0.98] transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">ink_pen</span>
+                <span>Buat Tanda Tangan</span>
+              </button>
+              <span class="font-body text-body-sm text-on-surface-variant">Ketuk tombol di atas untuk membuka area tanda tangan.</span>
+            </div>
+
+            <div id="ttdPreviewBox" class="hidden border border-outline-variant rounded-md bg-surface-container-low p-gutter-md items-center justify-between gap-gutter-md">
               <div class="flex items-center gap-gutter-md min-w-0">
-                <img id="photoThumb" src="" alt="Pratinjau foto selfie" class="w-14 h-14 rounded object-cover border border-outline-variant shrink-0">
+                <img id="ttdThumb" src="" alt="Pratinjau tanda tangan" class="w-24 h-12 rounded object-contain border border-outline-variant bg-surface-container-lowest shrink-0 p-1">
                 <div class="flex flex-col gap-gutter-xs min-w-0">
-                  <span id="photoFileName" class="font-label text-label-md text-on-surface truncate">selfie.jpg</span>
-                  <span id="photoSizeInfo" class="font-body text-body-sm text-secondary">Terkompresi otomatis</span>
+                  <span class="font-label text-label-md text-on-surface truncate">Tanda tangan tercatat</span>
+                  <span id="ttdMeta" class="font-body text-body-sm text-secondary">Siap dikirim</span>
                 </div>
               </div>
-              <button id="removePhotoBtn" type="button" aria-label="Hapus foto" class="inline-flex items-center justify-center w-10 h-10 bg-surface-container-lowest border border-outline-variant text-on-surface rounded hover:bg-error-container hover:text-on-error-container active:scale-[0.96] transition-colors transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
-                <span class="material-symbols-outlined text-title-md">delete</span>
-              </button>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button id="editSignatureBtn" type="button" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-sm rounded hover:bg-surface-container">
+                  Ubah
+                </button>
+                <button id="clearSignatureSavedBtn" type="button" aria-label="Hapus tanda tangan" class="inline-flex items-center justify-center w-9 h-9 bg-surface-container-lowest border border-outline-variant text-on-surface rounded hover:bg-error-container hover:text-on-error-container">
+                  <span class="material-symbols-outlined text-title-md">delete</span>
+                </button>
+              </div>
             </div>
           </section>
 
@@ -359,6 +385,37 @@
     </div>
   </div>
 
+  <!-- MODAL POPUP TANDA TANGAN -->
+  <div id="signatureModal" class="hidden fixed inset-0 z-50 bg-on-surface/70 items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h3 class="font-title text-title-md text-on-surface">Popup Tanda Tangan</h3>
+          <p class="font-body text-body-sm text-on-surface-variant">Goreskan tanda tangan di kotak putih di bawah ini.</p>
+        </div>
+        <button id="closeSignatureModalBtn" type="button" aria-label="Tutup popup tanda tangan" class="w-9 h-9 inline-flex items-center justify-center rounded border border-outline-variant text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+
+      <div class="border border-outline rounded-md bg-white overflow-hidden">
+        <canvas id="signatureCanvas" class="w-full h-56 block bg-white"></canvas>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <button id="clearCanvasBtn" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-md px-gutter-md py-gutter-sm rounded hover:bg-surface-container">
+          <span class="material-symbols-outlined text-title-md">ink_eraser</span>
+          <span>Bersihkan</span>
+        </button>
+
+        <button id="saveSignatureBtn" type="button" class="inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary font-label text-label-md px-gutter-lg py-gutter-sm rounded hover:bg-primary-container">
+          <span class="material-symbols-outlined text-title-md">check</span>
+          <span>Simpan Tanda Tangan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script src="./config.js"></script>
   <script>
     (function () {
@@ -370,12 +427,20 @@
         });
       }
 
-      var FORM_DATA = { gtkList: [], aktifKegiatan: [], serverTimeWib: '' };
+      var FORM_DATA = { gtkList: [], aktifKegiatan: [], submittedByKegiatan: {}, serverTimeWib: '' };
       var selectedKegiatan = '';
       var selectedStatus = '';
       var selectedName = '';
       var selectedKet = '';
-      var compressedPhoto = null;
+
+      var requiredPhotoCount = 1;
+      var requiredTtd = false;
+      var activeSlotIndex = 0;
+      var photoSlotsData = [];
+
+      var TTD_BASE64 = '';
+      var TTD_MIME = 'image/png';
+      var hasSignatureStroke = false;
 
       var liveClock = document.getElementById('liveClock');
       var eventTitle = document.getElementById('eventTitle');
@@ -401,15 +466,27 @@
       var nameDropdown = document.getElementById('nameDropdownList');
       var statusHintBadge = document.getElementById('statusHintBadge');
 
+      var photoSectionTitle = document.getElementById('photoSectionTitle');
+      var photoRequirementNote = document.getElementById('photoRequirementNote');
+      var photoSlotsContainer = document.getElementById('photoSlotsContainer');
       var photoInput = document.getElementById('photoInput');
-      var openCameraBtn = document.getElementById('openCameraBtn');
-      var photoDropzone = document.getElementById('photoDropzone');
-      var photoPreviewBox = document.getElementById('photoPreviewBox');
-      var photoThumb = document.getElementById('photoThumb');
-      var photoFileName = document.getElementById('photoFileName');
-      var photoSizeInfo = document.getElementById('photoSizeInfo');
       var photoBadge = document.getElementById('photoBadge');
-      var removePhotoBtn = document.getElementById('removePhotoBtn');
+      var photoBadgeText = document.getElementById('photoBadgeText');
+
+      var signatureSection = document.getElementById('signatureSection');
+      var openSignatureModalBtn = document.getElementById('openSignatureModalBtn');
+      var signatureModal = document.getElementById('signatureModal');
+      var closeSignatureModalBtn = document.getElementById('closeSignatureModalBtn');
+      var signatureCanvas = document.getElementById('signatureCanvas');
+      var clearCanvasBtn = document.getElementById('clearCanvasBtn');
+      var saveSignatureBtn = document.getElementById('saveSignatureBtn');
+      var ttdEmptyBox = document.getElementById('ttdEmptyBox');
+      var ttdPreviewBox = document.getElementById('ttdPreviewBox');
+      var ttdThumb = document.getElementById('ttdThumb');
+      var ttdMeta = document.getElementById('ttdMeta');
+      var ttdBadge = document.getElementById('ttdBadge');
+      var editSignatureBtn = document.getElementById('editSignatureBtn');
+      var clearSignatureSavedBtn = document.getElementById('clearSignatureSavedBtn');
 
       var progressLabel = document.getElementById('progressLabel');
       var progressBar = document.getElementById('progressBar');
@@ -472,14 +549,170 @@
         submitFeedback.classList.remove('flex');
       }
 
+      function getAlreadySubmittedInfo(namaGtk) {
+        var mapByEvent = FORM_DATA.submittedByKegiatan || {};
+        var map = mapByEvent[selectedKegiatan] || {};
+        return map[String(namaGtk || '').trim().toLowerCase()] || '';
+      }
+
+      function getFilledPhotosCount() {
+        var c = 0;
+        for (var i = 0; i < requiredPhotoCount; i++) {
+          if (photoSlotsData[i] && photoSlotsData[i].base64) c++;
+        }
+        return c;
+      }
+
+      function getTotalChecklistSteps() {
+        return requiredTtd ? 5 : 4;
+      }
+
+      function refreshPhotoBadge() {
+        var filled = getFilledPhotosCount();
+        if (filled === requiredPhotoCount && requiredPhotoCount > 0) {
+          photoBadgeText.textContent = requiredPhotoCount > 1
+            ? (filled + '/' + requiredPhotoCount + ' foto siap')
+            : 'Siap kirim';
+          photoBadge.classList.remove('hidden');
+          photoBadge.classList.add('inline-flex');
+        } else {
+          photoBadge.classList.add('hidden');
+          photoBadge.classList.remove('inline-flex');
+        }
+      }
+
       function updateProgress() {
         var count = 0;
         if (selectedStatus) count++;
-        if (selectedName) count++;
+        if (selectedName && !getAlreadySubmittedInfo(selectedName)) count++;
         if (selectedKet) count++;
-        if (compressedPhoto && compressedPhoto.base64) count++;
-        progressLabel.textContent = count + '/4 selesai';
-        progressBar.style.transform = 'scaleX(' + (count / 4) + ')';
+        if (getFilledPhotosCount() === requiredPhotoCount) count++;
+        if (requiredTtd && TTD_BASE64) count++;
+        var total = getTotalChecklistSteps();
+        progressLabel.textContent = count + '/' + total + ' selesai';
+        progressBar.style.transform = 'scaleX(' + (count / total) + ')';
+        refreshPhotoBadge();
+      }
+
+      function getSlotLabel(idx, total) {
+        if (total === 1) return 'Foto Selfie / Dokumentasi';
+        if (idx === 0) return 'Foto 1: Selfie';
+        if (idx === 1) return 'Foto 2: Dokumentasi Kegiatan';
+        return 'Foto 3: Dokumentasi Tambahan';
+      }
+
+      function renderPhotoSlots() {
+        photoSlotsContainer.innerHTML = '';
+        for (var i = 0; i < requiredPhotoCount; i++) {
+          (function (slotIdx) {
+            var item = photoSlotsData[slotIdx];
+            var labelText = getSlotLabel(slotIdx, requiredPhotoCount);
+
+            var card = document.createElement('div');
+            card.className = 'border border-outline-variant rounded-md bg-surface-container-low p-gutter-md flex flex-col gap-gutter-sm';
+
+            var topRow = document.createElement('div');
+            topRow.className = 'flex items-center justify-between gap-gutter-sm';
+            topRow.innerHTML =
+              '<span class="font-label text-label-md text-on-surface">' + escapeHtml(labelText) + '</span>' +
+              (item
+                ? '<span class="font-label text-label-sm text-secondary">Siap kirim</span>'
+                : '<span class="font-label text-label-sm text-on-surface-variant">Belum ada</span>');
+            card.appendChild(topRow);
+
+            if (!item) {
+              var pickBtn = document.createElement('button');
+              pickBtn.type = 'button';
+              pickBtn.className = 'w-full inline-flex items-center justify-center gap-gutter-sm bg-surface-container-lowest border border-primary text-primary font-label text-label-md px-gutter-md py-gutter-sm rounded hover:bg-primary-tint active:scale-[0.98] transition-colors';
+              pickBtn.innerHTML =
+                '<span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>' +
+                '<span>Buka Kamera / Pilih ' + escapeHtml(labelText) + '</span>';
+              pickBtn.addEventListener('click', function () {
+                activeSlotIndex = slotIdx;
+                photoInput.value = '';
+                photoInput.setAttribute('accept', 'image/*');
+                photoInput.setAttribute('capture', slotIdx === 0 ? 'user' : 'environment');
+                photoInput.click();
+              });
+              card.appendChild(pickBtn);
+            } else {
+              var previewRow = document.createElement('div');
+              previewRow.className = 'flex items-center justify-between gap-gutter-md';
+
+              var leftInfo = document.createElement('div');
+              leftInfo.className = 'flex items-center gap-gutter-md min-w-0';
+              leftInfo.innerHTML =
+                '<img src="' + escapeHtml(item.dataUrl) + '" alt="' + escapeHtml(labelText) + '" class="w-14 h-14 rounded object-cover border border-outline-variant shrink-0 bg-surface-container-lowest">' +
+                '<div class="flex flex-col min-w-0">' +
+                  '<span class="font-label text-label-sm text-on-surface truncate">' + escapeHtml(item.name || 'foto.jpg') + '</span>' +
+                  '<span class="font-body text-body-sm text-secondary">Terkompresi (~' + escapeHtml(String(item.kb || 0)) + ' KB)</span>' +
+                '</div>';
+
+              var delBtn = document.createElement('button');
+              delBtn.type = 'button';
+              delBtn.setAttribute('aria-label', 'Hapus ' + labelText);
+              delBtn.className = 'inline-flex items-center justify-center w-9 h-9 bg-surface-container-lowest border border-outline-variant text-on-surface rounded hover:bg-error-container hover:text-on-error-container shrink-0';
+              delBtn.innerHTML = '<span class="material-symbols-outlined text-title-md">delete</span>';
+              delBtn.addEventListener('click', function () {
+                photoSlotsData[slotIdx] = null;
+                renderPhotoSlots();
+                updateProgress();
+              });
+
+              previewRow.appendChild(leftInfo);
+              previewRow.appendChild(delBtn);
+              card.appendChild(previewRow);
+            }
+
+            photoSlotsContainer.appendChild(card);
+          })(i);
+        }
+      }
+
+      function applyEventConfig(activeObj) {
+        if (!activeObj) {
+          requiredPhotoCount = 1;
+          requiredTtd = false;
+        } else {
+          var newPhotoCount = Number(activeObj.jumlahFoto) || 1;
+          if ([1, 2, 3].indexOf(newPhotoCount) === -1) newPhotoCount = 1;
+          var newTtd = String(activeObj.wajibTtd || 'TIDAK').toUpperCase() === 'YA';
+
+          if (newPhotoCount !== requiredPhotoCount) {
+            requiredPhotoCount = newPhotoCount;
+            photoSlotsData = [];
+          }
+          if (newTtd !== requiredTtd) {
+            requiredTtd = newTtd;
+            if (!requiredTtd) {
+              clearSavedSignature();
+            }
+          }
+        }
+
+        if (selectedName && getAlreadySubmittedInfo(selectedName)) {
+          selectedName = '';
+          nameInput.value = '';
+        }
+
+        if (requiredPhotoCount > 1) {
+          photoSectionTitle.innerHTML = 'Foto Dokumentasi (' + requiredPhotoCount + ' Foto) <span class="text-primary" aria-hidden="true">*</span>';
+          photoRequirementNote.textContent = 'Lengkapi ' + requiredPhotoCount + ' foto terpisah (masing-masing dikompres otomatis ke Google Drive).';
+        } else {
+          photoSectionTitle.innerHTML = 'Foto Selfie / Dokumentasi <span class="text-primary" aria-hidden="true">*</span>';
+          photoRequirementNote.textContent = 'Foto akan otomatis dikompres sebelum dikirim ke Google Drive.';
+        }
+
+        if (requiredTtd) {
+          signatureSection.classList.remove('hidden');
+          signatureSection.classList.add('flex');
+        } else {
+          signatureSection.classList.add('hidden');
+          signatureSection.classList.remove('flex');
+        }
+
+        renderPhotoSlots();
+        updateProgress();
       }
 
       function syncActiveEventHeader() {
@@ -493,6 +726,7 @@
           closedAlert.classList.remove('hidden');
           attendanceForm.classList.add('opacity-50', 'pointer-events-none');
           submitBtn.disabled = true;
+          applyEventConfig(null);
           return;
         }
 
@@ -524,6 +758,8 @@
         if (activeObj.tanggalLabel) scheduleParts.push(activeObj.tanggalLabel);
         if (activeObj.jamRentangWib) scheduleParts.push(activeObj.jamRentangWib);
         eventScheduleText.textContent = scheduleParts.length ? scheduleParts.join(' • ') : 'SMKN 10 Bandung';
+
+        applyEventConfig(activeObj);
       }
 
       eventSelect.addEventListener('change', function () {
@@ -552,16 +788,31 @@
           nameDropdown.appendChild(emptyLi);
         } else {
           filtered.forEach(function (name) {
+            var alreadyTime = getAlreadySubmittedInfo(name);
             var li = document.createElement('li');
             li.setAttribute('role', 'option');
-            li.className = 'px-gutter-md py-gutter-sm text-body-md text-on-surface hover:bg-primary-tint hover:text-primary cursor-pointer transition-colors duration-state-change';
-            li.textContent = name;
-            li.addEventListener('click', function () {
-              selectedName = name;
-              nameInput.value = name;
-              nameDropdown.classList.add('hidden');
-              updateProgress();
-            });
+
+            if (alreadyTime) {
+              li.setAttribute('aria-disabled', 'true');
+              li.className = 'px-gutter-md py-gutter-sm bg-surface-container-low text-on-surface-variant flex items-center justify-between gap-gutter-sm cursor-not-allowed opacity-75';
+              li.innerHTML =
+                '<span class="font-body text-body-md line-through">' + escapeHtml(name) + '</span>' +
+                '<span class="font-label text-label-sm bg-error-container text-on-error-container px-gutter-sm py-0.5 rounded-full shrink-0">Sudah Absen</span>';
+              li.addEventListener('click', function () {
+                showFeedback(name + ' sudah mengisi kehadiran untuk kegiatan ini (' + alreadyTime + ').', false);
+                nameDropdown.classList.add('hidden');
+              });
+            } else {
+              li.className = 'px-gutter-md py-gutter-sm text-body-md text-on-surface hover:bg-primary-tint hover:text-primary cursor-pointer transition-colors duration-state-change';
+              li.textContent = name;
+              li.addEventListener('click', function () {
+                hideFeedback();
+                selectedName = name;
+                nameInput.value = name;
+                nameDropdown.classList.add('hidden');
+                updateProgress();
+              });
+            }
             nameDropdown.appendChild(li);
           });
         }
@@ -651,19 +902,9 @@
         }
       });
 
-      function prepareFrontCameraInput() {
-        photoInput.value = '';
-        photoInput.setAttribute('accept', 'image/*');
-        photoInput.setAttribute('capture', 'user');
-      }
-
-      openCameraBtn.addEventListener('click', function () {
-        prepareFrontCameraInput();
-        photoInput.click();
-      });
-
       photoInput.addEventListener('change', function (e) {
         var file = e.target.files && e.target.files[0];
+        hideFeedback();
         if (!file) return;
 
         var reader = new FileReader();
@@ -694,19 +935,15 @@
             var base64Data = dataUrl.split(',')[1] || '';
             var kb = Math.round((base64Data.length * 3) / 4 / 1024);
 
-            compressedPhoto = {
-              fileName: (file.name || 'selfie').replace(/\.[^.]+$/, '') + '.jpg',
+            photoSlotsData[activeSlotIndex] = {
+              dataUrl: dataUrl,
+              base64: base64Data,
               mimeType: 'image/jpeg',
-              base64: base64Data
+              name: (file.name || ('foto-' + (activeSlotIndex + 1))).replace(/\.[^.]+$/, '') + '.jpg',
+              kb: kb
             };
 
-            photoThumb.src = dataUrl;
-            photoFileName.textContent = compressedPhoto.fileName;
-            photoSizeInfo.textContent = 'Terkompresi otomatis (~' + kb + ' KB)';
-            photoDropzone.classList.add('hidden');
-            photoPreviewBox.classList.remove('hidden');
-            photoBadge.classList.remove('hidden');
-            photoBadge.classList.add('inline-flex');
+            renderPhotoSlots();
             updateProgress();
           };
           img.src = ev.target.result;
@@ -714,18 +951,139 @@
         reader.readAsDataURL(file);
       });
 
-      function resetPhoto() {
-        compressedPhoto = null;
-        prepareFrontCameraInput();
-        photoThumb.src = '';
-        photoDropzone.classList.remove('hidden');
-        photoPreviewBox.classList.add('hidden');
-        photoBadge.classList.add('hidden');
-        photoBadge.classList.remove('inline-flex');
+      // --- POPUP TANDA TANGAN (CANVAS) ---
+      var drawing = false;
+      var lastPoint = null;
+
+      function setupSignatureCanvas() {
+        var rect = signatureCanvas.getBoundingClientRect();
+        var cssW = Math.max(260, Math.round(rect.width || 320));
+        var cssH = Math.max(180, Math.round(rect.height || 224));
+        var ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+        signatureCanvas.width = Math.round(cssW * ratio);
+        signatureCanvas.height = Math.round(cssH * ratio);
+
+        var ctx = signatureCanvas.getContext('2d');
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, cssW, cssH);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 3;
+        hasSignatureStroke = false;
+        lastPoint = null;
+      }
+
+      function getCanvasPoint(ev) {
+        var rect = signatureCanvas.getBoundingClientRect();
+        return {
+          x: ev.clientX - rect.left,
+          y: ev.clientY - rect.top
+        };
+      }
+
+      function openSignatureModal() {
+        hideFeedback();
+        signatureModal.classList.remove('hidden');
+        signatureModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(function () {
+          setupSignatureCanvas();
+        });
+      }
+
+      function closeSignatureModal() {
+        drawing = false;
+        lastPoint = null;
+        signatureModal.classList.add('hidden');
+        signatureModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function clearSavedSignature() {
+        TTD_BASE64 = '';
+        TTD_MIME = 'image/png';
+        ttdThumb.src = '';
+        ttdPreviewBox.classList.add('hidden');
+        ttdPreviewBox.classList.remove('flex');
+        ttdBadge.classList.add('hidden');
+        ttdBadge.classList.remove('inline-flex');
+        ttdEmptyBox.classList.remove('hidden');
         updateProgress();
       }
 
-      removePhotoBtn.addEventListener('click', resetPhoto);
+      openSignatureModalBtn.addEventListener('click', openSignatureModal);
+      editSignatureBtn.addEventListener('click', openSignatureModal);
+      closeSignatureModalBtn.addEventListener('click', closeSignatureModal);
+      clearCanvasBtn.addEventListener('click', setupSignatureCanvas);
+      clearSignatureSavedBtn.addEventListener('click', clearSavedSignature);
+
+      signatureCanvas.addEventListener('pointerdown', function (ev) {
+        ev.preventDefault();
+        drawing = true;
+        lastPoint = getCanvasPoint(ev);
+        var ctx = signatureCanvas.getContext('2d');
+        ctx.beginPath();
+        ctx.arc(lastPoint.x, lastPoint.y, 1.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#0F172A';
+        ctx.fill();
+        hasSignatureStroke = true;
+      });
+
+      signatureCanvas.addEventListener('pointermove', function (ev) {
+        if (!drawing || !lastPoint) return;
+        ev.preventDefault();
+        var pt = getCanvasPoint(ev);
+        var ctx = signatureCanvas.getContext('2d');
+        ctx.beginPath();
+        ctx.moveTo(lastPoint.x, lastPoint.y);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+        lastPoint = pt;
+        hasSignatureStroke = true;
+      });
+
+      function stopDrawing() {
+        drawing = false;
+        lastPoint = null;
+      }
+
+      signatureCanvas.addEventListener('pointerup', stopDrawing);
+      signatureCanvas.addEventListener('pointercancel', stopDrawing);
+      signatureCanvas.addEventListener('pointerleave', stopDrawing);
+
+      saveSignatureBtn.addEventListener('click', function () {
+        if (!hasSignatureStroke) {
+          showFeedback('Silakan goreskan tanda tangan terlebih dahulu sebelum menyimpan.', false);
+          closeSignatureModal();
+          return;
+        }
+
+        var exportCanvas = document.createElement('canvas');
+        exportCanvas.width = 640;
+        exportCanvas.height = 240;
+        var ectx = exportCanvas.getContext('2d');
+        ectx.fillStyle = '#FFFFFF';
+        ectx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+        ectx.drawImage(signatureCanvas, 0, 0, exportCanvas.width, exportCanvas.height);
+
+        var dataUrl = exportCanvas.toDataURL('image/png');
+        TTD_MIME = 'image/png';
+        TTD_BASE64 = (dataUrl || '').split(',')[1] || '';
+        var kbTtd = Math.round((TTD_BASE64.length * 3) / 4 / 1024);
+
+        ttdThumb.src = dataUrl;
+        ttdMeta.textContent = 'PNG siap dikirim (~' + kbTtd + ' KB)';
+        ttdEmptyBox.classList.add('hidden');
+        ttdPreviewBox.classList.remove('hidden');
+        ttdPreviewBox.classList.add('flex');
+        ttdBadge.classList.remove('hidden');
+        ttdBadge.classList.add('inline-flex');
+        closeSignatureModal();
+        updateProgress();
+      });
 
       function showSuccessGreeting(info) {
         greetingTitle.textContent = 'Terima kasih Bapak/Ibu ' + info.nama;
@@ -757,12 +1115,33 @@
           showFeedback('Pilih atau ketik Nama dari daftar pegawai terlebih dahulu.', false);
           return;
         }
+        var alreadyTime = getAlreadySubmittedInfo(selectedName);
+        if (alreadyTime) {
+          showFeedback(selectedName + ' sudah tercatat hadir pada kegiatan ini (' + alreadyTime + '). Pengisian ganda tidak diizinkan.', false);
+          return;
+        }
         if (!selectedKet) {
           showFeedback('Pilih Keterangan kehadiran (HADIR / PIKET / DINAS LUAR).', false);
           return;
         }
-        if (!compressedPhoto || !compressedPhoto.base64) {
-          showFeedback('Foto selfie / dokumentasi wajib diambil terlebih dahulu.', false);
+
+        var collectedFotos = [];
+        for (var i = 0; i < requiredPhotoCount; i++) {
+          if (photoSlotsData[i] && photoSlotsData[i].base64) {
+            collectedFotos.push({
+              fileName: photoSlotsData[i].name || ('foto-' + (i + 1) + '.jpg'),
+              base64: photoSlotsData[i].base64,
+              mimeType: photoSlotsData[i].mimeType || 'image/jpeg'
+            });
+          }
+        }
+
+        if (collectedFotos.length < requiredPhotoCount) {
+          showFeedback('Lengkapi seluruh ' + requiredPhotoCount + ' foto yang diminta kegiatan ini terlebih dahulu.', false);
+          return;
+        }
+        if (requiredTtd && !TTD_BASE64) {
+          showFeedback('Silakan isi tanda tangan terlebih dahulu melalui tombol Buat Tanda Tangan.', false);
           return;
         }
 
@@ -784,7 +1163,10 @@
             status: selectedStatus,
             nama: selectedName,
             keterangan: selectedKet,
-            foto: compressedPhoto
+            fotos: collectedFotos,
+            foto: collectedFotos[0] || null,
+            ttdBase64: TTD_BASE64,
+            ttdMimeType: TTD_MIME
           }
         }).then(function (res) {
           if (res && res.ok) {
@@ -832,7 +1214,8 @@
         });
       }
 
-      prepareFrontCameraInput();
+      renderPhotoSlots();
+      updateProgress();
       loadBootstrap();
     })();
   </script>
