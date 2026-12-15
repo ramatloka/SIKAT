@@ -96,11 +96,11 @@
       }
       .pdf-header {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         justify-content: space-between;
-        gap: 14px;
+        gap: 16px;
         border-bottom: 2px solid #1e3a8a;
-        padding-bottom: 8px;
+        padding-bottom: 10px;
         margin-bottom: 10px;
       }
       .pdf-header-left {
@@ -108,13 +108,13 @@
         min-width: 0;
       }
       .pdf-brand {
-        font-size: 17px;
+        font-size: 18px;
         font-weight: 800;
         color: #1e3a8a;
         line-height: 1.2;
       }
       .pdf-subbrand {
-        font-size: 11px;
+        font-size: 11.5px;
         font-weight: 600;
         color: #334155;
         margin-top: 2px;
@@ -131,8 +131,8 @@
         justify-content: flex-end;
       }
       .pdf-logo-right img {
-        max-height: 64px;
-        max-width: 72px;
+        max-height: 82px;
+        max-width: 92px;
         object-fit: contain;
       }
       .pdf-summary-grid {
@@ -176,14 +176,14 @@
         background: #1e3a8a !important;
         color: #fff !important;
         border: 1px solid #1e3a8a;
-        padding: 5px 6px;
+        padding: 6px 6px;
         word-wrap: break-word;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
       table.pdf-table td {
         border: 1px solid #cbd5e1;
-        padding: 5px 6px;
+        padding: 8px 6px;
         color: #0f172a;
         vertical-align: middle;
         word-wrap: break-word;
@@ -195,25 +195,25 @@
       .pdf-photo-list {
         display: flex;
         flex-wrap: nowrap;
-        gap: 4px;
+        gap: 5px;
         justify-content: center;
         align-items: center;
       }
       .pdf-selfie-img {
-        width: 54px;
-        height: 54px;
+        width: 62px;
+        height: 62px;
         object-fit: cover;
-        border-radius: 3px;
+        border-radius: 4px;
         border: 1px solid #cbd5e1;
         flex: 0 0 auto;
       }
       .pdf-table.triple-photo .pdf-selfie-img {
-        width: 50px;
-        height: 50px;
+        width: 58px;
+        height: 58px;
       }
       .pdf-ttd-img {
-        width: 86px;
-        height: 46px;
+        width: 88px;
+        height: 52px;
         object-fit: contain;
         background: #fff;
         border: 1px solid #cbd5e1;
@@ -1119,17 +1119,20 @@
     const isTripleMode = includePhoto && maxPhotosInRows >= 3;
 
     const photoColWidth = includePhoto
-      ? (isTripleMode ? 172 : 126)
+      ? (isTripleMode ? 198 : 142)
       : 0;
     const ttdColWidth = showTtdColumn ? 96 : 0;
+    const namaColWidth = includePhoto
+      ? (isTripleMode ? 185 : 215)
+      : 245;
 
     const colgroupHtml = `
       <colgroup>
-        <col style="width:34px;">
-        <col>
-        <col style="width:66px;">
-        <col style="width:86px;">
-        <col style="width:136px;">
+        <col style="width:32px;">
+        <col style="width:${namaColWidth}px;">
+        <col style="width:62px;">
+        <col style="width:82px;">
+        <col style="width:132px;">
         ${includePhoto ? `<col style="width:${photoColWidth}px;">` : ''}
         ${showTtdColumn ? `<col style="width:${ttdColWidth}px;">` : ''}
       </colgroup>
