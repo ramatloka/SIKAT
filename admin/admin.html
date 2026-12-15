@@ -50,6 +50,7 @@
     .b-terjadwal { background: #dbeafe; color: #1e40af; }
     .b-selesai, .b-ditutup { background: #f1f5f9; color: #475569; }
     .b-absent { background: #fee2e2; color: #991b1b; }
+    .b-meta { background: #eff6ff; color: #1e3a8a; margin-right: 4px; }
     .toast { position: fixed; bottom: 18px; right: 18px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 13px; display: none; z-index: 99; max-width: calc(100vw - 36px); }
     .url-box { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .url-box input { flex: 1 1 320px; background: #f8fafc; font-family: monospace; }
@@ -61,20 +62,21 @@
     .stat-pill { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; font-size: 12px; }
     .chk-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #0f172a; cursor: pointer; margin: 0; }
     .chk-inline input { width: auto; margin: 0; }
+    .media-btn-group { display: flex; flex-wrap: wrap; gap: 4px; }
     .app-footer { text-align: center; padding: 12px 8px 24px; font-size: 11px; color: #64748b; }
 
-    /* Modal Preview Foto */
+    /* Modal Preview Foto / TTD */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 120; }
     .modal-card { background: #fff; border-radius: 12px; max-width: 520px; width: 100%; padding: 18px; box-shadow: 0 10px 25px rgba(0,0,0,.25); max-height: 90vh; overflow-y: auto; }
     .modal-img { width: 100%; max-height: 65vh; object-fit: contain; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; margin-top: 10px; }
 
-    /* Area khusus cetak A4 Portrait */
+    /* Area khusus cetak A4 Landscape */
     #printSheetArea { display: none; }
 
     @media print {
       @page {
-        size: A4 portrait;
-        margin: 14mm 14mm 16mm 14mm;
+        size: A4 landscape;
+        margin: 10mm 11mm 14mm 11mm;
       }
       body {
         background: #fff !important;
@@ -88,94 +90,159 @@
       #printSheetArea {
         display: block !important;
         width: 100%;
+        padding-bottom: 18px;
         color: #000;
         font-family: "Segoe UI", Arial, sans-serif;
       }
       .pdf-header {
-        border-bottom: 2.5px solid #1e3a8a;
-        padding-bottom: 10px;
-        margin-bottom: 12px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        border-bottom: 2px solid #1e3a8a;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+      }
+      .pdf-header-left {
+        flex: 1;
+        min-width: 0;
       }
       .pdf-brand {
-        font-size: 18px;
+        font-size: 17px;
         font-weight: 800;
         color: #1e3a8a;
+        line-height: 1.2;
       }
       .pdf-subbrand {
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 600;
         color: #334155;
         margin-top: 2px;
       }
       .pdf-event-meta {
-        margin-top: 10px;
-        font-size: 12px;
-        line-height: 1.5;
+        margin-top: 6px;
+        font-size: 11px;
+        line-height: 1.45;
+      }
+      .pdf-logo-right {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+      }
+      .pdf-logo-right img {
+        max-height: 64px;
+        max-width: 72px;
+        object-fit: contain;
       }
       .pdf-summary-grid {
         display: flex;
-        gap: 10px;
-        margin-bottom: 12px;
+        gap: 8px;
+        margin-bottom: 8px;
       }
       .pdf-summary-box {
         flex: 1;
         border: 1px solid #cbd5e1;
-        border-radius: 6px;
-        padding: 8px 10px;
+        border-radius: 5px;
+        padding: 6px 9px;
         background: #f8fafc;
       }
       .pdf-summary-label {
-        font-size: 10px;
+        font-size: 9.5px;
         text-transform: uppercase;
         color: #475569;
         font-weight: 700;
       }
       .pdf-summary-val {
-        font-size: 17px;
+        font-size: 15px;
         font-weight: 800;
         color: #0f172a;
-        margin-top: 2px;
+        margin-top: 1px;
       }
       .pdf-ket-note {
-        font-size: 11px;
+        font-size: 10.5px;
         color: #334155;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
       }
       table.pdf-table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 11px;
+        font-size: 10.5px;
         margin-top: 0;
         min-width: 0;
+        table-layout: fixed;
       }
       table.pdf-table th {
         background: #1e3a8a !important;
         color: #fff !important;
         border: 1px solid #1e3a8a;
-        padding: 6px 8px;
+        padding: 5px 6px;
+        word-wrap: break-word;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
       table.pdf-table td {
         border: 1px solid #cbd5e1;
-        padding: 6px 8px;
+        padding: 5px 6px;
         color: #0f172a;
         vertical-align: middle;
+        word-wrap: break-word;
       }
       table.pdf-table tr {
         break-inside: avoid;
         page-break-inside: avoid;
       }
+      .pdf-photo-list {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 4px;
+        justify-content: center;
+        align-items: center;
+      }
       .pdf-selfie-img {
-        width: 64px;
-        height: 64px;
+        width: 54px;
+        height: 54px;
         object-fit: cover;
-        border-radius: 4px;
+        border-radius: 3px;
         border: 1px solid #cbd5e1;
+        flex: 0 0 auto;
+      }
+      .pdf-table.triple-photo .pdf-selfie-img {
+        width: 50px;
+        height: 50px;
+      }
+      .pdf-ttd-img {
+        width: 86px;
+        height: 46px;
+        object-fit: contain;
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        border-radius: 3px;
+        padding: 2px;
+      }
+      .pdf-sign-wrap {
+        margin-top: 14px;
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: flex-end;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .pdf-sign-box {
+        width: 255px;
+        text-align: left;
+        font-size: 11.5px;
+        line-height: 1.45;
+        color: #0f172a;
+      }
+      .pdf-sign-space {
+        height: 54px;
       }
       .pdf-footer {
-        margin-top: 12px;
-        font-size: 10px;
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        font-size: 9.5px;
         color: #64748b;
         text-align: right;
       }
@@ -313,6 +380,25 @@
           </select>
         </div>
       </div>
+
+      <div class="row" style="margin-top:10px;">
+        <div class="field" style="max-width:220px;">
+          <label for="kegJumlahFoto">Jumlah Foto (Terpisah)</label>
+          <select id="kegJumlahFoto">
+            <option value="1">1 Foto</option>
+            <option value="2">2 Foto</option>
+            <option value="3">3 Foto</option>
+          </select>
+        </div>
+        <div class="field" style="max-width:240px;">
+          <label for="kegWajibTtd">Opsi Tanda Tangan</label>
+          <select id="kegWajibTtd">
+            <option value="TIDAK">Tidak Perlu Tanda Tangan</option>
+            <option value="YA">Wajibkan Tanda Tangan (Popup)</option>
+          </select>
+        </div>
+      </div>
+
       <div class="row" style="margin-top:12px;">
         <button type="button" onclick="submitKegiatan()">Simpan Kegiatan</button>
         <button type="button" class="secondary" onclick="resetKegiatanForm()">Batal / Reset</button>
@@ -324,7 +410,7 @@
             <tr>
               <th>Nama Kegiatan</th>
               <th>Rentang Waktu WIB</th>
-              <th>Mode</th>
+              <th>Aturan Input</th>
               <th>Status Saat Ini</th>
               <th>Aksi</th>
             </tr>
@@ -398,10 +484,10 @@
 
       <!-- SUB-HALAMAN 3A: LOG KEHADIRAN -->
       <div id="subpanelHadir">
-        <!-- Export PDF / Printout A4 Portrait per Event -->
+        <!-- Export PDF / Printout A4 Landscape per Event -->
         <div class="export-bar">
           <div style="font-size:13px;font-weight:700;color:#0f766e;margin-bottom:8px;">
-            Export PDF / Printout Laporan Kehadiran (Format A4 Portrait)
+            Export PDF / Printout Laporan Kehadiran (Format A4 Landscape)
           </div>
           <div class="row">
             <div class="field" style="flex:2 1 260px;">
@@ -411,11 +497,11 @@
             <div style="padding-top:16px;">
               <label class="chk-inline">
                 <input type="checkbox" id="exportIncludePhoto">
-                <span>Sertakan Foto Selfie</span>
+                <span>Sertakan Foto</span>
               </label>
             </div>
             <div style="padding-top:16px;">
-              <button type="button" class="print-btn" onclick="exportEventPdfA4()">Export PDF / Print A4</button>
+              <button type="button" class="print-btn" onclick="exportEventPdfLandscape()">Export PDF / Print A4 Landscape</button>
             </div>
           </div>
         </div>
@@ -484,7 +570,7 @@
                 <th>Status</th>
                 <th>Nama</th>
                 <th>Keterangan</th>
-                <th>Foto</th>
+                <th>Foto &amp; TTD</th>
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -541,14 +627,14 @@
   <footer class="app-footer">Powered by Ramatloka</footer>
 </div>
 
-<!-- MODAL PREVIEW FOTO -->
+<!-- MODAL PREVIEW FOTO / TTD -->
 <div id="photoModal" class="modal-backdrop" onclick="if(event.target===this) closePhotoModal()">
   <div class="modal-card">
     <div class="row" style="justify-content:space-between;">
-      <strong id="photoModalTitle">Foto Kehadiran</strong>
+      <strong id="photoModalTitle">Berkas Kehadiran</strong>
       <button type="button" class="secondary small" onclick="closePhotoModal()">Tutup</button>
     </div>
-    <img id="photoModalImg" class="modal-img" alt="Foto Kehadiran">
+    <img id="photoModalImg" class="modal-img" alt="Berkas Kehadiran">
     <div style="margin-top:12px;display:flex;justify-content:flex-end;">
       <a id="photoModalDriveLink" href="#" target="_blank" style="text-decoration:none;">
         <button type="button" class="small">Buka File di Google Drive</button>
@@ -557,7 +643,7 @@
   </div>
 </div>
 
-<!-- DOKUMEN CETAK A4 PORTRAIT -->
+<!-- DOKUMEN CETAK A4 LANDSCAPE -->
 <div id="printSheetArea"></div>
 
 <div id="toast" class="toast"></div>
@@ -631,7 +717,7 @@
       return k.tanggalLabel ? `${k.nama} (${k.tanggalLabel})` : k.nama;
     });
     const infoKeg = aktif.length ? `\nKegiatan aktif: *${aktif.join(', ')}*` : '';
-    const msg = `Assalamu'alaikum Wr. Wb.\nSilakan mengisi form kehadiran GTK SMKN 10 bANDUNG, melalui tautan berikut:${infoKeg}\n${url}`;
+    const msg = `Assalamu'alaikum Wr. Wb.\nSilakan mengisi form kehadiran GTK SMKN 10 BANDUNG, melalui tautan berikut:${infoKeg}\n${url}`;
     copyText(msg, 'Pesan WA disalin!');
   }
 
@@ -649,8 +735,17 @@
     return id ? `https://lh3.googleusercontent.com/d/${id}=w800` : url;
   }
 
-  function openPhotoModal(nama, url) {
-    document.getElementById('photoModalTitle').textContent = 'Foto Kehadiran — ' + nama;
+  function getLogPhotoList(logItem) {
+    if (!logItem) return [];
+    if (Array.isArray(logItem.fotoUrls) && logItem.fotoUrls.length) {
+      return logItem.fotoUrls.filter(Boolean);
+    }
+    if (logItem.fotoUrl) return [logItem.fotoUrl];
+    return [];
+  }
+
+  function openPhotoModal(title, url) {
+    document.getElementById('photoModalTitle').textContent = title;
     document.getElementById('photoModalImg').src = getDirectImageSrc(url);
     document.getElementById('photoModalDriveLink').href = url;
     document.getElementById('photoModal').style.display = 'flex';
@@ -761,11 +856,17 @@
     tbody.innerHTML = STATE.kegiatanList.map(k => {
       const badgeClass = k.statusEfektif === 'AKTIF' ? 'b-aktif'
         : (k.statusEfektif === 'TERJADWAL' ? 'b-terjadwal' : 'b-selesai');
+      const jmlFoto = Number(k.jumlahFoto) || 1;
+      const ttdLabel = String(k.wajibTtd || 'TIDAK').toUpperCase() === 'YA' ? 'TTD: Wajib' : 'TTD: Tidak';
       return `
         <tr>
           <td><strong>${escapeHtml(k.nama)}</strong></td>
           <td>${escapeHtml(k.mulaiLabel)}<br><small style="color:#64748b;">s/d ${escapeHtml(k.selesaiLabel)}</small></td>
-          <td>${escapeHtml(k.mode)}</td>
+          <td>
+            <span class="badge b-meta">${jmlFoto} Foto</span>
+            <span class="badge b-meta">${escapeHtml(ttdLabel)}</span>
+            <div style="margin-top:3px;"><small style="color:#64748b;">Mode: ${escapeHtml(k.mode)}</small></div>
+          </td>
           <td><span class="badge ${badgeClass}">${escapeHtml(k.statusEfektif)}</span></td>
           <td>
             <button type="button" class="secondary small" onclick='editKegiatan(${JSON.stringify(k)})'>Edit</button>
@@ -786,6 +887,8 @@
     document.getElementById('kegMulai').value = k.mulaiIso;
     document.getElementById('kegSelesai').value = k.selesaiIso;
     document.getElementById('kegMode').value = k.mode;
+    document.getElementById('kegJumlahFoto').value = String(k.jumlahFoto || 1);
+    document.getElementById('kegWajibTtd').value = String(k.wajibTtd || 'TIDAK').toUpperCase();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -796,6 +899,8 @@
     document.getElementById('kegMulai').value = '';
     document.getElementById('kegSelesai').value = '';
     document.getElementById('kegMode').value = 'OTOMATIS';
+    document.getElementById('kegJumlahFoto').value = '1';
+    document.getElementById('kegWajibTtd').value = 'TIDAK';
   }
 
   function submitKegiatan() {
@@ -804,7 +909,9 @@
       nama: document.getElementById('kegNama').value,
       mulai: document.getElementById('kegMulai').value,
       selesai: document.getElementById('kegSelesai').value,
-      mode: document.getElementById('kegMode').value
+      mode: document.getElementById('kegMode').value,
+      jumlahFoto: Number(document.getElementById('kegJumlahFoto').value) || 1,
+      wajibTtd: document.getElementById('kegWajibTtd').value
     };
     apiPost({ action: 'saveKegiatan', pin: PIN, payload: payload }).then(res => {
       showToast(res.message);
@@ -964,7 +1071,7 @@
     }
   }
 
-  function exportEventPdfA4() {
+  function exportEventPdfLandscape() {
     const eventName = document.getElementById('exportEventSelect').value;
     if (!eventName) {
       showToast('Pilih event / kegiatan terlebih dahulu.');
@@ -980,6 +1087,15 @@
       .filter(l => String(l.kegiatan) === eventName)
       .slice()
       .reverse();
+
+    const showTtdColumn =
+      String(kegMeta.wajibTtd || '').toUpperCase() === 'YA' ||
+      rows.some(r => Boolean(r.ttdUrl));
+
+    const maxPhotosInRows = rows.reduce((max, r) => {
+      const len = getLogPhotoList(r).length;
+      return len > max ? len : max;
+    }, Number(kegMeta.jumlahFoto) || 1);
 
     let jumlahGuru = 0;
     let jumlahTendik = 0;
@@ -999,17 +1115,49 @@
     });
 
     const totalHadir = rows.length;
-    const colSpanCount = includePhoto ? 6 : 5;
+    const colSpanCount = 5 + (includePhoto ? 1 : 0) + (showTtdColumn ? 1 : 0);
+    const isTripleMode = includePhoto && maxPhotosInRows >= 3;
+
+    const photoColWidth = includePhoto
+      ? (isTripleMode ? 172 : 126)
+      : 0;
+    const ttdColWidth = showTtdColumn ? 96 : 0;
+
+    const colgroupHtml = `
+      <colgroup>
+        <col style="width:34px;">
+        <col>
+        <col style="width:66px;">
+        <col style="width:86px;">
+        <col style="width:136px;">
+        ${includePhoto ? `<col style="width:${photoColWidth}px;">` : ''}
+        ${showTtdColumn ? `<col style="width:${ttdColWidth}px;">` : ''}
+      </colgroup>
+    `;
 
     const tableRowsHtml = rows.length
       ? rows.map((r, idx) => {
+          const photoUrls = getLogPhotoList(r);
           const photoCell = includePhoto
+            ? `<td>${
+                photoUrls.length
+                  ? `<div class="pdf-photo-list">${
+                      photoUrls.map((u, pIdx) =>
+                        `<img class="pdf-selfie-img" src="${escapeAttr(getDirectImageSrc(u))}" alt="Foto ${pIdx + 1}">`
+                      ).join('')
+                    }</div>`
+                  : '<div style="text-align:center;">-</div>'
+              }</td>`
+            : '';
+
+          const ttdCell = showTtdColumn
             ? `<td style="text-align:center;">${
-                r.fotoUrl
-                  ? `<img class="pdf-selfie-img" src="${escapeAttr(getDirectImageSrc(r.fotoUrl))}" alt="Foto">`
+                r.ttdUrl
+                  ? `<img class="pdf-ttd-img" src="${escapeAttr(getDirectImageSrc(r.ttdUrl))}" alt="Tanda Tangan">`
                   : '-'
               }</td>`
             : '';
+
           return `
             <tr>
               <td style="text-align:center;">${idx + 1}</td>
@@ -1018,20 +1166,28 @@
               <td>${escapeHtml(r.keterangan)}</td>
               <td>${escapeHtml(r.waktu)}</td>
               ${photoCell}
+              ${ttdCell}
             </tr>
           `;
         }).join('')
       : `<tr><td colspan="${colSpanCount}" style="text-align:center;color:#64748b;">Belum ada data kehadiran tercatat untuk kegiatan ini.</td></tr>`;
 
-    const photoThHtml = includePhoto ? `<th style="width:82px;text-align:center;">Foto</th>` : '';
+    const photoThHtml = includePhoto ? `<th style="text-align:center;">Foto</th>` : '';
+    const ttdThHtml = showTtdColumn ? `<th style="text-align:center;">Tanda Tangan</th>` : '';
+    const titimangsaDate = tanggalKegiatan && tanggalKegiatan !== '-' ? tanggalKegiatan : '-';
 
     document.getElementById('printSheetArea').innerHTML = `
       <div class="pdf-header">
-        <div class="pdf-brand">SIKAT</div>
-        <div class="pdf-subbrand">Sistem Informasi Kehadiran dan Aktivitas GTK</div>
-        <div class="pdf-event-meta">
-          <div><strong>Nama Kegiatan:</strong> ${escapeHtml(eventName)}</div>
-          <div><strong>Tanggal Kegiatan:</strong> ${escapeHtml(tanggalKegiatan)} &nbsp;|&nbsp; <strong>Jam Kegiatan:</strong> ${escapeHtml(jamKegiatan)}</div>
+        <div class="pdf-header-left">
+          <div class="pdf-brand">SIKAT</div>
+          <div class="pdf-subbrand">Sistem Informasi Kehadiran dan Aktivitas GTK — SMK Negeri 10 Bandung</div>
+          <div class="pdf-event-meta">
+            <div><strong>Nama Kegiatan:</strong> ${escapeHtml(eventName)}</div>
+            <div><strong>Tanggal Kegiatan:</strong> ${escapeHtml(tanggalKegiatan)} &nbsp;|&nbsp; <strong>Jam Kegiatan:</strong> ${escapeHtml(jamKegiatan)}</div>
+          </div>
+        </div>
+        <div class="pdf-logo-right">
+          <img src="../logo-smkn10.png" alt="Logo SMK Negeri 10 Bandung">
         </div>
       </div>
 
@@ -1054,15 +1210,17 @@
         <strong>Rincian Keterangan:</strong> HADIR: ${countHadir} &nbsp;|&nbsp; PIKET: ${countPiket} &nbsp;|&nbsp; DINAS LUAR: ${countDinasLuar}
       </div>
 
-      <table class="pdf-table">
+      <table class="pdf-table ${isTripleMode ? 'triple-photo' : ''}">
+        ${colgroupHtml}
         <thead>
           <tr>
-            <th style="width:38px;text-align:center;">No</th>
+            <th style="text-align:center;">No</th>
             <th>Nama</th>
-            <th style="width:82px;">Status</th>
-            <th style="width:105px;">Keterangan</th>
-            <th style="width:155px;">Catatan Waktu</th>
+            <th>Status</th>
+            <th>Keterangan</th>
+            <th>Catatan Waktu</th>
             ${photoThHtml}
+            ${ttdThHtml}
           </tr>
         </thead>
         <tbody>
@@ -1070,8 +1228,18 @@
         </tbody>
       </table>
 
+      <div class="pdf-sign-wrap">
+        <div class="pdf-sign-box">
+          <div>Bandung, ${escapeHtml(titimangsaDate)}</div>
+          <div>Kepala Sekolah,</div>
+          <div class="pdf-sign-space"></div>
+          <div>Rika Wahyuni, S.Pd.,M.M.</div>
+          <div>NIP. 196707011994032006</div>
+        </div>
+      </div>
+
       <div class="pdf-footer">
-        Dicetak dari Dashboard Admin SIKAT • ${escapeHtml(STATE.serverTimeWib || '')} &nbsp;|&nbsp; <span style="font-weight:500;">Powered by Ramatloka</span>
+        SMK Negeri 10 Bandung • Dicetak dari Dashboard Admin SIKAT &nbsp;|&nbsp; <span style="font-weight:500;">Powered by Ramatloka</span>
       </div>
     `;
 
@@ -1142,9 +1310,22 @@
     }
 
     tbody.innerHTML = filtered.map(l => {
-      const fotoBtnHtml = l.fotoUrl
-        ? `<button type="button" class="secondary small" onclick='openPhotoModal(${JSON.stringify(l.nama)}, ${JSON.stringify(l.fotoUrl)})'>Lihat Foto</button>`
-        : `<span style="color:#94a3b8;font-size:12px;">-</span>`;
+      const photoUrls = getLogPhotoList(l);
+      let mediaHtml = '';
+
+      if (photoUrls.length) {
+        mediaHtml += photoUrls.map((u, idx) => {
+          const btnLabel = photoUrls.length > 1 ? `Foto ${idx + 1}` : 'Lihat Foto';
+          const modalTitle = photoUrls.length > 1 ? `Foto ${idx + 1} — ${l.nama}` : `Foto — ${l.nama}`;
+          return `<button type="button" class="secondary small" onclick='openPhotoModal(${JSON.stringify(modalTitle)}, ${JSON.stringify(u)})'>${btnLabel}</button>`;
+        }).join('');
+      } else {
+        mediaHtml += `<span style="color:#94a3b8;font-size:12px;">-</span>`;
+      }
+
+      if (l.ttdUrl) {
+        mediaHtml += `<button type="button" class="secondary small" onclick='openPhotoModal(${JSON.stringify('Tanda Tangan — ' + l.nama)}, ${JSON.stringify(l.ttdUrl)})'>Lihat TTD</button>`;
+      }
 
       return `
         <tr>
@@ -1153,7 +1334,7 @@
           <td>${escapeHtml(l.status)}</td>
           <td><strong>${escapeHtml(l.nama)}</strong></td>
           <td>${escapeHtml(l.keterangan)}</td>
-          <td>${fotoBtnHtml}</td>
+          <td><div class="media-btn-group">${mediaHtml}</div></td>
           <td>
             <button type="button" class="secondary small" onclick='openEditLogWaktu(${l.rowIndex}, ${JSON.stringify(l.nama)}, ${JSON.stringify(l.waktuInputIso)})'>Edit Waktu</button>
           </td>
