@@ -51,6 +51,7 @@
     .b-selesai, .b-ditutup { background: #f1f5f9; color: #475569; }
     .b-absent { background: #fee2e2; color: #991b1b; }
     .b-meta { background: #eff6ff; color: #1e3a8a; margin-right: 4px; }
+    .gtk-jabatan-sub { display: block; font-size: 11.5px; color: #0f766e; font-weight: 600; margin-top: 2px; line-height: 1.3; }
     .toast { position: fixed; bottom: 18px; right: 18px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 13px; display: none; z-index: 99; max-width: calc(100vw - 36px); }
     .url-box { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .url-box input { flex: 1 1 320px; background: #f8fafc; font-family: monospace; }
@@ -103,71 +104,21 @@
         padding-bottom: 10px;
         margin-bottom: 10px;
       }
-      .pdf-header-left {
-        flex: 1;
-        min-width: 0;
-      }
-      .pdf-brand {
-        font-size: 18px;
-        font-weight: 800;
-        color: #1e3a8a;
-        line-height: 1.2;
-      }
-      .pdf-subbrand {
-        font-size: 11.5px;
-        font-weight: 600;
-        color: #334155;
-        margin-top: 2px;
-      }
-      .pdf-event-meta {
-        margin-top: 6px;
-        font-size: 11px;
-        line-height: 1.45;
-      }
-      .pdf-logo-right {
-        flex: 0 0 auto;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-      }
-      .pdf-logo-right img {
-        max-height: 82px;
-        max-width: 92px;
-        object-fit: contain;
-      }
-      .pdf-summary-grid {
-        display: flex;
-        gap: 8px;
-        margin-bottom: 8px;
-      }
-      .pdf-summary-box {
-        flex: 1;
-        border: 1px solid #cbd5e1;
-        border-radius: 5px;
-        padding: 6px 9px;
-        background: #f8fafc;
-      }
-      .pdf-summary-label {
-        font-size: 9.5px;
-        text-transform: uppercase;
-        color: #475569;
-        font-weight: 700;
-      }
-      .pdf-summary-val {
-        font-size: 15px;
-        font-weight: 800;
-        color: #0f172a;
-        margin-top: 1px;
-      }
-      .pdf-ket-note {
-        font-size: 10.5px;
-        color: #334155;
-        margin-bottom: 8px;
-      }
+      .pdf-header-left { flex: 1; min-width: 0; }
+      .pdf-brand { font-size: 18px; font-weight: 800; color: #1e3a8a; line-height: 1.2; }
+      .pdf-subbrand { font-size: 11.5px; font-weight: 600; color: #334155; margin-top: 2px; }
+      .pdf-event-meta { margin-top: 6px; font-size: 11px; line-height: 1.45; }
+      .pdf-logo-right { flex: 0 0 auto; display: flex; align-items: center; justify-content: flex-end; }
+      .pdf-logo-right img { max-height: 82px; max-width: 92px; object-fit: contain; }
+      .pdf-summary-grid { display: flex; gap: 8px; margin-bottom: 8px; }
+      .pdf-summary-box { flex: 1; border: 1px solid #cbd5e1; border-radius: 5px; padding: 6px 9px; background: #f8fafc; }
+      .pdf-summary-label { font-size: 9.5px; text-transform: uppercase; color: #475569; font-weight: 700; }
+      .pdf-summary-val { font-size: 15px; font-weight: 800; color: #0f172a; margin-top: 1px; }
+      .pdf-ket-note { font-size: 10.5px; color: #334155; margin-bottom: 8px; }
       table.pdf-table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 10.5px;
+        font-size: 10px;
         margin-top: 0;
         min-width: 0;
         table-layout: fixed;
@@ -183,123 +134,48 @@
       }
       table.pdf-table td {
         border: 1px solid #cbd5e1;
-        padding: 8px 6px;
+        padding: 7px 6px;
         color: #0f172a;
         vertical-align: middle;
         word-wrap: break-word;
+        line-height: 1.25;
       }
       table.pdf-table tr {
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .pdf-photo-list {
-        display: flex;
-        flex-wrap: nowrap;
-        gap: 5px;
-        justify-content: center;
-        align-items: center;
+      .pdf-jabatan-sub {
+        display: block;
+        font-size: 8.8px;
+        color: #334155;
+        font-weight: 600;
+        margin-top: 2px;
+        line-height: 1.22;
       }
-      .pdf-selfie-img {
-        width: 62px;
-        height: 62px;
-        object-fit: cover;
-        border-radius: 4px;
-        border: 1px solid #cbd5e1;
-        flex: 0 0 auto;
-      }
-      .pdf-table.triple-photo .pdf-selfie-img {
-        width: 58px;
-        height: 58px;
-      }
-      .pdf-ttd-img {
-        width: 88px;
-        height: 52px;
-        object-fit: contain;
-        background: #fff;
-        border: 1px solid #cbd5e1;
-        border-radius: 3px;
-        padding: 2px;
-      }
-      .pdf-sign-wrap {
-        margin-top: 14px;
-        margin-bottom: 16px;
-        display: flex;
-        justify-content: flex-end;
-        page-break-inside: avoid;
-        break-inside: avoid;
-      }
-      .pdf-sign-box {
-        width: 255px;
-        text-align: left;
-        font-size: 11.5px;
-        line-height: 1.45;
-        color: #0f172a;
-      }
-      .pdf-sign-space {
-        height: 54px;
-      }
-      .pdf-footer {
-        position: fixed;
-        bottom: 0;
-        right: 0;
-        font-size: 9.5px;
-        color: #64748b;
-        text-align: right;
-      }
+      .pdf-photo-list { display: flex; flex-wrap: nowrap; gap: 4px; justify-content: center; align-items: center; }
+      .pdf-selfie-img { width: 58px; height: 58px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; flex: 0 0 auto; }
+      .pdf-table.triple-photo .pdf-selfie-img { width: 50px; height: 50px; }
+      .pdf-ttd-img { width: 84px; height: 48px; object-fit: contain; background: #fff; border: 1px solid #cbd5e1; border-radius: 3px; padding: 2px; }
+      .pdf-sign-wrap { margin-top: 14px; margin-bottom: 16px; display: flex; justify-content: flex-end; page-break-inside: avoid; break-inside: avoid; }
+      .pdf-sign-box { width: 255px; text-align: left; font-size: 11.5px; line-height: 1.45; color: #0f172a; }
+      .pdf-sign-space { height: 54px; }
+      .pdf-footer { position: fixed; bottom: 0; right: 0; font-size: 9.5px; color: #64748b; text-align: right; }
     }
 
-    /* Mobile Portrait Optimization */
     @media (max-width: 640px) {
-      .topbar {
-        padding: 12px 14px;
-      }
-      .topbar h1 {
-        font-size: 16px;
-      }
-      .topbar .row {
-        width: 100%;
-        gap: 6px;
-      }
-      .topbar .row > button,
-      .topbar .row > a {
-        flex: 1 1 calc(50% - 3px);
-      }
-      .topbar .row > a > button {
-        width: 100%;
-      }
-      .container {
-        margin: 12px auto;
-        padding: 0 10px 32px;
-      }
-      .card {
-        padding: 14px;
-      }
-      .tabs, .subtabs {
-        gap: 6px;
-      }
-      .tab-btn, .subtab-btn {
-        flex: 1 1 auto;
-        font-size: 12px;
-        padding: 8px 10px;
-        min-height: 36px;
-      }
-      .url-box > button {
-        flex: 1 1 auto;
-        min-height: 38px;
-        font-size: 13px;
-      }
-      table {
-        min-width: 520px;
-        font-size: 12px;
-      }
-      th, td {
-        padding: 8px;
-      }
-      button.small {
-        padding: 6px 8px;
-        font-size: 11px;
-        min-height: 32px;
-      }
+      .topbar { padding: 12px 14px; }
+      .topbar h1 { font-size: 16px; }
+      .topbar .row { width: 100%; gap: 6px; }
+      .topbar .row > button, .topbar .row > a { flex: 1 1 calc(50% - 3px); }
+      .topbar .row > a > button { width: 100%; }
+      .container { margin: 12px auto; padding: 0 10px 32px; }
+      .card { padding: 14px; }
+      .tabs, .subtabs { gap: 6px; }
+      .tab-btn, .subtab-btn { flex: 1 1 auto; font-size: 12px; padding: 8px 10px; min-height: 36px; }
+      .url-box > button { flex: 1 1 auto; min-height: 38px; font-size: 13px; }
+      table { min-width: 520px; font-size: 12px; }
+      th, td { padding: 8px; }
+      button.small { padding: 6px 8px; font-size: 11px; min-height: 32px; }
     }
   </style>
 </head>
@@ -423,7 +299,7 @@
     <!-- TAB 2: GTK -->
     <div id="panelGtk" class="card" style="display:none;">
       <h3 style="margin-top:0;">Input Massal Guru &amp; Tendik</h3>
-      <p style="font-size:12px;color:#64748b;margin-top:0;">Tulis 1 nama per baris. Opsional: pakai format <code>Nama Lengkap | TENDIK</code> jika statusnya berbeda dari pilihan default di bawah.</p>
+      <p style="font-size:12px;color:#64748b;margin-top:0;">Tulis 1 nama per baris. Opsional: pakai format <code>Nama Lengkap | TENDIK | Jabatan</code>.</p>
       <div class="row">
         <div class="field" style="max-width:220px;">
           <label for="gtkDefaultStatus">Status Default</label>
@@ -434,7 +310,7 @@
         </div>
       </div>
       <div style="margin-top:10px;">
-        <textarea id="gtkBatchInput" placeholder="Contoh:&#10;ALEK PERMANA, S.S.&#10;BUDI SANTOSO, S.Pd.&#10;SITI AMINAH | TENDIK"></textarea>
+        <textarea id="gtkBatchInput" placeholder="Contoh:&#10;ALEK PERMANA, S.S.&#10;BUDI SANTOSO, S.Pd. | GURU | Waka Sarana dan Prasarana&#10;SITI AMINAH | TENDIK"></textarea>
       </div>
       <div style="margin-top:10px;">
         <button type="button" onclick="submitGtkBatch()">Simpan Daftar Nama</button>
@@ -442,11 +318,48 @@
 
       <hr style="margin:20px 0;border:none;border-top:1px solid #e2e8f0;">
 
+      <!-- Panel Edit GTK + Jabatan -->
+      <div id="editGtkBox" class="edit-time-box" style="display:none;">
+        <input type="hidden" id="editGtkRowIndex">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:#1e3a8a;">
+          Edit Data GTK &amp; Jabatan
+        </div>
+        <div class="row">
+          <div class="field" style="flex:2 1 240px;">
+            <label for="editGtkNama">Nama + Gelar</label>
+            <input type="text" id="editGtkNama" placeholder="Nama lengkap dan gelar">
+          </div>
+          <div class="field" style="max-width:170px;">
+            <label for="editGtkStatus">Status Dasar</label>
+            <select id="editGtkStatus">
+              <option value="GURU">GURU</option>
+              <option value="TENDIK">TENDIK</option>
+            </select>
+          </div>
+          <div class="field" style="flex:2 1 220px;">
+            <label for="editGtkJabatanSelect">Jabatan (Koleksi Terpakai)</label>
+            <select id="editGtkJabatanSelect" onchange="handleEditJabatanSelectChange()">
+              <option value="">-- Tidak Ada Jabatan (Lepas) --</option>
+            </select>
+          </div>
+        </div>
+        <div id="editGtkNewJabatanWrap" class="row" style="margin-top:8px;display:none;">
+          <div class="field" style="max-width:420px;">
+            <label for="editGtkJabatanBaru">Nama Jabatan Baru</label>
+            <input type="text" id="editGtkJabatanBaru" placeholder="Contoh: Waka Sarana dan Prasarana">
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <button type="button" class="small" onclick="saveEditedGtk()">Simpan Perubahan GTK</button>
+          <button type="button" class="secondary small" onclick="cancelEditGtk()">Batal</button>
+        </div>
+      </div>
+
       <div class="row" style="justify-content:space-between;gap:12px;">
         <h3 style="margin:0;">Daftar Guru &amp; Tendik</h3>
         <div class="row" style="flex:1 1 360px;max-width:520px;gap:8px;">
           <div style="flex:2 1 200px;min-width:0;">
-            <input type="text" id="searchGtkInput" placeholder="Smart search nama, status, aktif..." oninput="renderGtkTable()">
+            <input type="text" id="searchGtkInput" placeholder="Smart search nama, jabatan, status..." oninput="renderGtkTable()">
           </div>
           <div style="flex:1 1 150px;min-width:140px;">
             <select id="filterGtkStatus" onchange="renderGtkTable()">
@@ -464,7 +377,7 @@
         <table>
           <thead>
             <tr>
-              <th>Nama</th>
+              <th>Nama &amp; Jabatan</th>
               <th>Status</th>
               <th>Aktif di Form</th>
               <th>Aksi</th>
@@ -484,7 +397,6 @@
 
       <!-- SUB-HALAMAN 3A: LOG KEHADIRAN -->
       <div id="subpanelHadir">
-        <!-- Export PDF / Printout A4 Landscape per Event -->
         <div class="export-bar">
           <div style="font-size:13px;font-weight:700;color:#0f766e;margin-bottom:8px;">
             Export PDF / Printout Laporan Kehadiran (Format A4 Landscape)
@@ -654,9 +566,7 @@
 
   function apiGet(params) {
     var qs = new URLSearchParams(params).toString();
-    return fetch(API_URL + '?' + qs, { method: 'GET' }).then(function (r) {
-      return r.json();
-    });
+    return fetch(API_URL + '?' + qs, { method: 'GET' }).then(function (r) { return r.json(); });
   }
 
   function apiPost(bodyObj) {
@@ -664,9 +574,7 @@
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(bodyObj)
-    }).then(function (r) {
-      return r.json();
-    });
+    }).then(function (r) { return r.json(); });
   }
 
   if ('serviceWorker' in navigator) {
@@ -676,7 +584,7 @@
   }
 
   let PIN = '';
-  let STATE = { gtkList: [], kegiatanList: [], logs: [], serverTimeWib: '' };
+  let STATE = { gtkList: [], jabatanList: [], kegiatanList: [], logs: [], serverTimeWib: '' };
 
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -760,41 +668,27 @@
     const pin = document.getElementById('pinInput').value.trim();
     const errEl = document.getElementById('loginErr');
     errEl.textContent = '';
-    if (!pin) {
-      errEl.textContent = 'PIN wajib diisi.';
-      return;
-    }
+    if (!pin) { errEl.textContent = 'PIN wajib diisi.'; return; }
     if (!API_URL || API_URL.indexOf('GANTI_DENGAN') === 0) {
       errEl.textContent = 'API_URL di config.js belum diatur.';
       return;
     }
 
     apiGet({ action: 'adminBootstrap', pin: pin }).then(res => {
-      if (!res.ok) {
-        errEl.textContent = res.message || 'PIN salah.';
-        return;
-      }
+      if (!res.ok) { errEl.textContent = res.message || 'PIN salah.'; return; }
       PIN = pin;
       document.getElementById('loginView').style.display = 'none';
       document.getElementById('appView').style.display = 'block';
       applyData(res);
-    }).catch(() => {
-      errEl.textContent = 'Gagal menghubungi server API.';
-    });
+    }).catch(() => { errEl.textContent = 'Gagal menghubungi server API.'; });
   }
 
   function refreshAll() {
     if (!PIN) return;
     apiGet({ action: 'adminBootstrap', pin: PIN }).then(res => {
-      if (res.ok) {
-        applyData(res);
-        showToast('Data diperbarui.');
-      } else {
-        showToast(res.message || 'Gagal memuat ulang data.');
-      }
-    }).catch(() => {
-      showToast('Gagal memperbarui data.');
-    });
+      if (res.ok) { applyData(res); showToast('Data diperbarui.'); }
+      else { showToast(res.message || 'Gagal memuat ulang data.'); }
+    }).catch(() => showToast('Gagal memperbarui data.'));
   }
 
   function applyData(res) {
@@ -806,22 +700,15 @@
     document.getElementById('openFormLink').href = publicFormUrl;
 
     const sheetLink = document.getElementById('openSheetLink');
-    if (res.spreadsheetUrl) {
-      sheetLink.href = res.spreadsheetUrl;
-      sheetLink.style.display = 'inline-block';
-    } else {
-      sheetLink.style.display = 'none';
-    }
+    if (res.spreadsheetUrl) { sheetLink.href = res.spreadsheetUrl; sheetLink.style.display = 'inline-block'; }
+    else { sheetLink.style.display = 'none'; }
 
     const driveLink = document.getElementById('openDriveLink');
-    if (res.driveRootFolderUrl) {
-      driveLink.href = res.driveRootFolderUrl;
-      driveLink.style.display = 'inline-block';
-    } else {
-      driveLink.style.display = 'none';
-    }
+    if (res.driveRootFolderUrl) { driveLink.href = res.driveRootFolderUrl; driveLink.style.display = 'inline-block'; }
+    else { driveLink.style.display = 'none'; }
 
     cancelEditLogWaktu();
+    cancelEditGtk();
     renderKegiatanTable();
     renderGtkTable();
     populateLogKegiatanFilter();
@@ -915,10 +802,7 @@
     };
     apiPost({ action: 'saveKegiatan', pin: PIN, payload: payload }).then(res => {
       showToast(res.message);
-      if (res.ok) {
-        resetKegiatanForm();
-        refreshAll();
-      }
+      if (res.ok) { resetKegiatanForm(); refreshAll(); }
     }).catch(() => showToast('Gagal menyimpan kegiatan.'));
   }
 
@@ -942,15 +826,100 @@
     const defStatus = document.getElementById('gtkDefaultStatus').value;
     apiPost({ action: 'addGtkBatch', pin: PIN, rawText: raw, defaultStatus: defStatus }).then(res => {
       showToast(res.message);
-      if (res.ok) {
-        document.getElementById('gtkBatchInput').value = '';
-        refreshAll();
-      }
+      if (res.ok) { document.getElementById('gtkBatchInput').value = ''; refreshAll(); }
     }).catch(() => showToast('Gagal menambahkan data GTK.'));
   }
 
+  function getJabatanCollection() {
+    const setJ = new Set(STATE.jabatanList || []);
+    (STATE.gtkList || []).forEach(g => {
+      const j = String(g.jabatan || '').trim();
+      if (j) setJ.add(j);
+    });
+    return Array.from(setJ).sort((a, b) => a.localeCompare(b, 'id'));
+  }
+
+  function openEditGtk(rowIndex) {
+    const item = (STATE.gtkList || []).find(g => Number(g.rowIndex) === Number(rowIndex));
+    if (!item) return;
+
+    const jabatanList = getJabatanCollection();
+    const currentJab = String(item.jabatan || '').trim();
+
+    document.getElementById('editGtkRowIndex').value = item.rowIndex;
+    document.getElementById('editGtkNama').value = item.nama || '';
+    document.getElementById('editGtkStatus').value = String(item.status || 'GURU').toUpperCase() === 'TENDIK' ? 'TENDIK' : 'GURU';
+
+    const sel = document.getElementById('editGtkJabatanSelect');
+    sel.innerHTML =
+      '<option value="">-- Tidak Ada Jabatan (Lepas) --</option>' +
+      jabatanList.map(j => `<option value="${escapeAttr(j)}">${escapeHtml(j)}</option>`).join('') +
+      '<option value="__NEW__">+ Tambah Jabatan Baru...</option>';
+
+    if (currentJab && jabatanList.includes(currentJab)) {
+      sel.value = currentJab;
+      document.getElementById('editGtkNewJabatanWrap').style.display = 'none';
+      document.getElementById('editGtkJabatanBaru').value = '';
+    } else if (currentJab) {
+      sel.value = '__NEW__';
+      document.getElementById('editGtkNewJabatanWrap').style.display = 'flex';
+      document.getElementById('editGtkJabatanBaru').value = currentJab;
+    } else {
+      sel.value = '';
+      document.getElementById('editGtkNewJabatanWrap').style.display = 'none';
+      document.getElementById('editGtkJabatanBaru').value = '';
+    }
+
+    document.getElementById('editGtkBox').style.display = 'block';
+    document.getElementById('editGtkBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function handleEditJabatanSelectChange() {
+    const val = document.getElementById('editGtkJabatanSelect').value;
+    const wrap = document.getElementById('editGtkNewJabatanWrap');
+    if (val === '__NEW__') {
+      wrap.style.display = 'flex';
+      document.getElementById('editGtkJabatanBaru').focus();
+    } else {
+      wrap.style.display = 'none';
+      document.getElementById('editGtkJabatanBaru').value = '';
+    }
+  }
+
+  function cancelEditGtk() {
+    document.getElementById('editGtkRowIndex').value = '';
+    document.getElementById('editGtkNama').value = '';
+    document.getElementById('editGtkJabatanBaru').value = '';
+    document.getElementById('editGtkNewJabatanWrap').style.display = 'none';
+    document.getElementById('editGtkBox').style.display = 'none';
+  }
+
+  function saveEditedGtk() {
+    const rowIndex = Number(document.getElementById('editGtkRowIndex').value || 0);
+    const nama = document.getElementById('editGtkNama').value.trim();
+    const status = document.getElementById('editGtkStatus').value;
+    const selVal = document.getElementById('editGtkJabatanSelect').value;
+    const jabatan = selVal === '__NEW__'
+      ? document.getElementById('editGtkJabatanBaru').value.trim()
+      : selVal.trim();
+
+    if (!rowIndex || !nama) {
+      showToast('Nama + gelar GTK wajib diisi.');
+      return;
+    }
+
+    apiPost({
+      action: 'updateGtk',
+      pin: PIN,
+      payload: { rowIndex: rowIndex, nama: nama, status: status, jabatan: jabatan }
+    }).then(res => {
+      showToast(res.message);
+      if (res.ok) { cancelEditGtk(); refreshAll(); }
+    }).catch(() => showToast('Gagal memperbarui data GTK.'));
+  }
+
   function toggleGtk(rowIndex) {
-    apiPost({ action: 'toggleGtkAktif', pin: PIN, rowIndex: rowIndex }).then(function(res) {
+    apiPost({ action: 'toggleGtkAktif', pin: PIN, rowIndex: rowIndex }).then(res => {
       showToast(res.message);
       if (res.ok) refreshAll();
     }).catch(() => showToast('Gagal mengubah status GTK.'));
@@ -958,17 +927,14 @@
 
   function hapusGtk(rowIndex) {
     if (!confirm('Hapus data GTK ini?')) return;
-    apiPost({ action: 'deleteGtk', pin: PIN, rowIndex: rowIndex }).then(function(res) {
+    apiPost({ action: 'deleteGtk', pin: PIN, rowIndex: rowIndex }).then(res => {
       showToast(res.message);
       if (res.ok) refreshAll();
     }).catch(() => showToast('Gagal menghapus data GTK.'));
   }
 
   function normalizeSmartText(str) {
-    return String(str || '')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, ' ')
-      .trim();
+    return String(str || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   }
 
   function renderGtkTable() {
@@ -982,13 +948,10 @@
     const totalTendik = allGtk.filter(g => String(g.status || '').toUpperCase() === 'TENDIK').length;
 
     const list = allGtk.filter(g => {
-      if (filterStatus !== 'ALL' && String(g.status || '').toUpperCase() !== filterStatus) {
-        return false;
-      }
+      if (filterStatus !== 'ALL' && String(g.status || '').toUpperCase() !== filterStatus) return false;
       if (!tokens.length) return true;
-
       const statusAktifLabel = g.aktif === 'YA' ? 'aktif ya' : 'tidak aktif nonaktif';
-      const searchable = normalizeSmartText(`${g.nama || ''} ${g.status || ''} ${g.aktif || ''} ${statusAktifLabel}`);
+      const searchable = normalizeSmartText(`${g.nama || ''} ${g.jabatan || ''} ${g.status || ''} ${g.aktif || ''} ${statusAktifLabel}`);
       return tokens.every(tok => searchable.includes(tok));
     });
 
@@ -1010,17 +973,21 @@
       return;
     }
 
-    tbody.innerHTML = list.map(g => `
-      <tr>
-        <td>${escapeHtml(g.nama)}</td>
-        <td><strong>${escapeHtml(g.status)}</strong></td>
-        <td><span class="badge ${g.aktif === 'YA' ? 'b-aktif' : 'b-selesai'}">${escapeHtml(g.aktif)}</span></td>
-        <td>
-          <button type="button" class="secondary small" onclick="toggleGtk(${g.rowIndex})">Toggle Aktif</button>
-          <button type="button" class="danger small" onclick="hapusGtk(${g.rowIndex})">Hapus</button>
-        </td>
-      </tr>
-    `).join('');
+    tbody.innerHTML = list.map(g => {
+      const jabHtml = g.jabatan ? `<span class="gtk-jabatan-sub">${escapeHtml(g.jabatan)}</span>` : '';
+      return `
+        <tr>
+          <td><strong>${escapeHtml(g.nama)}</strong>${jabHtml}</td>
+          <td><strong>${escapeHtml(g.status)}</strong></td>
+          <td><span class="badge ${g.aktif === 'YA' ? 'b-aktif' : 'b-selesai'}">${escapeHtml(g.aktif)}</span></td>
+          <td>
+            <button type="button" class="secondary small" onclick="openEditGtk(${g.rowIndex})">Edit</button>
+            <button type="button" class="secondary small" onclick="toggleGtk(${g.rowIndex})">Toggle Aktif</button>
+            <button type="button" class="danger small" onclick="hapusGtk(${g.rowIndex})">Hapus</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
   }
 
   function collectAllEventNames() {
@@ -1034,75 +1001,56 @@
     const sel = document.getElementById('filterLogKegiatan');
     const prevVal = sel.value;
     const names = collectAllEventNames();
-
     sel.innerHTML = ['<option value="ALL">Semua Kegiatan</option>']
       .concat(names.map(nama => `<option value="${escapeAttr(nama)}">${escapeHtml(nama)}</option>`))
       .join('');
-
-    if (Array.from(sel.options).some(o => o.value === prevVal)) {
-      sel.value = prevVal;
-    } else {
-      sel.value = 'ALL';
-    }
+    sel.value = Array.from(sel.options).some(o => o.value === prevVal) ? prevVal : 'ALL';
   }
 
   function populateExportEventSelect() {
     const sel = document.getElementById('exportEventSelect');
     const prevVal = sel.value;
     const names = collectAllEventNames();
-
-    if (!names.length) {
-      sel.innerHTML = '<option value="">-- Belum ada event / kegiatan --</option>';
-      return;
-    }
-
-    sel.innerHTML = names.map(nama =>
-      `<option value="${escapeAttr(nama)}">${escapeHtml(nama)}</option>`
-    ).join('');
+    if (!names.length) { sel.innerHTML = '<option value="">-- Belum ada event / kegiatan --</option>'; return; }
+    sel.innerHTML = names.map(nama => `<option value="${escapeAttr(nama)}">${escapeHtml(nama)}</option>`).join('');
 
     const filterKegVal = document.getElementById('filterLogKegiatan').value;
-    if (filterKegVal && filterKegVal !== 'ALL' && names.includes(filterKegVal)) {
-      sel.value = filterKegVal;
-    } else if (prevVal && names.includes(prevVal)) {
-      sel.value = prevVal;
-    } else {
+    if (filterKegVal && filterKegVal !== 'ALL' && names.includes(filterKegVal)) sel.value = filterKegVal;
+    else if (prevVal && names.includes(prevVal)) sel.value = prevVal;
+    else {
       const aktifPertama = (STATE.kegiatanList || []).find(k => k.statusEfektif === 'AKTIF');
       sel.value = aktifPertama ? aktifPertama.nama : names[0];
     }
   }
 
+  function buildGtkJabatanMap() {
+    const map = {};
+    (STATE.gtkList || []).forEach(g => {
+      const key = String(g.nama || '').trim().toLowerCase();
+      if (key && g.jabatan) map[key] = String(g.jabatan).trim();
+    });
+    return map;
+  }
+
   function exportEventPdfLandscape() {
     const eventName = document.getElementById('exportEventSelect').value;
-    if (!eventName) {
-      showToast('Pilih event / kegiatan terlebih dahulu.');
-      return;
-    }
+    if (!eventName) { showToast('Pilih event / kegiatan terlebih dahulu.'); return; }
 
     const includePhoto = document.getElementById('exportIncludePhoto').checked;
     const kegMeta = (STATE.kegiatanList || []).find(k => k.nama === eventName) || {};
     const jamKegiatan = kegMeta.jamRentangWib || '-';
     const tanggalKegiatan = kegMeta.tanggalLabel || '-';
+    const jabatanMap = buildGtkJabatanMap();
 
     const rows = (STATE.logs || [])
       .filter(l => String(l.kegiatan) === eventName)
       .slice()
       .reverse();
 
-    const showTtdColumn =
-      String(kegMeta.wajibTtd || '').toUpperCase() === 'YA' ||
-      rows.some(r => Boolean(r.ttdUrl));
+    const showTtdColumn = String(kegMeta.wajibTtd || '').toUpperCase() === 'YA' || rows.some(r => Boolean(r.ttdUrl));
+    const maxPhotosInRows = rows.reduce((max, r) => Math.max(max, getLogPhotoList(r).length), Number(kegMeta.jumlahFoto) || 1);
 
-    const maxPhotosInRows = rows.reduce((max, r) => {
-      const len = getLogPhotoList(r).length;
-      return len > max ? len : max;
-    }, Number(kegMeta.jumlahFoto) || 1);
-
-    let jumlahGuru = 0;
-    let jumlahTendik = 0;
-    let countHadir = 0;
-    let countPiket = 0;
-    let countDinasLuar = 0;
-
+    let jumlahGuru = 0, jumlahTendik = 0, countHadir = 0, countPiket = 0, countDinasLuar = 0;
     rows.forEach(r => {
       const st = String(r.status || '').toUpperCase();
       if (st === 'GURU') jumlahGuru++;
@@ -1118,13 +1066,9 @@
     const colSpanCount = 5 + (includePhoto ? 1 : 0) + (showTtdColumn ? 1 : 0);
     const isTripleMode = includePhoto && maxPhotosInRows >= 3;
 
-    const photoColWidth = includePhoto
-      ? (isTripleMode ? 198 : 142)
-      : 0;
-    const ttdColWidth = showTtdColumn ? 96 : 0;
-    const namaColWidth = includePhoto
-      ? (isTripleMode ? 185 : 215)
-      : 245;
+    const photoColWidth = includePhoto ? (isTripleMode ? 182 : 134) : 0;
+    const ttdColWidth = showTtdColumn ? 92 : 0;
+    const namaColWidth = includePhoto ? (isTripleMode ? 215 : 235) : 265;
 
     const colgroupHtml = `
       <colgroup>
@@ -1132,7 +1076,7 @@
         <col style="width:${namaColWidth}px;">
         <col style="width:62px;">
         <col style="width:82px;">
-        <col style="width:132px;">
+        <col style="width:128px;">
         ${includePhoto ? `<col style="width:${photoColWidth}px;">` : ''}
         ${showTtdColumn ? `<col style="width:${ttdColWidth}px;">` : ''}
       </colgroup>
@@ -1141,30 +1085,27 @@
     const tableRowsHtml = rows.length
       ? rows.map((r, idx) => {
           const photoUrls = getLogPhotoList(r);
+          const jabatan = jabatanMap[String(r.nama || '').trim().toLowerCase()] || '';
+          const jabatanSub = jabatan ? `<span class="pdf-jabatan-sub">${escapeHtml(jabatan)}</span>` : '';
+
           const photoCell = includePhoto
-            ? `<td>${
-                photoUrls.length
-                  ? `<div class="pdf-photo-list">${
-                      photoUrls.map((u, pIdx) =>
-                        `<img class="pdf-selfie-img" src="${escapeAttr(getDirectImageSrc(u))}" alt="Foto ${pIdx + 1}">`
-                      ).join('')
-                    }</div>`
-                  : '<div style="text-align:center;">-</div>'
-              }</td>`
+            ? `<td>${photoUrls.length
+                ? `<div class="pdf-photo-list">${photoUrls.map((u, pIdx) =>
+                    `<img class="pdf-selfie-img" src="${escapeAttr(getDirectImageSrc(u))}" alt="Foto ${pIdx + 1}">`
+                  ).join('')}</div>`
+                : '<div style="text-align:center;">-</div>'}</td>`
             : '';
 
           const ttdCell = showTtdColumn
-            ? `<td style="text-align:center;">${
-                r.ttdUrl
-                  ? `<img class="pdf-ttd-img" src="${escapeAttr(getDirectImageSrc(r.ttdUrl))}" alt="Tanda Tangan">`
-                  : '-'
-              }</td>`
+            ? `<td style="text-align:center;">${r.ttdUrl
+                ? `<img class="pdf-ttd-img" src="${escapeAttr(getDirectImageSrc(r.ttdUrl))}" alt="Tanda Tangan">`
+                : '-'}</td>`
             : '';
 
           return `
             <tr>
               <td style="text-align:center;">${idx + 1}</td>
-              <td><strong>${escapeHtml(r.nama)}</strong></td>
+              <td><strong>${escapeHtml(r.nama)}</strong>${jabatanSub}</td>
               <td>${escapeHtml(r.status)}</td>
               <td>${escapeHtml(r.keterangan)}</td>
               <td>${escapeHtml(r.waktu)}</td>
@@ -1274,16 +1215,10 @@
   function saveEditedLogWaktu() {
     const rowIndex = document.getElementById('editLogRowIndex').value;
     const newVal = document.getElementById('editLogWaktuInput').value;
-    if (!rowIndex || !newVal) {
-      showToast('Pilih tanggal dan jam baru terlebih dahulu.');
-      return;
-    }
+    if (!rowIndex || !newVal) { showToast('Pilih tanggal dan jam baru terlebih dahulu.'); return; }
     apiPost({ action: 'updateLogWaktu', pin: PIN, rowIndex: Number(rowIndex), newDateTimeLocal: newVal }).then(res => {
       showToast(res.message);
-      if (res.ok) {
-        cancelEditLogWaktu();
-        refreshAll();
-      }
+      if (res.ok) { cancelEditLogWaktu(); refreshAll(); }
     }).catch(() => showToast('Gagal memperbarui waktu.'));
   }
 
@@ -1315,7 +1250,6 @@
     tbody.innerHTML = filtered.map(l => {
       const photoUrls = getLogPhotoList(l);
       let mediaHtml = '';
-
       if (photoUrls.length) {
         mediaHtml += photoUrls.map((u, idx) => {
           const btnLabel = photoUrls.length > 1 ? `Foto ${idx + 1}` : 'Lihat Foto';
@@ -1325,11 +1259,9 @@
       } else {
         mediaHtml += `<span style="color:#94a3b8;font-size:12px;">-</span>`;
       }
-
       if (l.ttdUrl) {
         mediaHtml += `<button type="button" class="secondary small" onclick='openPhotoModal(${JSON.stringify('Tanda Tangan — ' + l.nama)}, ${JSON.stringify(l.ttdUrl)})'>Lihat TTD</button>`;
       }
-
       return `
         <tr>
           <td>${escapeHtml(l.waktu)}</td>
@@ -1350,19 +1282,10 @@
     const sel = document.getElementById('absentKegiatanSelect');
     const prevVal = sel.value;
     const kegNames = collectAllEventNames();
-
-    if (!kegNames.length) {
-      sel.innerHTML = '<option value="">-- Belum ada kegiatan --</option>';
-      return;
-    }
-
-    sel.innerHTML = kegNames.map(nama =>
-      `<option value="${escapeAttr(nama)}">${escapeHtml(nama)}</option>`
-    ).join('');
-
-    if (prevVal && kegNames.includes(prevVal)) {
-      sel.value = prevVal;
-    } else {
+    if (!kegNames.length) { sel.innerHTML = '<option value="">-- Belum ada kegiatan --</option>'; return; }
+    sel.innerHTML = kegNames.map(nama => `<option value="${escapeAttr(nama)}">${escapeHtml(nama)}</option>`).join('');
+    if (prevVal && kegNames.includes(prevVal)) sel.value = prevVal;
+    else {
       const aktifPertama = (STATE.kegiatanList || []).find(k => k.statusEfektif === 'AKTIF');
       sel.value = aktifPertama ? aktifPertama.nama : kegNames[0];
     }
@@ -1387,14 +1310,11 @@
       .sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
 
     const sudahMasukSet = new Set(
-      (STATE.logs || [])
-        .filter(l => String(l.kegiatan) === selKeg)
-        .map(l => String(l.nama || '').trim().toLowerCase())
+      (STATE.logs || []).filter(l => String(l.kegiatan) === selKeg).map(l => String(l.nama || '').trim().toLowerCase())
     );
 
     const belumMengisi = aktifGtk.filter(g => !sudahMasukSet.has(String(g.nama || '').trim().toLowerCase()));
     const sudahMengisiCount = aktifGtk.length - belumMengisi.length;
-
     const displayed = belumMengisi.filter(g => !nameQuery || g.nama.toLowerCase().includes(nameQuery));
 
     statsEl.innerHTML = `
@@ -1420,9 +1340,7 @@
   }
 
   function escapeHtml(str) {
-    return String(str || '').replace(/[&<>"']/g, m => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[m]));
+    return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
   function escapeAttr(str) { return escapeHtml(str); }
 </script>
