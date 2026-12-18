@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sikat-admin-v4';
+const CACHE_NAME = 'sikat-admin-v5';
 const ASSETS_TO_CACHE = [
   './',
   './admin.html',
