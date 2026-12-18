@@ -257,10 +257,10 @@
               </div>
 
               <!-- Dropdown List -->
-              <ul id="nameDropdownList" role="listbox" class="hidden mt-gutter-xs max-h-48 overflow-y-auto bg-surface-container-lowest border border-outline-variant rounded divide-y divide-surface-container-high"></ul>
+              <ul id="nameDropdownList" role="listbox" class="hidden mt-gutter-xs max-h-56 overflow-y-auto bg-surface-container-lowest border border-outline-variant rounded divide-y divide-surface-container-high"></ul>
 
               <span id="nameFieldHint" class="font-body text-body-sm text-on-surface-variant">
-                Ketik nama untuk menyaring daftar. Nama yang sudah tercatat pada kegiatan ini akan ditandai.
+                Ketik nama atau jabatan untuk menyaring daftar. Nama yang sudah tercatat pada kegiatan ini akan ditandai.
               </span>
             </div>
           </section>
@@ -771,13 +771,21 @@
         if (!selectedStatus) return;
         var list = (FORM_DATA.gtkList || [])
           .filter(function (g) { return String(g.status || '').toUpperCase() === selectedStatus; })
-          .map(function (g) { return g.nama; })
-          .filter(Boolean)
-          .sort(function (a, b) { return a.localeCompare(b, 'id'); });
+          .map(function (g) {
+            return {
+              nama: String(g.nama || '').trim(),
+              jabatan: String(g.jabatan || '').trim()
+            };
+          })
+          .filter(function (g) { return Boolean(g.nama); })
+          .sort(function (a, b) { return a.nama.localeCompare(b.nama, 'id'); });
 
         var query = (filterText || '').toLowerCase().trim();
         var filtered = query
-          ? list.filter(function (item) { return item.toLowerCase().indexOf(query) !== -1; })
+          ? list.filter(function (item) {
+              return item.nama.toLowerCase().indexOf(query) !== -1 ||
+                     item.jabatan.toLowerCase().indexOf(query) !== -1;
+            })
           : list;
 
         nameDropdown.innerHTML = '';
@@ -787,24 +795,34 @@
           emptyLi.textContent = 'Nama tidak ditemukan';
           nameDropdown.appendChild(emptyLi);
         } else {
-          filtered.forEach(function (name) {
+          filtered.forEach(function (item) {
+            var name = item.nama;
+            var jabatan = item.jabatan;
             var alreadyTime = getAlreadySubmittedInfo(name);
             var li = document.createElement('li');
             li.setAttribute('role', 'option');
+
+            var labelHtml =
+              '<div class="flex flex-col min-w-0">' +
+                '<span class="font-body text-body-md leading-snug ' + (alreadyTime ? 'line-through' : 'font-medium') + '">' + escapeHtml(name) + '</span>' +
+                (jabatan
+                  ? '<span class="font-label text-label-sm leading-tight text-secondary mt-0.5">' + escapeHtml(jabatan) + '</span>'
+                  : '') +
+              '</div>';
 
             if (alreadyTime) {
               li.setAttribute('aria-disabled', 'true');
               li.className = 'px-gutter-md py-gutter-sm bg-surface-container-low text-on-surface-variant flex items-center justify-between gap-gutter-sm cursor-not-allowed opacity-75';
               li.innerHTML =
-                '<span class="font-body text-body-md line-through">' + escapeHtml(name) + '</span>' +
+                labelHtml +
                 '<span class="font-label text-label-sm bg-error-container text-on-error-container px-gutter-sm py-0.5 rounded-full shrink-0">Sudah Absen</span>';
               li.addEventListener('click', function () {
                 showFeedback(name + ' sudah mengisi kehadiran untuk kegiatan ini (' + alreadyTime + ').', false);
                 nameDropdown.classList.add('hidden');
               });
             } else {
-              li.className = 'px-gutter-md py-gutter-sm text-body-md text-on-surface hover:bg-primary-tint hover:text-primary cursor-pointer transition-colors duration-state-change';
-              li.textContent = name;
+              li.className = 'px-gutter-md py-gutter-sm text-on-surface hover:bg-primary-tint hover:text-primary cursor-pointer transition-colors duration-state-change';
+              li.innerHTML = labelHtml;
               li.addEventListener('click', function () {
                 hideFeedback();
                 selectedName = name;
@@ -827,7 +845,7 @@
           nameInput.value = '';
           nameInput.disabled = false;
           toggleNameBtn.disabled = false;
-          nameInput.placeholder = 'Ketik untuk mencari nama ' + selectedStatus.toLowerCase() + '...';
+          nameInput.placeholder = 'Ketik nama atau jabatan ' + selectedStatus.toLowerCase() + '...';
           statusHintBadge.textContent = selectedStatus + ' aktif';
 
           statusTiles.forEach(function (t) {
@@ -978,10 +996,7 @@
 
       function getCanvasPoint(ev) {
         var rect = signatureCanvas.getBoundingClientRect();
-        return {
-          x: ev.clientX - rect.left,
-          y: ev.clientY - rect.top
-        };
+        return { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
       }
 
       function openSignatureModal() {
@@ -989,9 +1004,7 @@
         signatureModal.classList.remove('hidden');
         signatureModal.classList.add('flex');
         document.body.style.overflow = 'hidden';
-        requestAnimationFrame(function () {
-          setupSignatureCanvas();
-        });
+        requestAnimationFrame(function () { setupSignatureCanvas(); });
       }
 
       function closeSignatureModal() {
@@ -1045,11 +1058,7 @@
         hasSignatureStroke = true;
       });
 
-      function stopDrawing() {
-        drawing = false;
-        lastPoint = null;
-      }
-
+      function stopDrawing() { drawing = false; lastPoint = null; }
       signatureCanvas.addEventListener('pointerup', stopDrawing);
       signatureCanvas.addEventListener('pointercancel', stopDrawing);
       signatureCanvas.addEventListener('pointerleave', stopDrawing);
@@ -1060,7 +1069,6 @@
           closeSignatureModal();
           return;
         }
-
         var exportCanvas = document.createElement('canvas');
         exportCanvas.width = 640;
         exportCanvas.height = 240;
@@ -1103,27 +1111,15 @@
       submitBtn.addEventListener('click', function () {
         hideFeedback();
 
-        if (!selectedKegiatan) {
-          showFeedback('Tidak ada jadwal kegiatan aktif yang dipilih.', false);
-          return;
-        }
-        if (!selectedStatus) {
-          showFeedback('Pilih Status Kepegawaian (GURU / TENDIK) terlebih dahulu.', false);
-          return;
-        }
-        if (!selectedName) {
-          showFeedback('Pilih atau ketik Nama dari daftar pegawai terlebih dahulu.', false);
-          return;
-        }
+        if (!selectedKegiatan) { showFeedback('Tidak ada jadwal kegiatan aktif yang dipilih.', false); return; }
+        if (!selectedStatus) { showFeedback('Pilih Status Kepegawaian (GURU / TENDIK) terlebih dahulu.', false); return; }
+        if (!selectedName) { showFeedback('Pilih atau ketik Nama dari daftar pegawai terlebih dahulu.', false); return; }
         var alreadyTime = getAlreadySubmittedInfo(selectedName);
         if (alreadyTime) {
           showFeedback(selectedName + ' sudah tercatat hadir pada kegiatan ini (' + alreadyTime + '). Pengisian ganda tidak diizinkan.', false);
           return;
         }
-        if (!selectedKet) {
-          showFeedback('Pilih Keterangan kehadiran (HADIR / PIKET / DINAS LUAR).', false);
-          return;
-        }
+        if (!selectedKet) { showFeedback('Pilih Keterangan kehadiran (HADIR / PIKET / DINAS LUAR).', false); return; }
 
         var collectedFotos = [];
         for (var i = 0; i < requiredPhotoCount; i++) {
